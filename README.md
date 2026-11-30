@@ -1,220 +1,163 @@
-name: Qualidade - Analise estática de código
+name: "Running Analysing Sonar"
+description: 'Executando a análise do sonar'
+inputs:
+  SONAR_HOST_URL:
+    description: 'URL do SonarQube'
+    required: true
+  SONAR_TOKEN:
+    description: 'Token do SonarQube'
+    required: true
+  SONAR_HOST_URL_26:
+    description: 'URL do SonarQube'
+    required: false
+  SONAR_TOKEN_26:
+    description: 'Token do SonarQube'
+    required: false
+  PROJECTKEY:
+    description: 'Nome do repositorio'
+    required: false
+    default: '${{ github.event.repository.name }}'
+  PROJECTNAME:
+    description: 'Nome do repositorio'
+    required: false
+    default: '${{ github.event.repository.name }}'
+  NODE_VERSION:
+    required: false
+    default: '20.x'
+  NG_GOAL:
+    descrtiption: 'Goal de Compilação Angular'
+    required: false
+    default: 'ng build'
+  NG_TEST:
+    descrtiption: 'Goal de teste Angular'
+    required: false
+    default: 'npm test'
+  REPOSITORY_ARTIFACTS_APP:
+    description: 'Informa de onde serão resolvidos os pacotes usados na analise de qualidade'
+    required: false
 
-run-name: ${{ github.repository }}_${{ github.ref_name }}_${{ github.run_id }}.${{ github.run_number }}
-on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-  workflow_call:
-     inputs:
-        SONAR_HOST_URL:
-          type: string
-          required: false
-          default: ${{ vars.SONAR_HOST_URL_ORG }}
-        SONAR_HOST_URL_26:
-          type: string
-          required: false
-          default: ${{ vars.SONAR_HOST_URL_ORG_26 }}
-        PROJECTKEY:
-          description: 'Nome do repositorio'
-          required: false
-          default: '${{ github.event.repository.name }}'
-          type: string
-        PROJECTNAME:
-          description: 'Nome do repositorio'
-          required: false
-          default: '${{ github.event.repository.name }}'
-          type: string
-        DOTNET_BUILD_ARGUMENTS:
-          description: 'Informe os argumentos que serão usados na build'
-          required: false
-          type: string
-          default: ${{ vars.DOTNET_BUILD_ARGUMENTS }}
-        DOTNET_TEST_ARGUMENTS:
-          description: 'Informe os argumentos que serão usados na fase de teste da aplicação'
-          required: false
-          type: string
-          default: ${{ vars.DOTNET_TEST_ARGUMENTS }}
-        DOTNET_VERSION:
-          description: 'Informe a versão do SDK do .Net usado no projeto, por exemplo 6.0.x'
-          required: false
-          type: string
-          default: ${{ vars.DOTNET_VERSION }}
-        PYTHON_VERSION:
-          description: 'Informe a versão do Python usado no projeto, por exemplo 3.10'
-          required: false
-          type: string
-          default: ${{ vars.PYTHON_VERSION }}
-        NODE_VERSION:
-          required: false
-          default: ${{ vars.NODE_VERSION }}
-          type: string
-        NG_GOAL:
-          description: 'Goal de Compilação Angular'
-          required: false
-          default:  ${{ vars.NG_GOAL}}
-          type: string
-        NG_TEST:
-          description: 'Goal de teste Angular'
-          required: false
-          default: ${{ vars.NG_TEST }}
-          type: string
-        KOTLIN_TESTPARAMETER:
-          description: 'Goal de teste Kotlin (Android)'
-          required: false
-          default: ${{ vars.KOTLIN_TESTPARAMETER }}
-          type: string
-        JAVA_VERSION:
-          description: 'Versao do Java usado pelo projeto'
-          type: string
-          required: false
-          default:  ${{ vars.JAVA_VERSION }}
-        JAVA_DISTRIBUTION:
-          description: 'Distribuição Java usado pelo projeto'
-          type: string
-          required: false
-          default:  ${{ vars.JAVA_DISTRIBUTION }}
-jobs:
-  QA:
-    name: Quality Assurance
-    runs-on: ${{ github.event.repository.name == 'sictm-android' && 'arc-runner-set-default-az-corp-nprod' || 'arc-runner-set-default-nprod' }}
-    env:
-      LANGUAGE: ${{ vars.LANGUAGE }}
-      TOKEN_GITHUB_ORG: ${{ secrets.TOKEN_GITHUB_ORG }}
+runs:
+  using: "composite"
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
 
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
-    - name: Load variables from configmap
-      uses: caixagithub/DevSecOps-Actions/.github/util/load_variables_from_configmap@main
-      with:
-        environment: des
-        github_token: ${{ secrets.TOKEN_GITHUB_ORG }}
-
-    - name: Set up jq
-      run: sudo apt-get install -y jq
-
-    - name: Get Repository Language
-      if: env.LANGUAGE == '' || env.LANGUAGE == null
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        REPO_NAME: ${{ github.repository }}
+    - name: Setup Chrome
       run: |
-        #!/bin/bash
-
-        # Função para obter a linguagem de programação principal de um repositório do GitHub
-        get_repo_language() {
-            local owner=$1
-            local repo=$2
-            local token=$GITHUB_TOKEN
-            if [ -z "$token" ]; then
-                echo "GITHUB_TOKEN não encontrado. Certifique-se de que está configurado como uma variável de ambiente."
-                exit 1
-            fi
-
-            local url="https://api.github.com/repos/$owner/$repo"
-            local response=$(curl -s -H "Authorization: token $token" $url)
-
-            if [ $(echo "$response" | jq -r '.message') == "Not Found" ]; then
-                echo "Repositório não encontrado."
-                exit 1
-            fi
-
-            local language=$(echo "$response" | jq -r '.language' | tr 'A-Z' 'a-z')
-            echo "LANGUAGE=$language" >> $GITHUB_ENV
-            echo "A linguagem de programação principal para o repositório '$repo' é: $language "
-        }
-
-        # Extrai o nome do proprietário e do repositório do contexto do GitHub
-        owner=$(echo $REPO_NAME | cut -d'/' -f1)
-        repo=$(echo $REPO_NAME | cut -d'/' -f2)
-
-        get_repo_language $owner $repo
+        curl -fSsL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor | sudo tee /usr/share/keyrings/google-chrome.gpg > /dev/null
+        echo deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main | sudo tee /etc/apt/sources.list.d/google-chrome.list
+        sudo apt update
+        sudo apt install -y google-chrome-stable
       shell: bash
 
-    - name: Determinar nome da branch relevante
-      id: branch-name
+    - name: Add Mozilla PPA
       run: |
-        if [ "${{ github.event_name }}" = "pull_request" ]; then
-          echo "Branch de destino detectada: ${{ github.event.pull_request.base.ref }}"
-          echo "branch_name=${{ github.event.pull_request.base.ref }}" >> $GITHUB_ENV
-        else
-          echo "Branch atual detectada: ${{ github.ref_name }}"
-          echo "branch_name=${{ github.ref_name }}" >> $GITHUB_ENV
-        fi
+        sudo add-apt-repository -y ppa:mozillateam/ppa
+        sudo apt update
+      shell: bash
 
-    - name: Exibir nome da branch
+    - name: Pin Firefox to Mozilla PPA
       run: |
-          echo "Branch relevante: ${{ env.branch_name }}"
+        echo '
+        Package: firefox*
+        Pin: release o=LP-PPA-mozillateam
+        Pin-Priority: 501
+        ' | sudo tee /etc/apt/preferences.d/mozilla-firefox
+      shell: bash
 
-    #JAVA
-    - name: Build Application Java/Quarkus
-      if: ${{ env.LANGUAGE == 'java' }}
-      uses: caixagithub/DevSecOps-Qualidade/.github/sonar_unico/java@main
-      with:
-          SONAR_HOST_URL: ${{ inputs.SONAR_HOST_URL }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_ORG }}
-          SONAR_HOST_URL_26: ${{ inputs.SONAR_HOST_URL_26 }}
-          SONAR_TOKEN_26: ${{ secrets.SONAR_TOKEN_ORG_26 }}
-          JAVA_VERSION: ${{ env.JAVA_VERSION || inputs.JAVA_VERSION || '21' }}
-          JAVA_DISTRIBUTION: ${{ env.JAVA_DISTRIBUTION || inputs.JAVA_DISTRIBUTION || 'temurin' }}
-          REPOSITORY_ARTIFACTS_APP: ${{ env.REPOSITORY_ARTIFACTS_APP }}
-          TOKEN_GITHUB_ORG: ${{ secrets.TOKEN_GITHUB_ORG }}
+    - name: Install Firefox
+      run: sudo apt install -y firefox
+      shell: bash
 
-    #DOTNET
-    - name: Build Application Dotnet
-      if: ${{ env.LANGUAGE == 'c#' }}
-      uses: caixagithub/DevSecOps-Qualidade/.github/sonar_unico/dotnet@main
+    - name: Set up JDK 21
+      uses: actions/setup-java@v3
       with:
-          SONAR_HOST_URL: ${{ inputs.SONAR_HOST_URL }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_ORG }}
-          SONAR_HOST_URL_26: ${{ inputs.SONAR_HOST_URL_26 }}
-          SONAR_TOKEN_26: ${{ secrets.SONAR_TOKEN_ORG_26 }}
-          DOTNET_BUILD_ARGUMENTS: ${{ env.DOTNET_BUILD_ARGUMENTS || inputs.DOTNET_BUILD_ARGUMENTS || '' }}
-          DOTNET_TEST_ARGUMENTS: ${{ env.DOTNET_TEST_ARGUMENTS || inputs.DOTNET_TEST_ARGUMENTS || '--no-build /p:CollectCoverage=true /p:CoverletOutputFormat=opencover --logger "trx"' }}
-          DOTNET_VERSION: ${{ env.DOTNET_VERSION || inputs.DOTNET_VERSION || '8.0.x' }}
-          TOKEN_GITHUB_ORG: ${{ secrets.TOKEN_GITHUB_ORG }}
+        distribution: 'temurin'
+        java-version: '21'
 
-    #TYPESCRIPT
-    - name: Build Application Typescript
-      if: ${{ env.LANGUAGE == 'typescript' || env.LANGUAGE == 'javascript' }}
-      uses: caixagithub/DevSecOps-Qualidade/.github/sonar_unico/angular@main
+    - name: Install Node.js ${{ inputs.NODE_VERSION }}
+      uses: actions/setup-node@v2
       with:
-          SONAR_HOST_URL: ${{ inputs.SONAR_HOST_URL }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_ORG }}
-          SONAR_HOST_URL_26: ${{ inputs.SONAR_HOST_URL_26 }}
-          SONAR_TOKEN_26: ${{ secrets.SONAR_TOKEN_ORG_26 }}
-          NODE_VERSION: ${{ env.NODE_VERSION || inputs.NODE_VERSION || '22.x' }}
-          NG_GOAL: ${{ env.NG_GOAL || inputs.NG_GOAL || 'ng build' }}
-          NG_TEST: ${{ env.NG_TEST || inputs.NG_TEST || 'npm test' }}
-          REPOSITORY_ARTIFACTS_APP: ${{ env.REPOSITORY_ARTIFACTS_APP }}
+        node-version: ${{ inputs.NODE_VERSION }}
 
-    # PYTHON
-    - name: Build Application Python
-      if: ${{ env.LANGUAGE == 'python' || env.LANGUAGE == 'jupyter notebook' }}
-      uses: caixagithub/DevSecOps-Qualidade/.github/sonar_unico/python@main
+    - name: Cache SonarQube Scanner
+      uses: actions/cache@v4
       with:
+        path: ~/.sonar/cache
+        key: ${{ runner.os }}-sonar-${{ hashFiles('sonar-project.properties', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-sonar-
+
+    - name: Install SonarQube Scanner
+      run: |
+        curl -sSLo sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.6.2.2472-linux.zip
+        unzip -q sonar-scanner.zip -d $HOME/.sonar
+        echo "$HOME/.sonar/sonar-scanner-4.6.2.2472-linux/bin" >> $GITHUB_PATH
+      shell: bash
+
+    - name: Node Nexus Config
+      if: ${{ inputs.REPOSITORY_ARTIFACTS_APP == 'NEXUS' }}
+      uses: caixagithub/DevSecOps-Actions/.github/chaintools/nodejs/setup@main
+      with:
+        node_version: ${{ inputs.NODE_VERSION }}
+
+    - name: Install dependencies
+      run: npm install
+      shell: bash
+
+    - name: Install Angular CLI
+      run: npm install -g install @angular/cli
+      shell: bash
+
+    - name: Build application
+      run: ${{ inputs.NG_GOAL }}
+      shell: bash
+
+    - name: Test application
+      run: ${{ inputs.NG_TEST }}
+      shell: bash
+
+    - name: 'Run SonarQube Scanner to Version 26'
+      if: ${{ inputs.SONAR_HOST_URL_26 != '' }}
+      continue-on-error: true
+      env:
+        SONAR_HOST_URL: ${{ inputs.SONAR_HOST_URL_26 }}
+        SONAR_TOKEN: ${{ inputs.SONAR_TOKEN_26 }}
+        PROJECTKEY: ${{ inputs.PROJECTKEY }}
+        PROJECTNAME: ${{ inputs.PROJECTNAME }}
+      run: |
+        sonar-scanner -X \
+        -Dproject.settings=NONE \
+        -Dsonar.projectKey=$PROJECTKEY \
+        -Dsonar.projectName=$PROJECTNAME \
+        -Dsonar.sourceEncoding=UTF-8 \
+        -Dsonar.sources=. \
+        -Dsonar.host.url=$SONAR_HOST_URL \
+        -Dsonar.login=$SONAR_TOKEN \
+        -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+        -Dsonar.qualitygate.wait=false \
+        -Dsonar.verbose=false \
+        -Dsonar.branch.name=${{ env.branch_name }}
+      shell: bash
+
+    - name: 'Run SonarQube Scanner'
+      continue-on-error: false
+      env:
         SONAR_HOST_URL: ${{ inputs.SONAR_HOST_URL }}
-        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_ORG }}
-        SONAR_HOST_URL_26: ${{ inputs.SONAR_HOST_URL_26 }}
-        SONAR_TOKEN_26: ${{ secrets.SONAR_TOKEN_ORG_26 }}
-        PYTHON_VERSION: ${{ env.PYTHON_VERSION || inputs.PYTHON_VERSION || '3.10' }}
-        REPOSITORY_ARTIFACTS_APP: ${{ env.REPOSITORY_ARTIFACTS_APP || 'NEXUS' }}
-
-    #KOTLIN
-    - name: Build Application Kotlin
-      if: ${{ contains(env.LANGUAGE, 'kotlin') }}
-      uses: caixagithub/DevSecOps-Qualidade/.github/sonar_unico/kotlin@main
-      with:
-        SONAR_HOST_URL: ${{ inputs.SONAR_HOST_URL }}
-        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_ORG }}
-        SONAR_HOST_URL_26: ${{ inputs.SONAR_HOST_URL_26 }}
-        SONAR_TOKEN_26: ${{ secrets.SONAR_TOKEN_ORG_26 }}
-        TEST_PARAMETER: ${{ env.KOTLIN_TESTPARAMETER || inputs.KOTLIN_TESTPARAMETER }}
-        TOKEN_GITHUB: ${{ secrets.TOKEN_GITHUB_ORG }}
-
-
-
-
-
-        Eu ach oque ano é nao
+        SONAR_TOKEN: ${{ inputs.SONAR_TOKEN }}
+        PROJECTKEY: ${{ inputs.PROJECTKEY }}
+        PROJECTNAME: ${{ inputs.PROJECTNAME }}
+      run: |
+        sonar-scanner -X \
+        -Dproject.settings=NONE \
+        -Dsonar.projectKey=$PROJECTKEY \
+        -Dsonar.projectName=$PROJECTNAME \
+        -Dsonar.sourceEncoding=UTF-8 \
+        -Dsonar.sources=. \
+        -Dsonar.host.url=$SONAR_HOST_URL \
+        -Dsonar.login=$SONAR_TOKEN \
+        -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+        -Dsonar.qualitygate.wait=true \
+        -Dsonar.verbose=true \
+        -Dsonar.branch.name=${{ env.branch_name }}
+      shell: bash
