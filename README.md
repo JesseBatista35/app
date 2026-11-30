@@ -1,309 +1,94 @@
-Skip to content
-GitHub Enterprise
-Users managed by Caixa Economica Federal
-caixagithub
-sibko-pos-venda-mfe-pnc
-Repository navigation
-Code
-Issues
-Pull requests
-5
- (5)
-Actions
+Skip to main content
+Logo, link to homepage
 Projects
-Wiki
-Security and quality
-24
- (24)
-Insights
-Settings
-All workflows
-Workflows
-.github/workflows/call-ci-pipelines.yaml
-Call CodeQL workflow
-CI/CD Workflow
-Copilot
-Copilot cloud agent
-Copilot code review
-Quality Assurance E2E tests
-Quality Assurance Projects Workflow
-.github/workflows/main.yml
-Disabled
+Issues
+Rules
+Quality Profiles
+Quality Gates
 
-Management
-All workflows
-Showing runs from all workflows
-Filter workflow runs
-Search runs
-Workflow runs
-1084 workflow runs
-Call CodeQL workflow
-completed successfully:
-Call CodeQL workflow
-#205:
-Scheduled
+Search for projects...
+JM
+sibko-pos-venda-mfe-pnc
+
+
 develop
-Nov 29, 22:03 GMT-3
-Running Copilot Code Review
-completed successfully:
-Copilot
-#162:
-by
-Copilot
-AI
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 17:14 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_239/merge_46062128719.470
-failed:
-Quality Assurance Projects Workflow
-#470:
-Pull request
-#239
-synchronize
-by
-f625563_caixa
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 17:13 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_239/merge_46057570430.469
-failed:
-Quality Assurance Projects Workflow
-#469:
-Pull request
-#239
-synchronize
-by
-f625563_caixa
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 16:33 GMT-3
-Running Copilot Code Review
-completed successfully:
-Copilot
-#161:
-by
-Copilot
-AI
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 15:57 GMT-3
-Running Copilot Code Review
-completed successfully:
-Copilot
-#160:
-by
-Copilot
-AI
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 15:29 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_239/merge_46049022392.468
-failed:
-Quality Assurance Projects Workflow
-#468:
-Pull request
-#239
-synchronize
-by
-f625563_caixa
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 15:22 GMT-3
-Running Copilot Code Review
-completed successfully:
-Copilot
-#159:
-by
-Copilot
-AI
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 14:41 GMT-3
-Running Copilot Code Review
-completed successfully:
-Copilot
-#158:
-by
-Copilot
-AI
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 14:08 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_239/merge_46029095574.467
-failed:
-Quality Assurance Projects Workflow
-#467:
-Pull request
-#239
-synchronize
-by
-f625563_caixa
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 12:55 GMT-3
-Running Copilot Code Review
-completed successfully:
-Copilot
-#157:
-by
-Copilot
-AI
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 09:44 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45999232281.466
-failed:
-Quality Assurance Projects Workflow
-#466:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 27, 09:30 GMT-3
-__.
-waiting:
-CI/CD Workflow
-#618:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 27, 09:30 GMT-3
-Waiting
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45999231428.114
-completed successfully:
-.github/workflows/call-ci-pipelines.yaml
-#114:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 27, 09:30 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_239/merge_45998026296.465
-failed:
-Quality Assurance Projects Workflow
-#465:
-Pull request
-#239
-synchronize
-by
-f625563_caixa
-feature/STSK00159224-implementa-testes-e2e
-Nov 27, 09:21 GMT-3
-__.
-waiting:
-CI/CD Workflow
-#617:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 16:20 GMT-3
-Waiting
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45882974594.464
-failed:
-Quality Assurance Projects Workflow
-#464:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 16:20 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45882974026.113
-completed successfully:
-.github/workflows/call-ci-pipelines.yaml
-#113:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 16:20 GMT-3
-__.
-waiting:
-CI/CD Workflow
-#616:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 16:20 GMT-3
-Waiting
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45882877824.463
-failed:
-Quality Assurance Projects Workflow
-#463:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 16:20 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45882877474.112
-completed successfully:
-.github/workflows/call-ci-pipelines.yaml
-#112:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 16:20 GMT-3
-__.
-waiting:
-CI/CD Workflow
-#615:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 13:08 GMT-3
-Waiting
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45855929232.462
-failed:
-Quality Assurance Projects Workflow
-#462:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 13:08 GMT-3
-caixagithub/sibko-pos-venda-mfe-pnc_235/merge_45855928822.111
-completed successfully:
-.github/workflows/call-ci-pipelines.yaml
-#111:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 13:08 GMT-3
-__.
-waiting:
-CI/CD Workflow
-#614:
-Pull request
-#235
-synchronize
-by
-f630171_caixa
-feature/STSK00104989-playwright
-Nov 26, 12:20 GMT-3
-Waiting
+Last analysis of this Branch had 3 warnings
+November 24, 2026 at 11:54 AM
+Version not provided
 
-<img width="1808" height="1043" alt="image" src="https://github.com/user-attachments/assets/c4a60789-1d27-4cef-a611-c289e9eb9928" />
+Overview
+Issues
+Security Hotspots
+Measures
+Code
+Activity
+Project Information
+To benefit from more of SonarQube's features, ask a project administrator to set up DevOps platform integration.
 
+Quality Gate Status
+Passed
+All conditions passed.
+The quality gate used by this project does not comply with Clean as You Code.
+Fixing this quality gate will help you achieve a Clean Code state.
 
+Learn why
+Measures
 
+New Code
+From last 435 days
 
+Overall Code
+0
+New Bugs
+Reliability
+A
+0
+New Vulnerabilities
+Security
+A
+0
+New Security Hotspots
+Reviewed
+Security Review
+A
+0
+Added Debt
+0
+New Code Smells
+Maintainability
+A
+90.2%
+Coverage on 551 New Lines to cover
+4.33%
+Duplications on 4.7k New Lines
+Activity
+Choose graph type
+Issues
+Bugs
+Code Smells
+Vulnerabilities
+new code
+0
+1
+March
+April
+May
+June
+July
+August
+September
+October
+Activity
+November 24, 2026 at 11:54 AM
+not provided
+September 10, 2026 at 1:07 PM
+Quality Gate: Passed
+September 10, 2026 at 12:28 PM
+Quality Gate: Failed
+June 9, 2026 at 5:53 PM
+Quality Profile: Changes in 'HTML ACESSIBILIDADE' (HTML)
+June 5, 2026 at 2:56 PM
+Quality Profile: Stop using 'Sonar way' (HTML)
+Quality Profile: Use 'HTML ACESSIBILIDADE' (HTML)
+SonarQube™ technology is powered by SonarSource SA
+Community Editionv9.9.5 (build 90363)NO LONGER ACTIVELGPL v3CommunityDocumentationPluginsWeb API
