@@ -1,33 +1,165 @@
-2026-12-02 17:24:09,079 INFO  [br.gov.cai.sip.mq.con.MqSslContextFactory] (main) [MQ-SIPCS-AUDI][TLS] SSLContext exclusivo criado com sucesso
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s - in br.gov.caixa.sipcs.mq.config.MqSslContextFactoryTest
-[INFO] Running br.gov.caixa.sipcs.resource.AuditoriaResourceTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s - in br.gov.caixa.sipcs.resource.AuditoriaResourceTest
-[INFO] 
-[INFO] Results:
-[INFO] 
-[ERROR] Failures: 
-[ERROR]   JmsPropertiesTest.devePossuirMapeamentoDeConfiguracaoCorreto:93 expected: not <null>
-[INFO] 
-[ERROR] Tests run: 13, Failures: 1, Errors: 0, Skipped: 0
-[INFO] 
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD FAILURE
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time:  14.999 s
-[INFO] Finished at: 2026-12-02T17:24:09-03:00
-[INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project sipcs-auditoria-produz: There are test failures.
-[ERROR] 
-[ERROR] Please refer to /opt/ads-agent/_work/55/s/target/surefire-reports for the individual test results.
-[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
-[ERROR] -> [Help 1]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
-The process '/opt/apache-maven/apache-maven-3.8.5/bin/mvn' failed with exit code 1
-Could not retrieve code analysis results - Maven run failed.
-##[error]Build failed.
-Finishing: Maven
+package br.gov.caixa.sipcs.mq.config;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.when;
+
+import java.lang.reflect.Method;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import io.quarkus.runtime.annotations.StaticInitSafe;
+import io.smallrye.config.ConfigMapping;
+import io.smallrye.config.WithName;
+
+@ExtendWith(MockitoExtension.class)
+class JmsPropertiesTest {
+
+        private static final String CHANGE_IT = "changeit";
+        private static final String SIPCS_SVRCONN = "SIPCS.SVRCONN";
+        private static final String QM_SIPCS = "QM.SIPCS";
+        private static final String SIPCS_USER = "sipcs-user";
+        private static final String PKCS12 = "PKCS12";
+
+    @Mock
+    JmsProperties properties;
+
+    @Test
+    void deveRetornarTodasAsConfiguracoes() {
+        when(properties.host()).thenReturn("mq-host.example");
+        when(properties.port()).thenReturn(1414);
+        when(properties.qManager()).thenReturn(QM_SIPCS);
+        when(properties.channel()).thenReturn(SIPCS_SVRCONN);
+        when(properties.username()).thenReturn(SIPCS_USER);
+        when(properties.filaAuditoria()).thenReturn("SIPCS.AUDITORIA");
+        when(properties.maximoConexoes()).thenReturn(10);
+        when(properties.maximoSessoesPorConexao()).thenReturn(5);
+        when(properties.sslCipherSuite())
+                .thenReturn("TLS_AES_256_GCM_SHA384");
+        when(properties.sslKeyStore())
+                .thenReturn("/certificados/sipcs-keystore.p12");
+        when(properties.sslKeyStorePassword()).thenReturn(CHANGE_IT);
+        when(properties.sslKeyStoreType()).thenReturn(PKCS12);
+        when(properties.sslTrustStore())
+                .thenReturn("/certificados/sipcs-truststore.jks");
+        when(properties.sslTrustStorePassword()).thenReturn(CHANGE_IT);
+        when(properties.sslTrustStoreType()).thenReturn("JKS");
+
+        assertEquals("mq-host.example", properties.host());
+        assertEquals(1414, properties.port());
+        assertEquals(QM_SIPCS, properties.qManager());
+        assertEquals(SIPCS_SVRCONN, properties.channel());
+        assertEquals(SIPCS_USER, properties.username());
+        assertEquals("SIPCS.AUDITORIA", properties.filaAuditoria());
+        assertEquals(10, properties.maximoConexoes());
+        assertEquals(5, properties.maximoSessoesPorConexao());
+        assertEquals(
+                "TLS_AES_256_GCM_SHA384",
+                properties.sslCipherSuite()
+        );
+        assertEquals(
+                "/certificados/sipcs-keystore.p12",
+                properties.sslKeyStore()
+        );
+        assertEquals(
+                CHANGE_IT,
+                properties.sslKeyStorePassword()
+        );
+        assertEquals(PKCS12, properties.sslKeyStoreType());
+        assertEquals(
+                "/certificados/sipcs-truststore.jks",
+                properties.sslTrustStore()
+        );
+        assertEquals(
+                CHANGE_IT,
+                properties.sslTrustStorePassword()
+        );
+        assertEquals("JKS", properties.sslTrustStoreType());
+    }
+
+    @Test
+    void devePossuirMapeamentoDeConfiguracaoCorreto() {
+        ConfigMapping configMapping =
+                JmsProperties.class.getAnnotation(ConfigMapping.class);
+
+        StaticInitSafe staticInitSafe =
+                JmsProperties.class.getAnnotation(StaticInitSafe.class);
+
+        assertNotNull(configMapping);
+        assertEquals("config-sipcs", configMapping.prefix());
+        assertNotNull(staticInitSafe);
+    }
+
+    @Test
+    void deveMapearTodosOsMetodosParaAsPropriedadesEsperadas()
+            throws Exception {
+
+        assertWithName("host", "mq-host");
+        assertWithName("port", "mq-port");
+        assertWithName("qManager", "mq-qmgr");
+        assertWithName("channel", "mq-channel");
+        assertWithName("username", "mq-user");
+        assertWithName("filaAuditoria", "mq-auditoria");
+        assertWithName(
+                "maximoConexoes",
+                "mq-pool-max-conexao"
+        );
+        assertWithName(
+                "maximoSessoesPorConexao",
+                "mq-pool-max-sessao-conexao"
+        );
+        assertWithName(
+                "sslCipherSuite",
+                "ssl-cipher-suite"
+        );
+        assertWithName(
+                "sslKeyStore",
+                "ssl-key-store"
+        );
+        assertWithName(
+                "sslKeyStorePassword",
+                "ssl-key-store-password"
+        );
+        assertWithName(
+                "sslKeyStoreType",
+                "ssl-key-store-type"
+        );
+        assertWithName(
+                "sslTrustStore",
+                "ssl-trust-store"
+        );
+        assertWithName(
+                "sslTrustStorePassword",
+                "ssl-trust-store-password"
+        );
+        assertWithName(
+                "sslTrustStoreType",
+                "ssl-trust-store-type"
+        );
+    }
+
+    private void assertWithName(
+            String methodName,
+            String expectedPropertyName
+    ) throws Exception {
+
+        Method method =
+                JmsProperties.class.getMethod(methodName);
+
+        WithName withName =
+                method.getAnnotation(WithName.class);
+
+        assertNotNull(
+                withName,
+                "O método " + methodName + " deve possuir @WithName"
+        );
+
+        assertEquals(
+                expectedPropertyName,
+                withName.value()
+        );
+    }
+}
