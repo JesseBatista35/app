@@ -1,14 +1,20 @@
-O pod que aparece ainda é o -2, da revisão antiga, com as probes erradas, por isso continua reiniciando. O oc set probe atualizou o DC, mas não apareceu um -3. Esse DC provavelmente não tem trigger de ConfigChange, que é comum quando é a release que controla o deploy. Então o rollout precisa ser disparado manualmente:
 
-bash
-oc rollout latest dc/sipcs-auditoria-produz-des -n sipcs-des
-oc get pods -n sipcs-des -l name=sipcs-auditoria-produz-des -w
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get pods -n sipcs-des -l name=sipcs-auditoria-produz-des -w
+NAME                                 READY     STATUS    RESTARTS   AGE
+sipcs-auditoria-produz-des-2-6qcnb   0/1       Running   4          5m
+sipcs-auditoria-produz-des-2-6qcnb   0/1       Running   5         5m
+^C-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc set probe dc/sipcs-auditoria-produz-des -n sipcs-des --liveness --readiness --initial-delay-seconds=180
+deploymentconfig.apps.openshift.io/sipcs-auditoria-produz-des probes updated
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc rollout latest dc/sipcs-auditoria-produz-des -n sipcs-des                                     error: #2 is already in progress (Running).
+-sh-4.2$
 
-Tem que surgir o sipcs-auditoria-produz-des-3-xxxxx, e o -2 deve sumir.
-
-Se quiser deixar igual ao DC antigo, ajuste também o delay inicial de 180 segundos. Não é obrigatório, porque a app sobe em uns 7 segundos:
-
-bash
-oc set probe dc/sipcs-auditoria-produz-des -n sipcs-des --liveness --readiness --initial-delay-seconds=180
-
-Se fizer isso, rode esse comando antes do rollout latest, para sair tudo em uma revisão só.
