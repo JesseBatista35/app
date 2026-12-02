@@ -2,6 +2,7 @@ package br.gov.caixa.sipcs.mq.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
 
 import java.lang.reflect.Method;
@@ -90,7 +91,15 @@ class JmsPropertiesTest {
 
         assertNotNull(configMapping);
         assertEquals("config-sipcs", configMapping.prefix());
-        assertNotNull(staticInitSafe);
+
+        // JmsProperties NAO pode ser @StaticInitSafe: a senha do keystore vem do
+        // cofre BeyondTrust (smallrye-config-source-file-system), que so fica
+        // disponivel no runtime init. Com @StaticInitSafe o Quarkus tenta resolver
+        // ${SIPCS_KEYSTORE_ESTEIRA_MQ} no static init e falha com SRCFG00011.
+        assertNull(
+                staticInitSafe,
+                "JmsProperties nao deve ser @StaticInitSafe (secrets do cofre so existem no runtime init)"
+        );
     }
 
     @Test
