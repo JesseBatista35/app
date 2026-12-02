@@ -1,174 +1,324 @@
-package br.gov.caixa.sipcs.mq.config;
+Skip to main content
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIPCS-auditoria-produz
+/
+SIPCS-auditoria-produz-20261202.1727-1.0.0.2-SNAPSHOT(2)
+Search
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.Mockito.when;
 
-import java.lang.reflect.Method;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
-import io.quarkus.runtime.annotations.StaticInitSafe;
-import io.smallrye.config.ConfigMapping;
-import io.smallrye.config.WithName;
 
-@ExtendWith(MockitoExtension.class)
-class JmsPropertiesTest {
 
-        private static final String CHANGE_IT = "changeit";
-        private static final String SIPCS_SVRCONN = "SIPCS.SVRCONN";
-        private static final String QM_SIPCS = "QM.SIPCS";
-        private static final String SIPCS_USER = "sipcs-user";
-        private static final String PKCS12 = "PKCS12";
 
-    @Mock
-    JmsProperties properties;
 
-    @Test
-    void deveRetornarTodasAsConfiguracoes() {
-        when(properties.host()).thenReturn("mq-host.example");
-        when(properties.port()).thenReturn(1414);
-        when(properties.qManager()).thenReturn(QM_SIPCS);
-        when(properties.channel()).thenReturn(SIPCS_SVRCONN);
-        when(properties.username()).thenReturn(SIPCS_USER);
-        when(properties.filaAuditoria()).thenReturn("SIPCS.AUDITORIA");
-        when(properties.maximoConexoes()).thenReturn(10);
-        when(properties.maximoSessoesPorConexao()).thenReturn(5);
-        when(properties.sslCipherSuite())
-                .thenReturn("TLS_AES_256_GCM_SHA384");
-        when(properties.sslKeyStore())
-                .thenReturn("/certificados/sipcs-keystore.p12");
-        when(properties.sslKeyStorePassword()).thenReturn(CHANGE_IT);
-        when(properties.sslKeyStoreType()).thenReturn(PKCS12);
-        when(properties.sslTrustStore())
-                .thenReturn("/certificados/sipcs-truststore.jks");
-        when(properties.sslTrustStorePassword()).thenReturn(CHANGE_IT);
-        when(properties.sslTrustStoreType()).thenReturn("JKS");
+SIPCS-auditoria-produz
+
+SIPCS-auditoria-produz-20261202.1727-1.0.0.2-SNAPSHOT(2)
+
 
-        assertEquals("mq-host.example", properties.host());
-        assertEquals(1414, properties.port());
-        assertEquals(QM_SIPCS, properties.qManager());
-        assertEquals(SIPCS_SVRCONN, properties.channel());
-        assertEquals(SIPCS_USER, properties.username());
-        assertEquals("SIPCS.AUDITORIA", properties.filaAuditoria());
-        assertEquals(10, properties.maximoConexoes());
-        assertEquals(5, properties.maximoSessoesPorConexao());
-        assertEquals(
-                "TLS_AES_256_GCM_SHA384",
-                properties.sslCipherSuite()
-        );
-        assertEquals(
-                "/certificados/sipcs-keystore.p12",
-                properties.sslKeyStore()
-        );
-        assertEquals(
-                CHANGE_IT,
-                properties.sslKeyStorePassword()
-        );
-        assertEquals(PKCS12, properties.sslKeyStoreType());
-        assertEquals(
-                "/certificados/sipcs-truststore.jks",
-                properties.sslTrustStore()
-        );
-        assertEquals(
-                CHANGE_IT,
-                properties.sslTrustStorePassword()
-        );
-        assertEquals("JKS", properties.sslTrustStoreType());
-    }
+EC DES
+
+Succeeded
 
-    @Test
-    void devePossuirMapeamentoDeConfiguracaoCorreto() {
-        ConfigMapping configMapping =
-                JmsProperties.class.getAnnotation(ConfigMapping.class);
+
+Pipeline
 
-        StaticInitSafe staticInitSafe =
-                JmsProperties.class.getAnnotation(StaticInitSafe.class);
+Tasks
 
-        assertNotNull(configMapping);
-        assertEquals("config-sipcs", configMapping.prefix());
+Variables
 
-        // JmsProperties NAO pode ser @StaticInitSafe: a senha do keystore vem do
-        // cofre BeyondTrust (smallrye-config-source-file-system), que so fica
-        // disponivel no runtime init. Com @StaticInitSafe o Quarkus tenta resolver
-        // ${SIPCS_KEYSTORE_ESTEIRA_MQ} no static init e falha com SRCFG00011.
-        assertNull(
-                staticInitSafe,
-                "JmsProperties nao deve ser @StaticInitSafe (secrets do cofre so existem no runtime init)"
-        );
-    }
+Logs
 
-    @Test
-    void deveMapearTodosOsMetodosParaAsPropriedadesEsperadas()
-            throws Exception {
+Tests
+Agent job
+Started: 02/12/2026, 17:30:26
+Pool:
+Release-Linux-OKD4
+·
+Agent: azp-ads-agent-release-5cd876f98-l8nrh
 
-        assertWithName("host", "mq-host");
-        assertWithName("port", "mq-port");
-        assertWithName("qManager", "mq-qmgr");
-        assertWithName("channel", "mq-channel");
-        assertWithName("username", "mq-user");
-        assertWithName("filaAuditoria", "mq-auditoria");
-        assertWithName(
-                "maximoConexoes",
-                "mq-pool-max-conexao"
-        );
-        assertWithName(
-                "maximoSessoesPorConexao",
-                "mq-pool-max-sessao-conexao"
-        );
-        assertWithName(
-                "sslCipherSuite",
-                "ssl-cipher-suite"
-        );
-        assertWithName(
-                "sslKeyStore",
-                "ssl-key-store"
-        );
-        assertWithName(
-                "sslKeyStorePassword",
-                "ssl-key-store-password"
-        );
-        assertWithName(
-                "sslKeyStoreType",
-                "ssl-key-store-type"
-        );
-        assertWithName(
-                "sslTrustStore",
-                "ssl-trust-store"
-        );
-        assertWithName(
-                "sslTrustStorePassword",
-                "ssl-trust-store-password"
-        );
-        assertWithName(
-                "sslTrustStoreType",
-                "ssl-trust-store-type"
-        );
-    }
+1m 30s
 
-    private void assertWithName(
-            String methodName,
-            String expectedPropertyName
-    ) throws Exception {
+Initialize job
+·
+succeeded
+<1s
 
-        Method method =
-                JmsProperties.class.getMethod(methodName);
+Pre-job: Download secure file
+·
+succeeded
+<1s
 
-        WithName withName =
-                method.getAnnotation(WithName.class);
+Pre-job: Download secure file
+·
+succeeded
+<1s
 
-        assertNotNull(
-                withName,
-                "O método " + methodName + " deve possuir @WithName"
-        );
+Pre-job: Download secure file
+·
+succeeded
+<1s
 
-        assertEquals(
-                expectedPropertyName,
-                withName.value()
-        );
-    }
-}
+Download Artifacts
+·
+succeeded
+1 warning
+<1s
+
+Exportando as variáveis do arquivo Trust Store
+·
+succeeded
+<1s
+
+Recuperando nome do repositório
+·
+succeeded
+
+1s
+
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório
+·
+succeeded
+<1s
+
+Git clone https://devops.caixa/projetos/Infraestrutura/_git/esteira-logs
+·
+succeeded
+<1s
+
+Cria Streams Graylog
+·
+succeeded
+2s
+
+Recupera VEC
+·
+succeeded
+1s
+
+VEC - Aferição
+·
+succeeded
+1 warning
+<1s
+
+Login OpenShift
+·
+succeeded
+<1s
+
+Exportando Variáveis de Ambiente "_ENV."
+·
+succeeded
+<1s
+
+Criando novo Projeto
+·
+succeeded
+<1s
+
+Adicionando ISTIO_INJECTION
+·
+skipped
+
+
+Criando nova APP
+·
+succeeded
+<1s
+
+Atualizando Variáveis de Ambiente
+·
+succeeded
+<1s
+
+Criando Rota Customizada
+·
+succeeded
+<1s
+
+Aplicando Service Mesh
+·
+skipped
+
+
+Git clone https://devops.caixa/projetos/Infraestrutura/_git/esteira-beyondtrust-check
+·
+succeeded
+<1s
+
+Create BT Secret
+·
+succeeded
+<1s
+
+Create BT Shared Volume
+·
+succeeded
+<1s
+
+Create BT Sidecar
+·
+succeeded
+<1s
+
+Create Secret Check Script
+·
+succeeded
+<1s
+
+Create Secret Check
+·
+succeeded
+<1s
+
+Create BT App Mount Volume
+·
+succeeded
+<1s
+
+Exporta Variáveis de Ambiente "_SECRET."
+·
+succeeded
+<1s
+
+Alterando valores placeholder no exec_secret.sh
+·
+succeeded
+<1s
+
+Criando Secrets
+·
+succeeded
+<1s
+
+Vinculando Secrets
+·
+succeeded
+<1s
+
+Adicionando Multiplas Secrets
+·
+succeeded
+1s
+
+Executando Tag na Imagem do ambiente de build OKD3, OKD4 e OCP
+·
+succeeded
+20s
+
+Concedendo Acesso OKD
+·
+succeeded
+<1s
+
+Verificando IP de Saída
+·
+succeeded
+<1s
+
+Configurando IP de Saída - deployment
+·
+skipped
+
+
+Configurando IP de Saída - deploymentconfig
+·
+succeeded
+<1s
+
+Cadastrando no Portal IIF
+·
+succeeded
+<1s
+
+Verificando Status do Deployment
+·
+succeeded
+47s
+
+Logs da Aplicação
+·
+succeeded
+<1s
+
+Resumo da Release
+·
+succeeded
+<1s
+
+Coletando dados da imagem
+·
+succeeded
+3s
+
+Atualizando versão no PortalIF
+·
+succeeded
+<1s
+
+Realizando Logout OKD
+·
+succeeded
+<1s
+
+Finalize Job
+·
+succeeded
+<1s
+View detailed logs
+Showing 24 deployments
+
+Showing 25 deployments
+
+Showing 24 deployments
+
+Showing 24 deployments
+
+Row 2
+
+Showing 25 deployments
+
+Showing filters 1 through 2
+
+Showing 26 deployments
+
+Showing 27 deployments
+
+Row 4
+
+Row 3
+
+Row 4
+
+Showing 26 deployments
+
+Row 2
+
+Showing 26 deployments
+
+Expanded
+
+Row 3
+
+Collapsed
+
+Row 2
+
+Row 2
+
+
+
+
+pasouuu... me ajdua a explciar em sala o que fizemos
+
+
+porem nao mandei nalda ainda se puder mandar o contexto todo de forma resumida msg para temas
