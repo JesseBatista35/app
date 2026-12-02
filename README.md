@@ -1,32 +1,14 @@
+O pod que aparece ainda é o -2, da revisão antiga, com as probes erradas, por isso continua reiniciando. O oc set probe atualizou o DC, mas não apareceu um -3. Esse DC provavelmente não tem trigger de ConfigChange, que é comum quando é a release que controla o deploy. Então o rollout precisa ser disparado manualmente:
 
+bash
+oc rollout latest dc/sipcs-auditoria-produz-des -n sipcs-des
+oc get pods -n sipcs-des -l name=sipcs-auditoria-produz-des -w
 
-You have access to 1012 projects, the list has been suppressed. You can list all projects with 'oc projects'
+Tem que surgir o sipcs-auditoria-produz-des-3-xxxxx, e o -2 deve sumir.
 
-Using project "sipcs-des".
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ grep -h -A8 -E 'livenessProbe|readinessProbe' ~/bkp-sipcs-auditoria-*/deploymentconfig*.yaml ~/bkp-dc-sipcs-auditoria-produz-des-*.yaml 2>/dev/null | grep -E 'Probe|path|port|initialDelay'
-        livenessProbe:
-            path: /cartoes/cartao-credito/auditoria/produz/health/live
-            port: 8080
-          initialDelaySeconds: 180
-        readinessProbe:
-            path: /cartoes/cartao-credito/auditoria/produz/health/ready
-            port: 8080
-          initialDelaySeconds: 180
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc set probe dc/sipcs-auditoria-produz-des -n sipcs-des --liveness  --get-url=http://:8080/cartoes/cartao-credito/auditoria/produz/health/live
-deploymentconfig.apps.openshift.io/sipcs-auditoria-produz-des probes updated
--sh-4.2$ oc set probe dc/sipcs-auditoria-produz-des -n sipcs-des --readiness --get-url=http://:8080/cartoes/cartao-credito/auditoria/produz/health/ready
-deploymentconfig.apps.openshift.io/sipcs-auditoria-produz-des probes updated
--sh-4.2$ oc get pods -n sipcs-des -l name=sipcs-auditoria-produz-des -w
-NAME                                 READY     STATUS    RESTARTS   AGE
-sipcs-auditoria-produz-des-2-6qcnb   0/1       Running   3          4m
+Se quiser deixar igual ao DC antigo, ajuste também o delay inicial de 180 segundos. Não é obrigatório, porque a app sobe em uns 7 segundos:
 
+bash
+oc set probe dc/sipcs-auditoria-produz-des -n sipcs-des --liveness --readiness --initial-delay-seconds=180
 
-
-sipcs-auditoria-produz-des-2-6qcnb   0/1       Running   4         4m
-
+Se fizer isso, rode esse comando antes do rollout latest, para sair tudo em uma revisão só.
