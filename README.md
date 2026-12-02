@@ -1,24 +1,51 @@
-Checar
 
-Abra um novo debug no bastion (o pod agora é o -69):
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc login --token=sha256~NlO_st--0uCXISpN8Jin3o6WjQnLi7LAhI5ET3am6rg --server=https://api.nprd.caixa:6443
+Logged into "https://api.nprd.caixa:6443" as "p585600@corp.caixa.gov.br" using the token provided.
 
-bash
-oc debug dc/sipcs-auditoria-produz-des -n sipcs-des -c sipcs-auditoria-produz-des
+You have access to 1012 projects, the list has been suppressed. You can list all projects with 'oc projects'
 
-Dentro do debug:
+Using project "sipcs-des".
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc debug dc/sipcs-auditoria-produz-des -n sipcs-des -c sipcs-auditoria-produz-des
+Debugging with pod/sipcs-auditoria-produz-des-debug, original command: <image entrypoint>
+Waiting for pod to start ...
+If you don't see a command prompt, try pressing enter.
+sh-4.4$ env | grep -i -E 'SMALLRYE|VAULT'
+SMALLRYE_CONFIG_SOURCE_FILE_LOCATIONS=/usr/src/app/secrets_files/SIPCS_DES/
+sh-4.4$ ls -la /usr/src/app/secrets_files/SIPCS_DES/
+total 8
+drwxr-xr-x. 2 1337 root  80 Dec  2 16:07 .
+drwxrwxrwt. 3 root root  60 Dec  2 16:07 ..
+-rw-r--r--. 1 1337 root   7 Dec  2 16:07 spcsrb01_db2_rel
+-rw-r--r--. 1 1337 root 729 Dec  2 16:07 spcsrb01_db2_rel_Metadata
+sh-4.4$ ls /deployments/lib/main | grep -i smallrye-config
+io.smallrye.config.smallrye-config-3.3.2.jar
+io.smallrye.config.smallrye-config-common-3.3.2.jar
+io.smallrye.config.smallrye-config-core-3.3.2.jar
+io.smallrye.config.smallrye-config-source-file-system-3.13.2.jar
+sh-4.4$
+sh-4.4$ exit
+exit
 
-bash
-env | grep -i -E 'SMALLRYE|VAULT'
-ls -la /usr/src/app/secrets_files/SIPCS_DES/
-ls /deployments/lib/main | grep -i smallrye-config
-
-Em outro terminal, no bastion, porque o oc não existe dentro do pod:
-
-bash
-oc get dc sipcs-auditoria-produz-des -n sipcs-des -o yaml | grep -i -A8 -E 'envFrom|SMALLRYE'
-Como ler o resultado
-Sem SMALLRYE_CONFIG_SOURCE_FILE_LOCATIONS, ou com o valor #{VAULT_LOCATION}# literal: é a Library. Troque a linha por _ENV.SMALLRYE_CONFIG_SOURCE_FILE_LOCATIONS = /usr/src/app/secrets_files/SIPCS_DES. Um path não é segredo, então não precisa ficar como _SECRET.
-Variável correta, mas sem smallrye-config-source-file-system-*.jar no lib/main: a build não empacotou a dependência, e é preciso gerar nova build e tag.
-Jar presente com versão 3.13.x e core smallrye-config-3.3.x: é com o dev. Ele deve tirar a <version>3.13.2</version> do pom para o BOM do Quarkus alinhar a versão, depois gerar nova build e tag.
-
-Me manda a saída que eu te digo qual dos três é.
+Removing debug pod ...
+-sh-4.2$ oc get dc sipcs-auditoria-produz-des -n sipcs-des -o yaml | grep -i -A8 -E 'envFrom|SMALLRYE'
+        - name: SMALLRYE_CONFIG_SOURCE_FILE_LOCATIONS
+          valueFrom:
+            secretKeyRef:
+              key: SMALLRYE_CONFIG_SOURCE_FILE_LOCATIONS
+              name: sipcs-auditoria-produz-des
+        image: default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sipcs-auditoria-produz:20261201.2255-1.0.0.2-SNAPSHOT
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /cartoes/cartao-credito/auditoria/produz/health/live
+            port: 8080
+-sh-4.2$
