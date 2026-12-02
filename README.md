@@ -17,48 +17,33 @@ Esse DC já tem as variáveis certas, então deve subir no mesmo estado de antes
 
 
 
-2026-12-02T19:55:11.3188240Z ##[section]Starting: Criando nova APP
-2026-12-02T19:55:11.3191718Z ==============================================================================
-2026-12-02T19:55:11.3191799Z Task         : Bash
-2026-12-02T19:55:11.3191876Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-02T19:55:11.3191938Z Version      : 3.227.0
-2026-12-02T19:55:11.3191981Z Author       : Microsoft Corporation
-2026-12-02T19:55:11.3192069Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-02T19:55:11.3192141Z ==============================================================================
-2026-12-02T19:55:11.4760190Z Generating script.
-2026-12-02T19:55:11.4771383Z ========================== Starting Command Output ===========================
-2026-12-02T19:55:11.4783749Z [command]/usr/bin/bash /opt/ads-agent/_work/_temp/941499ff-3a84-4a5a-bbdd-b46fbe9d31db.sh
-2026-12-02T19:55:11.4981117Z OKD4 NPRD - des, tqs ou hmp
-2026-12-02T19:55:11.5645647Z Client Version: v4.2.0-alpha.0-1394-g45460a5
-2026-12-02T19:55:11.5646231Z Server Version: 4.12.0-0.okd-2023-04-16-041331
-2026-12-02T19:55:11.5647203Z Kubernetes Version: v1.25.0-2824+27e744f55d2e99-dirty
-2026-12-02T19:55:11.6944675Z Essa aplicação já está criada.
-2026-12-02T19:55:11.7729865Z Error from server (NotFound): deploymentconfigs.apps.openshift.io "sipcs-auditoria-produz-des" not found
-2026-12-02T19:55:11.7780849Z ##[error]Bash exited with code '1'.
-2026-12-02T19:55:11.7814533Z ##[section]Finishing: Criando nova APP
+1. Listar o que sobrou do módulo:
 
+bash
+oc get all,route,cm,secret,pvc,hpa -n sipcs-des -o name | grep auditoria-produz
 
+2. Backup de tudo que apareceu:
 
+bash
+mkdir -p ~/bkp-sipcs-auditoria-$(date +%H%M) && cd $_
+for o in $(oc get all,route,cm,secret,pvc,hpa -n sipcs-des -o name | grep auditoria-produz); do
+  oc get $o -n sipcs-des -o yaml > $(echo $o | tr '/' '_').yaml
+done
+ls -l
 
--sh-4.2$ oc get dc,rc,pods,secret -n sipcs-des | grep auditoria-produz
+3. Apagar os objetos, exceto secrets e PVCs:
 
+bash
+oc get all,route,cm,hpa -n sipcs-des -o name | grep auditoria-produz
+# confira a lista acima antes de apagar
+oc get all,route,cm,hpa -n sipcs-des -o name | grep auditoria-produz | xargs oc delete -n sipcs-des
+oc get all,route -n sipcs-des -o name | grep auditoria-produz   # deve voltar vazio
 
-pod/sipcs-auditoria-produz-des-71-bpc8x-debug-758fb        1/1       Running            0                 38m
+Manter os dois secrets (sipcs-auditoria-produz-des e bt-client-secret-...) é seguro: eles já existiam nas releases anteriores e a esteira os atualiza. Se aparecer algum PVC, não apague, porque é dado.
 
-secret/bt-client-secret-sipcs-auditoria-produz-des                  Opaque                                2         20h
-secret/sipcs-auditoria-produz-des                                   Opaque                                1         15m
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc delete pod sipcs-auditoria-produz-des-71-bpc8x-debug-758fb -n sipcs-des
-pod "sipcs-auditoria-produz-des-71-bpc8x-debug-758fb" deleted
--sh-4.2$
--sh-4.2$
--sh-4.2$
+4. Rode a release de DES. Agora ela deve entrar na criação da app.
+
+Se a "Criando nova APP" ainda disser "Essa aplicação já está criada", me manda o resultado do comando do passo 1. Vai ter sobrado algum objeto, e ele é o que o script usa na checagem.
 
 
 
