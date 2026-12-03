@@ -1,6 +1,5 @@
-À CAIXA,
+<img width="1396" height="972" alt="image" src="https://github.com/user-attachments/assets/aa64a356-8d8e-4852-9863-fe9fc721ad0b" />
 
-A demanda trata de permissão de acesso no Azure DevOps (visibilidade do projeto "Caixa"), sem relação com falha ou parametrização da esteira DES/TQS. Para o projeto aparecer na listagem, o usuário precisa ter leitura no nível do projeto. Permissões dadas aos grupos SIIAG_IAG_DEV/SIIAG_2_DEV apenas em repositórios ou pipelines não tornam o projeto visível. Orientamos abrir a solicitação junto à equipe responsável pela administração de acessos do Azure DevOps, verificando também se os grupos corretos são os do sistema SIRAN.
 
-Atte.,
-Esteira DevOps NPRD
+
+Boa tarde, Isso mesmo Jesse Mouta Pereira Batista. PDF gerado com sucesso.
