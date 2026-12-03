@@ -1,160 +1,24 @@
-Skip to main content
-projetos
-/
-Caixa
-/
-Pipelines
-/
-Releases
-/
-SIACG-agenda-gde
-Search
+Release SIACG-agenda-gde (definitionId 6743) ajustada para o modelo VM no EC DES, conforme solicitado:
 
+Library: criada a SIACG-AGENDA-GDE-DES, com as variáveis do arquivo informado (banco, proxy, SSO e NFS), complementada com as variáveis de batch e JVM, e vinculada ao EC DES.
 
+Stage EC DES: as tasks de OKD4 foram substituídas pelas tasks da esteira VM, no mesmo padrão de releases batch com Control-M:
 
+Recupera Download Secure File Default NPRD
+Cria_VM_Terraform (template controlm-21.300-AG-DATA-openjdk21-rhel93-v003, com OpenJDK 21 e agente Control-M)
+Recupera_Pacote_AlteraConfig
+NFS (nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIACG → /SIACG)
+Deploy Batch
+CONTROL-M (servidor sspdeaprlx0028)
 
+Também foram incluídos os artifacts da esteira (esteira-jboss-vm-v2 e terraform-esteira) e as variáveis de VM e Control-M com escopo EC DES. Os grupos de variáveis de OKD ficaram restritos aos stages TQS, HMP e PRD.
 
+EC TQS: mantido em OKD4, conforme solicitado. A migração pode ser feita após a validação em DES.
 
+Observações:
 
+A primeira execução do EC DES vai provisionar uma VM nova. Fica a cargo do time de desenvolvimento executar a release e validar.
+Não existe repositório de config do SIACG-agenda-gde. Se a task Recupera_Pacote_AlteraConfig exigir esse repositório, será necessário criar o SIACG-agenda-gde-config.
+Por ser uma VM nova, podem ser necessárias liberações de firewall (comunicação com o Control-M e com os bancos) e a liberação do export NFS para o IP da VM.
 
-All pipelines
-
-SIACG
-
-SIACG-agenda-gde
-Predefined variables
-Filter by keywords
-Scope
-
-
-AG_JAVA_HOME
-/opt/ctmage/JRE
-AGCMNDATA
-18007
-
-AMBIENTE
-des
-AMBIENTE
-tqs
-AMBIENTE
-hmp
-AMBIENTE
-prd
-AMBIENTE_BUILD
-build-images-ads
-ATCMNDATA
-8007
-CGC_UNIDADE_DES
-7390
-CGC_UNIDADE_OPS
-7259
-CM_64_LIST
-OS | AI | DATABASE
-CM_LIST_SENT2CTMS
-OS | AI | DATABASE
-CMLIST
-OS | AI | DATABASE
-CODE_VERSION
-9.0.21.200
-CTMPERMHOSTS
-sspdeaprlx0028
-CTMSHOST
-sspdeaprlx0028
-FD_NUMBER
-DRKAI.9.0.21.200
-fortify_disable
-false
-http_context_additional
-http_context_default
-/siacg-agenda-gde
-http_sso
-no
-PASSWORD_TRUSTSTORE
-changeit
-produto_nome_vm
-Jboss EAP
-produto_versao_vm
-7.1
-sistema_ambiente
-des
-sistema_nome
-siacg-agenda-gde
-SISTEMAAMBIENTE
-des
-SISTEMAAMBIENTE
-tqs
-SISTEMAAMBIENTE
-hmp
-SISTEMAAMBIENTE
-prd
-SISTEMANOME
-SIACG-agenda-gde
-SITE
-ctc_nprd
-SITE
-okd4_nprd
-SITE
-okd4_nprd
-SITE
-okd4_prd
-TemplateRelease_OKD
-openshift/quarkus-caixa-release
-tf_var_template_name
-controlm-21.300-AG-DATA-openjdk21-rhel93-v003
-UNIDADE
-BR
-vm_destroy_before_create
-
-1 pipelines found
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Expanded
-
-Collapsed
-
-Expanded
-
-Collapsed
-
-Expanded
-
-Showing 5 items.
-
-Collapsed
-
-Showing 5 items.
-
-Expanded
-
-Collapsed
-
-Expanded
-
-Collapsed
-
-
-
-<img width="1712" height="833" alt="image" src="https://github.com/user-attachments/assets/194a8aab-d523-4feb-9a46-8b567930f3fc" />
-
-
-
-nao temos o repo de config dele
-
-
-<img width="697" height="506" alt="image" src="https://github.com/user-attachments/assets/8f5c8b8a-0ef8-4b99-95d4-50aed28a6cf0" />
-
-
-pode cipiar de algun dessese?
+Em caso de falha na execução, favor abrir nova demanda informando a task e o log do erro.
