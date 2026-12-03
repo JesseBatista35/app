@@ -5,6 +5,10 @@ projetos
 Caixa
 /
 Pipelines
+/
+Releases
+/
+SIACG-agenda-gde
 Search
 
 
@@ -37,7 +41,6 @@ SIACG-agenda-gde
 Predefined variables
 SonarQube Variables (1)
 Variáveis com dados do SonarQube
-
 Scopes: Release
 Usuario-Azure-DevOps (12)
 Scopes: Release
@@ -52,8 +55,11 @@ WO0000072264656 - Config Portal Infrafácil NO_PROXY cadsvgerap027-1.intra.caixa
 Scopes: Release
 Compartilhamentos (4)
 Scopes: Release
-ADAPTER_VARIABLES (9)
-Variáveis disponíveis para todas os projetos do tipo ADAPTER.
+TERRAFORM-ESTEIRA-NPRD (17)
+Variáveis do terraform para automação de ambientes
+Scopes: EC DES
+SIACG-AGENDA-GDE-DES (19)
+WO0000082534383
 Scopes: EC DES
 EGRESS_IP_OKD (88)
 WO0000072264656 - Config Portal Infrafácil NO_PROXY
@@ -66,20 +72,7 @@ Credenciais para o Cluster OKD4 de NPRD (DES/TQS/HMP)
 Scopes: EC TQS,EC HMP
 OKD-4-APL (12)
 Scopes: EC PRD
-ADAPTER_VARIABLES - SIACM Cartões (7)
-Variáveis disponíveis para todas os projetos do tipo ADAPTER.
-Scopes: EC DES
 |Manage variable groups
-No pipelines match your search
-
-Select a release pipeline to view its releases
-
-410 pipelines found
-
-Select a release pipeline to view its releases
-
-30 pipelines found
-
 Select a release pipeline to view its releases
 
 9 pipelines found
@@ -90,33 +83,38 @@ Select a release pipeline to view its releases
 
 Showing filters 1 through 2
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+1 pipelines found
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+Expanded
 
-List item selected
+Collapsed
 
-List item deselected
+Expanded
 
-List item selected
+Collapsed
 
-List item selected
+Expanded
+
+Collapsed
+
+Expanded
+
+Collapsed
+
+Expanded
+
+Collapsed
 
 
 
-
-fica asim entao
-
-
-e aqui com ofica?
 
 
 Skip to main content
@@ -126,6 +124,10 @@ projetos
 Caixa
 /
 Pipelines
+/
+Releases
+/
+SIACG-agenda-gde
 Search
 
 
@@ -178,6 +180,10 @@ fortify_disable
 false
 PASSWORD_TRUSTSTORE
 changeit
+sistema_ambiente
+des
+sistema_nome
+siacg-agenda-gde
 SISTEMAAMBIENTE
 des
 SISTEMAAMBIENTE
@@ -189,22 +195,20 @@ prd
 SISTEMANOME
 SIACG-agenda-gde
 SITE
+ctc_nprd
+SITE
+okd4_nprd
+SITE
 okd4_nprd
 SITE
 okd4_prd
 TemplateRelease_OKD
 openshift/quarkus-caixa-release
+tf_var_template_name
+controlm-21.300-AG-DATA-openjdk21-rhel93-v003
 UNIDADE
 BR
-Select a release pipeline to view its releases
-
-410 pipelines found
-
-Select a release pipeline to view its releases
-
-30 pipelines found
-
-Select a release pipeline to view its releases
+vm_destroy_before_create
 
 9 pipelines found
 
@@ -214,35 +218,243 @@ Select a release pipeline to view its releases
 
 Showing filters 1 through 2
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+1 pipelines found
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+Showing filters 1 through 2
 
-List item selected
+Expanded
 
-List item selected
+Collapsed
 
-List item deselected
+Expanded
 
-List item selected
+Collapsed
 
-List item selected
+Expanded
+
+Collapsed
+
+Expanded
+
+Collapsed
+
+Expanded
+
+Collapsed
 
 Showing filters 1 through 2
 
 
 
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIACG-agenda-gde
+Search
 
 
-e as taks de des como fica?
+Caixa
 
-<img width="1023" height="948" alt="image" src="https://github.com/user-attachments/assets/0d6b5144-566e-48a7-bb76-e59a371bc99d" />
+Overview
+
+Boards
+
+Repos
+
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
+
+Test Plans
+
+Artifacts
+Project settings
+All pipelines
+
+SIACG
+
+SIACG-agenda-gde
+Recupera_Pacote_AlteraConfig
+Task version
+15.*
+Display name
+Recupera_Pacote_AlteraConfig
+AMBIENTE
+$(AMBIENTE)
+AZPAT
+$(AZPAT)
+AZUSER
+$(AZUSER)
+HASH_BUILD
+$(HASH_BUILD)
+HASH_RELEASE
+$(HASH_RELEASE)
+REPO_FINAL_NAME
+$(REPO_FINAL_NAME)
+sistema_ambiente
+$(sistema_ambiente)
+sistema_nome
+$(sistema_nome)
+SITE
+$(SITE)
+URL_DEPLOY
+$(URL_DEPLOY)
+Control Options
+Output Variables
+9 pipelines found
+
+Select a release pipeline to view its releases
+
+5 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+1 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Task removed
+
+Task removed
+
+Task removed
+
+Task removed
+
+Task removed
+
+Task added
+
+Task added
+
+Task added
+
+Task added
+
+Task added
+
+
+
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIACG-agenda-gde
+Search
+
+
+Caixa
+
+Overview
+
+Boards
+
+Repos
+
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
+
+Test Plans
+
+Artifacts
+Project settings
+All pipelines
+
+SIACG
+
+SIACG-agenda-gde
+NFS
+Task version
+1.*
+Display name
+NFS
+ANSIBLE_VAULT
+$(ANSIBLE_VAULT)
+NFS_PATH
+/opt/ads-agent/esteira-nfs/nfs.py
+PW_ALOCAIP
+$(PW_ALOCAIP)
+PW_ISILON
+$(PW_ISILON)
+Control Options
+Output Variables
+9 pipelines found
+
+Select a release pipeline to view its releases
+
+5 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+1 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Task removed
+
+Task removed
+
+Task removed
+
+Task removed
+
+Task removed
+
+Task added
+
+Task added
+
+Task added
+
+Task added
+
+Task added
 
 
 
