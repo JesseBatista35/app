@@ -1,13 +1,172 @@
-Conforme informação do dev, a esteira está dando erro mesmo com upgrade do gradle. Pela análise dele, o erro ocorre porque "a pasta /opt/ferramentas/gradle/gradle-8.5 não existe no servidor do agente Linux (agent-mobile-linux-2024)", encerrando o processo. Para corrigir, seria necessário "fazer as configurações de acordo com a versão".
+Skip to main content
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIECO-Android-ORIGINAL
+/
+SIECO-Android-ORIGINAL 1.4.8 | ID 564861 | Code 271564865
+Search
 
-Favor verificar.
-
-Agradecemos desde já.
-
-Branch: features/upgrade_gradle_12_2026_MERGED 
-Commit: 65a6537cb593fd4bc1eb123fb98786fc2ae92f0d
 
 
 
 
-<img width="698" height="229" alt="Captura+de+tela+2026-12-02+191846" src="https://github.com/user-attachments/assets/bb6d700b-f1c8-4f8f-a97c-715086f4ac60" />
+
+
+
+SIECO-Android-ORIGINAL
+
+SIECO-Android-ORIGINAL 1.4.8 | ID 564861 | Code 271564865
+
+
+DES
+
+Succeeded
+
+
+Pipeline
+
+Tasks
+
+Variables
+
+Logs
+
+Tests
+Agent job
+Started: 03/12/2026, 11:39:17
+Pool:
+Mobilidade-Linux
+·
+Agent: AgentMobile-015
+
+1m 51s
+
+Initialize job
+·
+succeeded
+<1s
+
+Download Artifacts
+·
+succeeded
+2s
+
+Validação de Integridade
+·
+succeeded
+<1s
+
+Log - Branch expirada
+·
+skipped
+
+
+Verifica Versão do Pacote no Binario
+·
+succeeded
+<1s
+
+Verifica Versão da Tag no Repositório
+·
+succeeded
+<1s
+
+Build Gradle
+·
+succeeded
+1m 20s
+
+Assinatura do Aplicativo - Android
+·
+succeeded
+2s
+
+Nexus Upload - APP
+·
+succeeded
+3s
+
+Criação de Tag - Version-typeApp-Build
+·
+succeeded
+<1s
+
+Atualiza nome da Release - Android Default
+·
+succeeded
+<1s
+
+Atualiza nome da Release - Android Default
+·
+succeeded
+<1s
+
+Definindo Version no Fortify
+·
+succeeded
+<1s
+
+Checagem de bypass
+·
+succeeded
+<1s
+
+Definindo variáveis Fortify
+·
+skipped
+
+
+Criando Application no Fortify
+·
+skipped
+
+
+Criando Version no Fortify
+·
+skipped
+
+
+Herdando Atributos
+·
+skipped
+
+
+Iniciando Análise no Fortify
+·
+skipped
+
+
+Revogando Token
+·
+succeeded
+<1s
+
+Download App - Nexus
+·
+succeeded
+<1s
+
+Android - Firebase Distribution App
+·
+succeeded
+19s
+
+Finalize Job
+·
+succeeded
+<1s
+Row 2
+
+
+
+
+
+<img width="1782" height="886" alt="image" src="https://github.com/user-attachments/assets/bdff2e14-4a49-46a5-be22-9bc2428d1410" />
+
+
