@@ -1,5 +1,4 @@
 Skip to main content
-Azure DevOps
 projetos
 /
 Caixa
@@ -8,287 +7,139 @@ Pipelines
 /
 Releases
 /
-SIACG-agenda-gde
+SIIFX-caixinhas-batch
 Search
 
 
-Caixa
 
-Overview
 
-Boards
 
-Repos
 
-Pipelines
-Pipelines
-Environments
-Releases
-Library
-Task groups
-Deployment groups
-Portal Infra
 
-Test Plans
 
-Artifacts
-Project settings
 All pipelines
 
-SIACG
+SIIFX
 
-SIACG-agenda-gde
-Cria_VM_Terraform
-Task version
-2.*
-Display name
-Cria_VM_Terraform
-AZPAT
-$(AZPAT)
-AZUSER
-$(AZUSER)
-CGC_UNIDADE_DES
-$(CGC_UNIDADE_DES)
-CGC_UNIDADE_OPS
-$(CGC_UNIDADE_OPS)
-DIR_ANSIBLE
-$(DIR_ANSIBLE)
-echo "$ip" | xargs
-$(echo "$ip" | xargs)
-HOME_ADS_AGENT
-$(HOME_ADS_AGENT)
-sistema_ambiente
-$(sistema_ambiente)
-sistema_nome
-$(sistema_nome)
-site
-$(site)
-tf_var_quant
-$(tf_var_quant)
-TOKEN_INFRAFACIL_MUDANCA
-$(TOKEN_INFRAFACIL_MUDANCA)
-VALIDA_VEC
-$(VALIDA_VEC)
-vm_destroy_before_create
-$(vm_destroy_before_create)
-vm_servers_recreate
-$(vm_servers_recreate)
-Control Options
-Output Variables
-Select a release pipeline to view its releases
+SIIFX-caixinhas-batch
+Predefined variables
+Filter by keywords
+Scope
+
 
-5 pipelines found
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-1 pipelines found
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task added
-
-Task added
-
-Task added
-
-Task added
-
-Task added
-
-Showing filters 1 through 2
-
-
-Skip to main content
-Azure DevOps
-projetos
-/
-Caixa
-/
-Pipelines
-/
-Releases
-/
-SIACG-agenda-gde
-Search
-
-
-Caixa
-
-Overview
-
-Boards
-
-Repos
-
-Pipelines
-Pipelines
-Environments
-Releases
-Library
-Task groups
-Deployment groups
-Portal Infra
-
-Test Plans
-
-Artifacts
-Project settings
-All pipelines
-
-SIACG
-
-SIACG-agenda-gde
-Deploy Batch
-Task version
-1.*
-Display name
-Deploy Batch
-DIR_ANSIBLE
-$(DIR_ANSIBLE)
-HOME_ADS_AGENT
-$(HOME_ADS_AGENT)
-quantidade_vm
-$(quantidade_vm)
-sistema_ambiente
-$(sistema_ambiente)
-sistema_nome
-$(sistema_nome)
-site
-$(site)
-URL_DEPLOY
-$(URL_DEPLOY)
-Control Options
-Output Variables
-Select a release pipeline to view its releases
-
-5 pipelines found
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-1 pipelines found
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task added
-
-Task added
-
-Task added
-
-Task added
-
-Task added
-
-Showing filters 1 through 2
-
-Skip to main content
-Azure DevOps
-projetos
-/
-Caixa
-/
-Pipelines
-/
-Releases
-/
-SIACG-agenda-gde
-Search
-
-
-Caixa
-
-Overview
-
-Boards
-
-Repos
-
-Pipelines
-Pipelines
-Environments
-Releases
-Library
-Task groups
-Deployment groups
-Portal Infra
-
-Test Plans
-
-Artifacts
-Project settings
-All pipelines
-
-SIACG
-
-SIACG-agenda-gde
-CONTROL-M
-Task version
-1.*
-Display name
-CONTROL-M
+AG_JAVA_HOME
+/opt/ctmage/JRE
 AGCMNDATA
-$(AGCMNDATA)
+18008
+
+AGCMNDATA
+8008
 ATCMNDATA
-$(ATCMNDATA)
+18007
+ATCMNDATA
+8007
 CGC_UNIDADE_DES
-$(CGC_UNIDADE_DES)
+7390
 CGC_UNIDADE_OPS
-$(CGC_UNIDADE_OPS)
+7259
+CM_64_LIST
+OS | AI | DATABASE
+CM_LIST_SENT2CTMS
+OS | AI | DATABASE
+CMLIST
+OS | AI | DATABASE
+CODE_VERSION
+9.0.21.200
 CTMPERMHOSTS
-$(CTMPERMHOSTS)
+sspdeaprlx0028
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+dt7261lx444
 CTMSHOST
-$(CTMSHOST)
-DIR_ANSIBLE
-$(DIR_ANSIBLE)
-HOME_ADS_AGENT
-$(HOME_ADS_AGENT)
+sspdeaprlx0028
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+dt7261lx444
+FD_NUMBER
+DRKAI.9.0.21.200
+http_context_additional
+http_context_default
+/siifx-caixinhas-batch
+http_sso
+no
+produto_nome_vm
+Jboss EAP
+produto_versao_vm
+7.1
 sistema_ambiente
-$(sistema_ambiente)
+des
+sistema_ambiente
+tqs
+sistema_ambiente
+des
+sistema_ambiente
+hmp
+sistema_ambiente
+des
+sistema_ambiente
+prd
+sistema_ambiente
+prd
 sistema_nome
-$(sistema_nome)
-site
-$(site)
-Control Options
-Output Variables
+siifx-caixinhas-batch
+sistema_nome
+siifx-caixinhas-batch-vm-tgs
+sistema_nome
+siifx-caixinhas-batch-vm-tge
+SITE
+ctc_nprd
+SITE
+ctc_npcn
+SITE
+dtc_pcn
+tf_var_template_name
+controlm-21.300-AG-DATA-openjdk21-rhel93-v003
+vm_destroy_before_create
+
+Expanded
+
+Collapsed
+
 Select a release pipeline to view its releases
 
-5 pipelines found
+3 pipelines found
+
+Select a release pipeline to view its releases
+
+2 pipelines found
+
+Row 3
+
+Collapsed
+
+Expanded
+
+Collapsed
+
+Expanded
+
+Showing filters 1 through 2
+
+Expanded
+
+Collapsed
+
+Row 2
 
 Showing filters 1 through 2
 
@@ -296,37 +147,11 @@ Showing filters 1 through 2
 
 Showing filters 1 through 2
 
-1 pipelines found
-
 Showing filters 1 through 2
 
 Showing filters 1 through 2
 
-Showing filters 1 through 2
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task removed
-
-Task added
-
-Task added
-
-Task added
-
-Task added
-
-Task added
-
-Showing filters 1 through 2
 
 
 
-
-
+FO CAIXINHAS SAO ESSASS
