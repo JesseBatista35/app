@@ -1,33 +1,19 @@
-Favor encaminhar preferencialmente ao Jessé Mouta Pereira Batista - P585600.
-
-Ajsutar a release SIACG-agenda-gde (https://devops.caixa/projetos/Caixa/_release?definitionId=6743)
-
-Infelizmente no momento da criação da release não escolhemos o template correto. Atualmente está OKD4 e precisamos ajustar para VM.
-
-Favor configurar o EC DES para VM springboot. Imagino que o template seja algo como: springboot-caixa-release
-
-Nesse momento somente DES. Assim que estiver validado é possível evoluir para TQS.
-
-Adicionar também as tasks: NFS e CONTROL-M
-
-Favor criar a library SIACG-AGENDA-GDE-DES com as informações  do arquivo Library_SIACG-AGENDA-GDE-DES.txt disponível no link:
-   https://fontes.des.caixa/-/snippets/1126/raw/main/Library_SIACG-AGENDA-GDE-DES.txt?inline=false
-
-A VM de destino em DES será uma nova VM.
-
-Os dados do NFS estão na library citada acima.
-
-Os dados do ControlM são:
-
-Servidor de DES: https://controlmdesbaixa.caixa:8443/
-Agente: A expectativa é que o agente Control-M esteja na VM e somente ele será startado pela esteira. A porta de comunicação do agente deve ser alguma padrão.
-
-VM Linux
-│
-├── Control-M Agent
-│
-├── mensageria-dda.jar
-├── importador-agenda.jar
-├── importador-boletos-pagos.jar
-├── conciliador-boletos.jar
-└── exportador-boleto-dinamico.jar
+HTTP_NON_PROXY_HOSTS	*.caixa|*.corecaixa|*.extranet.caixa
+HTTP_PROXY_HOST	proxydes.caixa
+HTTP_PROXY_PORT	80
+HTTPS_NON_PROXY_HOSTS	*.caixa|*.corecaixa|*.extranet.caixa
+HTTPS_PROXY_HOST	proxydes.caixa
+HTTPS_PROXY_PORT	80
+JDBC_ORACLE_CONNECTION_URL	jdbc:oracle:thin:@cnpexdadvm01-scan4.extra.caixa.gov.br:1521/CDBD08NGPDB007
+JDBC_ORACLE_PASSWORD	Orades001
+JDBC_ORACLE_USERNAME	ACG_DES_001
+JDBC_SQLSERVER_CONNECTION_URL	jdbc:sqlserver://;serverName=cbrdedadnt006.extra.caixa.gov.br;port=21155;databaseName=ACGDB001;trustServerCertificate=true;useBulkCopyForBatchInsert=true
+JDBC_SQLSERVER_PASSWORD	_gitecgo_
+JDBC_SQLSERVER_USER	acg_des_001
+SSO_URL_INTERNET	https://logindes.caixa.gov.br
+SSO_URL_INTRANET	https://login.des.caixa	
+AUTH_SERVER_URL	https://login.des.caixa/auth
+PATH_DESTINO	/SIACG
+PATH_NFS	/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIACG
+SERVER_NFS	nfsctcnprd.ctc.caixa
+SIZE_VOLUME	200Gi
