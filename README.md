@@ -1,31 +1,89 @@
-Prezados(as),
+Verificar a falha na esteira durante a etapa "Create BT Sidecar", identificando a causa que está impedindo a continuidade da execução da pipeline e a conclusão do processo de build/deploy, conforme detalhamento em REQ.
 
-Analisamos a reabertura da demanda e as falhas mais recentes da release SIECO-Android-ORIGINAL. Encontramos dois problemas distintos, que se resolvem com ajustes no projeto:
 
-1. Erro "Target SDK of artifact is too low" (stage HMP)
-A release 564861 (branch release/1.4.8-rc1), executada hoje, passou no DES e falhou no HMP com o mesmo erro da release 563820. Analisamos o APK gerado (Ecobranca-1.4.8-Hmp.564861.apk) e confirmamos que ele está com targetSdkVersion 35. A Google Play exige o nível 36 da API (Android 16) para atualizações de apps desde 31/10/2026.
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082526547
+Criado em	 02/12/2026 15:03:19
+Criado por	 C158457
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 A parte do spring boot nem roda, o problema ocorre antes de ele sequer iniciar.
+ID da Ordem de Trabalho	 WO0000082526547
+Criado em	 02/12/2026 12:24:03
+Criado por	 C158457
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Boa tarde, o erro do spring pode ser normal, o problema é que o "Create BT Sidecar" não está funcionando: 2026-12-02T14:27:17.7962288Z ##[section]Starting: Create BT Sidecar
+2026-12-02T14:27:17.7965827Z ==============================================================================
+2026-12-02T14:27:17.7965915Z Task         : Bash
+2026-12-02T14:27:17.7965958Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-12-02T14:27:17.7966035Z Version      : 3.227.0
+2026-12-02T14:27:17.7966225Z Author       : Microsoft Corporation
+2026-12-02T14:27:17.7966297Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-12-02T14:27:17.7966406Z ==============================================================================
+2026-12-02T14:27:18.3680952Z Generating script.
+2026-12-02T14:27:18.3693860Z ========================== Starting Command Output ===========================
+2026-12-02T14:27:18.3707240Z [command]/bin/bash /opt/ads-agent/_work/_temp/711ca3dc-82d4-4ec6-835e-41c9377894cd.sh
+2026-12-02T14:27:18.3789666Z /opt/ads-agent/_work/_temp/711ca3dc-82d4-4ec6-835e-41c9377894cd.sh: line 3: RESOURCE_APP: comando não encontrado
+2026-12-02T14:27:18.5945920Z error: resource name may not be empty
+2026-12-02T14:27:18.5991391Z O initContainer 'secrets-agent-sidecar' já existe no deploymentconfig ''. Removendo para recriar...
+2026-12-02T14:27:18.8178849Z error: resource name may not be empty
+2026-12-02T14:27:19.0565390Z error: resource name may not be empty
+2026-12-02T14:27:19.0613525Z Adicionando o container 'secrets-agent-sidecar' ao deploymentconfig ''...
+2026-12-02T14:27:19.2822747Z error: resource name may not be empty
+2026-12-02T14:27:19.2866795Z Falha ao adicionar o container 'secrets-agent-sidecar'. Verifique os logs e parâmetros.
+2026-12-02T14:27:19.2891877Z ##[error]Bash exited with code '1'.
+2026-12-02T14:27:19.2925735Z ##[section]Finishing: Create BT Sidecar
+ID da Ordem de Trabalho	 WO0000082526547
+Criado em	 02/12/2026 11:11:26
+Criado por	 P767992
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Campo "Notas" ajustado pelo Operação Datacenter conforme abaixo:
 
-O stage DES conclui com sucesso porque distribui o app apenas pelo Firebase, que não faz essa validação. A validação acontece somente no envio à Google Play, nos stages HMP e PRD.
+Verificar a falha na esteira durante a etapa "Create BT Sidecar", identificando a causa que está impedindo a continuidade da execução da pipeline e a conclusão do processo de build/deploy, conforme detalhamento em REQ.
+ID da Ordem de Trabalho	 WO0000082526547
+Criado em	 02/12/2026 11:11:07
+Criado por	 P719371
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 favor verificar o erro que está apresentando na Release.
 
-Os agentes de build já têm a plataforma Android 36 e o build-tools 36.0.0 instalados, ou seja, a esteira não impede o uso do SDK 36.
+Log em anexo.
 
-2. Erro de Gradle na branch features/upgrade_gradle_12_2026_MERGED (stage DES)
-A esteira não usa uma versão fixa do Gradle. A versão é lida do arquivo gradle/wrapper/gradle-wrapper.properties do projeto (campo distributionUrl), e a partir dela é montado o caminho /opt/ferramentas/gradle/gradle-<versão>. O caminho gradle-8.5 indica que o wrapper dessa branch declara a versão 8.5.
+Caused by: org.springframework.security.oauth2.common.exceptions.UnauthorizedClientException: Invalid client secret
+at org.springframework.security.oauth2.common.exceptions.OAuth2ExceptionJackson2Deserializer.deserialize(OAuth2ExceptionJackson2Deserializer.java:83)
+at org.springframework.security.oauth2.common.exceptions.OAuth2ExceptionJackson2Deserializer.deserialize(OAuth2ExceptionJackson2Deserializer.java:33)
+at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:322)
+at com.fasterxml.jackson.databind.ObjectMapper._readMapAndClose(ObjectMapper.java:4674)
+at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3682)
+at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.readJavaType(AbstractJackson2HttpMessageConverter.java:378)
+at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.readInternal(AbstractJackson2HttpMessageConverter.java:350)
+at org.springframework.http.converter.AbstractHttpMessageConverter.read(AbstractHttpMessageConverter.java:199)
+at org.springframework.security.oauth2.client.token.OAuth2AccessTokenSupport$AccessTokenErrorHandler.handleError(OAuth2AccessTokenSupport.java:237)
+at org.springframework.web.client.ResponseErrorHandler.handleError(ResponseErrorHandler.java:63)
+at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:819)
+at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:777)
+at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:732)
+at org.springframework.security.oauth2.client.token.OAuth2AccessTokenSupport.retrieveToken(OAuth2AccessTokenSupport.java:137)
+... 72 common frames omitted
+ID da Ordem de Trabalho	 WO0000082526547
+Criado em	 02/12/2026 11:10:56
+Criado por	 P767992
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial com viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que esteja na iminência de tornar-se incidente. Previsto atendimento em até 8 horas.
 
-Verificamos o agente agent-mobile-linux-2024 (máquina cadsvaprlx015) e confirmamos que a versão 8.5 não está instalada. Estão disponíveis as versões 8.6, 8.11.1 e 8.13. Como a compilação com o SDK 36 exige Android Gradle Plugin 8.10 ou superior, que por sua vez exige Gradle 8.11.1 ou superior, a versão 8.5 não atenderia ao upgrade.
+[CENTRAL-SID]
+Impresso por P585600 em Quinta-feira, 03/12/2026 14:54:01
 
-Ajustes necessários no projeto:
 
-gradle/wrapper/gradle-wrapper.properties: alterar o distributionUrl para gradle-8.11.1-bin.zip ou gradle-8.13-bin.zip, versões já disponíveis no agente.
-Android Gradle Plugin compatível com a versão escolhida: 8.10 a 8.11 com Gradle 8.11.1, ou 8.12 a 8.13 com Gradle 8.13.
-app/build.gradle: compileSdk 36 e targetSdk 36.
+<img width="1740" height="408" alt="image" src="https://github.com/user-attachments/assets/5d1c1bd4-d94a-4953-8428-0ee45aaab892" />
 
-Com esses ajustes, o build no DES e o envio à Google Play no HMP e no PRD devem funcionar.
 
-3. Segurança
-Os logs da release expunham a chave privada da conta de serviço usada para publicar na Google Play, porque a variável system.debug estava habilitada. O debug já foi desativado. Recomendamos que os responsáveis pela conta na Google Play Console gerem uma nova chave e revoguem a atual, e nos encaminhem o novo arquivo para atualização na esteira.
+o marinho marinho ajaustou me ajdua co m anota para fechar a demanda
 
-Ficamos à disposição para acompanhar a nova execução após os ajustes.
+o deploy ja foi relaizado com sucesso 
 
-Atenciosamente,
-Jessé Batista – CESTI
+
+<img width="1866" height="656" alt="image" src="https://github.com/user-attachments/assets/8e7c441e-dd4f-4cbe-b85f-60d48a19cb4d" />
