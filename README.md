@@ -1,2 +1,3 @@
-Jesse Mouta Pereira Batista boa tarde, o problema de encoding foi corrigido no legado. Como a origem dos dados é a mesma, a correção foi propagada automaticamente e o problema também deixou de ocorrer no ambiente.
- 
+Boa, Gisele! Isso confirma o que tínhamos concluído: a causa do acento era dado de origem — como o ambiente novo lê a mesma fonte do legado, a correção propagou automaticamente. 👍
+
+Só pra eu fechar o status certinho: essa correção cobre também os rótulos do menu lateral (tipo "Depósitos", "Cálculo", "Convênios")? Pergunto porque o Jeferson tinha apontado 19 arquivos .xhtml salvos em UTF-8 no repo como uma possível causa à parte do embaralhamento. Se com o ajuste na origem os nomes já aparecem certos, a gente pode descartar a conversão dos .xhtml. Se ainda tiver algum rótulo embaralhado, aí vale converter esses 19.
