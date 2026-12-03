@@ -1,13 +1,39 @@
-À CAIXA,
+A URL https://sisko-frontend-des.apps.nprd.caixa/ está apresentando erro de certificado
 
-Em razão da reabertura do chamado, comparamos o SICOW NIA OKD com o SICOW PORTAL OKD em DES. Os dois têm o mesmo comportamento: a URL raiz (/) retorna HTTP 404 e o contexto da aplicação retorna HTTP 200. O NIA está, portanto, no mesmo padrão do PORTAL, e o acesso deve ser feito por:
 
-https://sicow-nia-okd-des.apps.nprd.caixa/sicow-nia-okd
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082523775
+Criado em	 02/12/2026 09:43:40
+Criado por	 P779479
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Campo ''Notas'' ajustado pela Operação Datacenter conforme abaixo:
 
-Não há ajuste de infraestrutura a fazer. Se a equipe de desenvolvimento quiser disponibilizar a aplicação na raiz (/), a alteração é no artefato: incluir em src/main/webapp/WEB-INF/jboss-web.xml a configuração <context-root>/</context-root> e gerar nova versão.
+Realizar a verificação da URL https://sisko-frontend-des.apps.nprd.caixa/ está apresentando erro de certificado, conforme detalhamento em REQ.
+ID da Ordem de Trabalho	 WO0000082523775
+Criado em	 02/12/2026 09:43:03
+Criado por	 P779479
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial com viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que esteja na iminência de tornar-se incidente. Previsto atendimento em até 8 horas.
 
-Sugerimos o encerramento da demanda.
+[CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082523775
+Criado em	 02/12/2026 09:10:47
+Criado por	 C023481
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Em complemento à solicitação, informo que a URL https://sisko-frontend-portal-des.apps.nprd.caixa/ também encontra-se indisponível
+ID da Ordem de Trabalho	 WO0000082523775
+Criado em	 02/12/2026 09:08:36
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Quinta-feira, 03/12/2026 15:11:14
 
-Atenciosamente,
-Jessé Batista
-CTIS / CESTI Esteira DEVOPS DES TQS NPRD
+
+
+<img width="1886" height="986" alt="image" src="https://github.com/user-attachments/assets/b802991f-6a70-4e85-bb73-95550a053916" />
+
+
