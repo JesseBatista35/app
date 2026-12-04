@@ -24,8 +24,10 @@ Também vale conferir o dynatrace_url (/pub/deploy/dynatrace), que pode ter a me
 
 Exemplo de falha: release do SISME-rotinas (DES), servidor caddeapllx1790, em 04/12/2026 às 11:43.
 
+Informamos ainda que a conectividade NFS do caddeapllx1790 com o Isilon (nfsctcnprd.ctc.caixa) já foi restabelecida. A interface de backup voltou ao IP 192.168.243.3, conforme alinhado, e a porta 2049 responde normalmente. A única pendência para concluir a release do SISME-rotinas é a correção das URLs acima.
+
 Como o PR está na master, o impacto atinge todas as releases da esteira que passam por esse passo.
 
 Atenciosamente,
 Jessé Mouta Pereira Batista
-CTIS / CESTI Esteira DEVOPS DES TQS NPRD
+CTIS / CESTI Esteira DEVOPS DES TQS NPRD****
