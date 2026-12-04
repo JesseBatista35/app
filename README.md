@@ -7,7 +7,7 @@ O Network adapter 3 (MAC 00:50:56:82:24:9d) já está no NPRD_BKP-ap|VL3697, a m
 
 bash
 sudo arping -D -I ens256 -c 3 192.168.243.3
-
+s
 O resultado tem que ser Recebida(s) 0 resposta(s).
 
 3. Ver se a conexão é persistente
@@ -41,3 +41,43 @@ o último comando imprime 2049 OK.
 O InfraFácil já está com 192.168.243.3, e o port group é o que o Terraform espera, então ele não deve mexer em nada.
 
 Me manda a saída do passo 3 antes de aplicar o IP, para eu confirmar qual das duas opções usar.
+
+
+
+
+
+
+
+
+
+
+
+
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$ sudo arping -D -I ens256 -c 3 192.168.243.3
+[sudo] senha para p585600:
+ARPING 192.168.243.3 de 0.0.0.0 ens256
+Enviadas 3 sondas (3 broadcast(s))
+Recebida(s) 0 resposta(s)
+[p585600@caddeapllx1790 ~]$ nmcli -f NAME,DEVICE,FILENAME con show
+NAME                         DEVICE  FILENAME
+ens256                       ens256  /etc/sysconfig/network-scripts/ifcfg-ens256
+VMware customization ens192  ens192  /etc/NetworkManager/system-connections/VMware-customization-ens192.nmconnection
+lo                           lo      /run/NetworkManager/system-connections/lo.nmconnection
+Conexão cabeada 1            --      /run/NetworkManager/system-connections/Conexão cabeada 1.nmconnection
+VMware customization ens224  --      /etc/NetworkManager/system-connections/VMware-customization-ens224.nmconnection
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$ sudo nmcli con mod ens256 ipv4.method manual ipv4.addresses 192.168.243.3/19 ipv4.gateway "" ipv4.never-default
+Erro: o valor para “ipv4.never-default” está faltando.
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$ sudo nmcli con up ens256
+Erro: Ativação da conexão falhou: A configuração IP não pode estar reservada (nenhum endereço disponível, timeout, etc)
+Dica: use “journalctl -xe NM_CONNECTION=9f45e94f-1726-dd68-8a33-8022f72b550f + NM_DEVICE=ens256” para obter mais detalhes.
+[p585600@caddeapllx1790 ~]$
