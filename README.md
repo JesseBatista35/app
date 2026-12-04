@@ -1,1 +1,4 @@
-<img width="1632" height="888" alt="image" src="https://github.com/user-attachments/assets/3d84202d-9829-4825-a4a8-27ffbf740f90" />
+getent hosts cadsvitrlx273.intra.caixa.gov.br     # é o mesmo 10.122.162.58?
+curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/QualysCloudAgent.rpm | head -1
+curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/RegistraSatellite-v5.sh | head -1
+curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/RegistraSatellite-v5.sh | head -1
