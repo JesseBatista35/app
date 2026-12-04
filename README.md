@@ -1,30 +1,31 @@
+Assunto: Correção de URLs do PR 175515 (esteira-jboss-vm-v2) – Qualys e Satellite com HTTP 404
 
-Register this system with Red Hat Insights: rhc connect
+Thiago, boa tarde.
 
-Example:
-# rhc connect --activation-key <key> --organization <org>
+Depois do merge do PR 175515 (Ajuste_Novo_Repositório_deploy) na master da esteira-jboss-vm-v2, as releases que usam a esteira passaram a falhar no passo "Definir size como executado", na task "qualys : Instalação do Qualys":
 
-The rhc client and Red Hat Insights will enable analytics and additional
-management capabilities on your system.
-View your connected systems at https://console.redhat.com/insights
+Failure downloading https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/QualysCloudAgent.rpm, HTTP Error 404: Not Found
 
-You can learn more about how to register your system
-using rhc at https://red.ht/registration
-Could not chdir to home directory /caixa/usr/p585600: No such file or directory
-[p585600@cadsvitrlx273 /]$ curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/QualysCloudAgent.rpm | head -1
-curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/RegistraSatellite-v5.sh | head -1
-curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/RegistraSatellite-v5.sh | head -1
-HTTP/2 200
-HTTP/2 200
-HTTP/2 404
-[p585600@cadsvitrlx273 /]$
-[p585600@cadsvitrlx273 /]$
-[p585600@cadsvitrlx273 /]$
-[p585600@cadsvitrlx273 /]$ curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/htdocs_apache.zip | head -1
-curl -k -sI https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/dynatrace | head -1
-HTTP/2 200
-HTTP/2 404
-[p585600@cadsvitrlx273 /]$
-[p585600@cadsvitrlx273 /]$
-[p585600@cadsvitrlx273 /]$
-[p585600@cadsvitrlx273 /]$
+Validamos no cadsvitrlx273 que os arquivos estão em /pub/, e não em /pub/deploy/:
+
+URL	Retorno
+https://cadsvitrlx273.intra.caixa.gov.br/pub/QualysCloudAgent.rpm	200
+https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/QualysCloudAgent.rpm (PR)	404
+https://cadsvitrlx273.intra.caixa.gov.br/pub/RegistraSatellite-v5.sh	200
+https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/RegistraSatellite-v5.sh (PR)	404
+https://cadsvitrlx273.intra.caixa.gov.br/pub/deploy/htdocs_apache.zip (PR)	200
+
+Ajuste sugerido (remover o deploy/):
+
+roles/qualys/defaults/main.yml → qualys_url: https://cadsvitrlx273.intra.caixa.gov.br/pub/QualysCloudAgent.rpm
+roles/satellite/defaults/main.yml → rhel_satellite_media_url: https://cadsvitrlx273.intra.caixa.gov.br/pub/RegistraSatellite-v5.sh
+
+Também vale conferir o dynatrace_url (/pub/deploy/dynatrace), que pode ter a mesma divergência de caminho.
+
+Exemplo de falha: release do SISME-rotinas (DES), servidor caddeapllx1790, em 04/12/2026 às 11:43.
+
+Como o PR está na master, o impacto atinge todas as releases da esteira que passam por esse passo.
+
+Atenciosamente,
+Jessé Mouta Pereira Batista
+CTIS / CESTI Esteira DEVOPS DES TQS NPRD
