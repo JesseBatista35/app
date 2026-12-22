@@ -1,107 +1,21 @@
-Skip to main content
-Azure DevOps
-projetos
-/
-Caixa
-/
-Pipelines
-Search
+Prezados,
 
+Informamos que a esteira de build do SIABE-frontend está configurada com Node.js 22 (variável NODE_VERSION = 22.X) e que as últimas builds foram concluídas com sucesso.
 
-Caixa
+Pipeline: SIABE-frontend
+Branch: versao-21
+Commit: f996c0d9 (atualização de versões)
+Builds com sucesso em 22/12/2026:
+- 1.0.95-SNAPSHOT
+- 1.0.96-VERSAO-21-SNAPSHOT
 
-Overview
+Conforme o histórico do repositório, a equipe de desenvolvimento ajustou o projeto do Angular 22 para o Angular 21, versão compatível com o Node.js 22 a partir da 22.12.0. Após a atualização de versões no projeto, a build passou a ser concluída normalmente.
 
-Boards
+Caso a equipe opte futuramente pelo Angular 22, que exige no mínimo o Node.js 22.22.3 na linha 22, solicitamos a abertura de uma nova requisição para avaliação da versão na esteira.
 
-Repos
+Diante do exposto, a demanda foi atendida e a W.O. será encerrada.
 
-Pipelines
-Pipelines
-Environments
-Releases
-Library
-Task groups
-Deployment groups
-Portal Infra
+Atenciosamente,
 
-Test Plans
-
-Artifacts
-Project settings
-
-SIABE
-
-SIABE-frontend
-
-Tasks
-
-Variables
-
-Triggers
-
-Options
-
-History
-Predefined variables
-ImageBuild_OKD
-nginx
-NODE_VERSION
-22.X
-nome_imagem
-nginx
-SITE
-okd4_nprd
-SONAR_PROPERTIES
--Dproject.settings=NONE -Dsonar.scm.disabled=true -Dsonar.branch.name=$(Build.SourceBranchName) -Dsonar.sourceEncoding=UTF-8 -Dsonar.language=ts -Dsonar.sources=src -Dsonar.tests=src -Dsonar.typescript.exclusions=**/node_modules/**,**/typings.d.ts,**/main.ts,**/environments,**/environments*.ts,**/*routing.module.ts,**/assets/**,**/mocks/**,**/i18n/**,**/single-spa/**,**/*spa.ts, -Dsonar.test.inclusions=**/*.spec.ts -Dsonar.ts.tslintconfigpath=tslint.json -Dsonar.testExecutionReportPaths=reports/sonarqubeTestReport.xml -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -X
-system.collectionId
-7b4c9d5c-b041-4798-8dcb-fb11786a173b
-system.debug
-false
-system.definitionId
-2292
-system.teamProject
-Caixa
-tag_imagem
-1.18
-TemplateBuild_OKD
-openshift/angular-caixa-binary-ads
-TemplateVersaoProduto_OKD
-1.18
-version.app
-1.0.0-snapshot
-
-Select a release pipeline to view its releases
-
-15 pipelines found
-
-Select a release pipeline to view its releases
-
-12 pipelines found
-
-Select a release pipeline to view its releases
-
-1 pipelines found
-
-Row 2
-
-Row 2
-
-Row 3. Clickable
-
-Showing 25 filtered items.
-
-Get started and run this pipeline for the first time!
-
-Showing 50 filtered items.
-
-Showing 25 filtered items.
-
-
-
-<img width="1610" height="826" alt="image" src="https://github.com/user-attachments/assets/9c121a16-3398-4e01-b402-40dc19a3abc9" />
-
-<img width="1643" height="720" alt="image" src="https://github.com/user-attachments/assets/fed3565c-0f86-4abf-81c9-039a9b18c850" />
-
-
-JA FOI RESOLCIOD AMBEM ME AJDUA CO MA NTOA PRA FECHAR A DEANDA
+Jessé Batista
+Esteira DevOps NPRD
