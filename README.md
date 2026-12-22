@@ -1,25 +1,90 @@
-bash
-$CLI --command="/subsystem=logging/root-logger=ROOT:read-attribute(name=level)"
-Querem só reduzir o log: com o ROOT em INFO, não precisa fazer nada. Criar em DEBUG vai aumentar o log.
-Querem ver as queries em DES: crie os dois em DEBUG:
-bash
-$CLI --command="/subsystem=logging/logger=org.hibernate.SQL:add(level=DEBUG)"
-$CLI --command="/subsystem=logging/logger=org.hibernate.type.descriptor.sql.BasicBinder:add(level=DEBUG)"
+Fabio Pereira Siqueira
+18:03
+Yeah.
+Jesse Mouta Pereira Batista
+18:03
+beleza mas já tá
+Fabio Pereira Siqueira
+18:03
+Então você pode deixar o outro, pode deixar o outro, remove esse daí. Se ele está aí, você pode remover daí. E aí, como o nosso objetivo é reduzir um pouco o log aí, você pode deixar o outro acima do debug é o info.
+Jesse Mouta Pereira Batista
+18:03
+Mm-hmm.
+Mhm.
+Fabio Pereira Siqueira
+18:03
+Pode the shine, pode the shine you nele.
+Jesse Mouta Pereira Batista
+18:03
+Ah, beleza então.
+Fabio Pereira Siqueira
+18:03
+Até porque, ele at Tracy Jessica, you know what the shine.
+Jesse Mouta Pereira Batista
+18:04
+Sim.
+Fabio Pereira Siqueira
+18:04
+Quando for o cara a gente pede de novo, é?
+Jesse Mouta Pereira Batista
+18:04
+Ele é ele já, ele já está em info já.
+Fabio Pereira Siqueira
+18:04
+Ah, beleza, então, fechado.
+Jesse Mouta Pereira Batista
+18:04
+Beleza, Kesha.
+Fabio Pereira Siqueira
+18:04
+Bruno.
+Jesse Mouta Pereira Batista
+18:04
+Então é isso, beleza, valeu. Precisando pra último aí, tá? Valeu. Tchau.
+Fabio Pereira Siqueira
+18:04
+Valeu, obrigado.
+Uh
 
-Confira se os dois mostram "result" => "DEBUG":
 
-bash
-$CLI --command="/subsystem=logging/logger=org.hibernate.SQL:read-attribute(name=level)"
-$CLI --command="/subsystem=logging/logger=org.hibernate.type.descriptor.sql.BasicBinder:read-attribute(name=level)"
+[root@caddeapllx2899 p585600]# $CLI --command="/subsystem=logging/logger=org.hibernate.type.descriptor.sql.BasicBinder:read-attribute(name=level)"
+{
+    "outcome" => "failed",
+    "failure-description" => "WFLYCTL0216: O recurso de gerenciamento '[
+    (\"subsystem\" => \"logging\"),
+    (\"logger\" => \"org.hibernate.type.descriptor.sql.BasicBinder\")
+]' não foi encontrado",
+    "rolled-back" => true
+}
+[root@caddeapllx2899 p585600]# ^C
+[root@caddeapllx2899 p585600]#
+[root@caddeapllx2899 p585600]#
+[root@caddeapllx2899 p585600]# $CLI --command="/subsystem=logging/root-logger=ROOT:read-attribute(name=level)"
+{
+    "outcome" => "success",
+    "result" => "INFO"
+}
+[root@caddeapllx2899 p585600]# $CLI --command="/subsystem=logging/logger=org.hibernate.SQL:add(level=DEBUG)"
+{"outcome" => "success"}
+[root@caddeapllx2899 p585600]#
+[root@caddeapllx2899 p585600]#
+[root@caddeapllx2899 p585600]# $CLI --command="/subsystem=logging/logger=org.hibernate.SQL:read-attribute(name=level)"
+{
+    "outcome" => "success",
+    "result" => "DEBUG"
+}
+[root@caddeapllx2899 p585600]# $CLI --command="/subsystem=logging/logger=org.hibernate.type.descriptor.sql.BasicBinder:read-attribute(name=level)"
+{
+    "outcome" => "failed",
+    "failure-description" => "WFLYCTL0216: O recurso de gerenciamento '[
+    (\"subsystem\" => \"logging\"),
+    (\"logger\" => \"org.hibernate.type.descriptor.sql.BasicBinder\")
+]' não foi encontrado",
+    "rolled-back" => true
+}
+[root@caddeapllx2899 p585600]#
 
-Pergunte na sala antes de criar:
 
-Fabio, os dois loggers do Hibernate não existem na 2899, então o TRACE não está ativo nela. Foi nessa máquina mesmo que vocês alteraram? Se a ideia era só tirar o excesso de log, já está sem. Se quiserem ver as queries, eu crio os dois em DEBUG.
 
-Se foi na 2953, que você citou na conversa, rode a leitura lá antes de mexer.
+é isso meso ta certo?
 
-Para remover depois:
-
-bash
-$CLI --command="/subsystem=logging/logger=org.hibernate.SQL:remove"
-$CLI --command="/subsystem=logging/logger=org.hibernate.type.descriptor.sql.BasicBinder:remove"
