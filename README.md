@@ -1,26 +1,64 @@
-Prezados,
+ 	Solicito a alteração da configuração do ambiente de aplicação e da esteira DevOps para as seguintes versões de Angular e node.js
 
-Informamos que a esteira do SIGEC-portabilidade2-batch foi ajustada e a release foi executada com sucesso em DES.
+Node.js: v22.22.3 
+Repositório Azure DevOps: https://devops.caixa/projetos/Caixa/_git/SIABE-frontend .
+Informamos que a versão do NODE solicitada é a mínima para compatibilidade com o Angular segundo o fornecedor. Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 21/12/2026 21:08:06
+Criado por	 P558217
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados,
 
-Release: SIGEC-portabilidade2-batch-80
-Stage: EC DES
-Execução: 22/12/2026, às 17:35 (duração de 5m59s)
-Resultado: Succeeded
+Informamos que, em decorrência da crise de segurança iniciada a duas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
 
-Na execução, foram concluídas com sucesso as etapas de:
-- Provisionamento do servidor via Terraform;
-- Recuperação do pacote no Nexus;
-- Configuração do JBoss e do Apache;
-- Deploy das configurações e do pacote no JBoss;
-- Verificação dos deployments (Check Deployments).
+Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
 
-Com isso, a publicação em DES passa a ser feita pela esteira atual, no servidor provisionado por ela, e não mais no servidor antigo do JBoss, apontado na abertura do chamado.
+Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
 
-As próximas gerações de pacote e publicações devem ser feitas por essa esteira. A validação funcional da aplicação fica a cargo da equipe de desenvolvimento.
+Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
 
-Diante do exposto, a demanda foi atendida e a W.O. será encerrada. Caso seja identificado novo problema, solicitamos a abertura de uma nova requisição com as evidências e o log da execução.
+Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
+
+Desde já, agradecemos a compreensão e o apoio de todos.
 
 Atenciosamente,
 
-Jessé Batista
 Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 21/12/2026 16:33:32
+Criado por	 C083268
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Testes não foram satisfatório conforme solicitação
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 18/12/2026 19:11:16
+Criado por	 P590589
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 SIABE-frontend configurado com node 22.x conforme evidencia em anexo.
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 18/12/2026 18:41:03
+Criado por	 P629977
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas. [CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 18/12/2026 17:47:02
+Criado por	 C083268
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 arquivo
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 18/12/2026 17:46:28
+Criado por	 C083268
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 versao node
+ID da Ordem de Trabalho	 WO0000082725078
+Criado em	 18/12/2026 17:42:51
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Terça-feira, 22/12/2026 19:16:26
