@@ -1,206 +1,122 @@
-2026-12-22T20:12:11.5277380Z ##[section]Starting: Terraform-BT
-2026-12-22T20:12:11.5280840Z ==============================================================================
-2026-12-22T20:12:11.5280938Z Task         : Bash
-2026-12-22T20:12:11.5280986Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-22T20:12:11.5281065Z Version      : 3.227.0
-2026-12-22T20:12:11.5281117Z Author       : Microsoft Corporation
-2026-12-22T20:12:11.5281172Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-22T20:12:11.5281261Z ==============================================================================
-2026-12-22T20:12:11.6561121Z Generating script.
-2026-12-22T20:12:11.6574750Z ========================== Starting Command Output ===========================
-2026-12-22T20:12:11.6584358Z [command]/bin/bash /opt/ads-agent/_work/_temp/bf40991c-cf0a-4eee-b0ef-5ad318ac12f5.sh
-2026-12-22T20:12:12.1869130Z [WARNING]: Unable to parse /opt/ads-agent/_work/r4561/a/localhost as an
-2026-12-22T20:12:12.1869373Z inventory source
-2026-12-22T20:12:12.1869613Z [WARNING]: No inventory was parsed, only implicit localhost is available
-2026-12-22T20:12:12.1869801Z [WARNING]: provided hosts list is empty, only localhost is available. Note that
-2026-12-22T20:12:12.1869991Z the implicit localhost does not match 'all'
-2026-12-22T20:12:13.7637247Z [WARNING]: Could not match supplied host pattern, ignoring: local
-2026-12-22T20:12:13.7639981Z 
-2026-12-22T20:12:13.7640149Z PLAY [local] *******************************************************************
-2026-12-22T20:12:13.7640311Z skipping: no hosts matched
-2026-12-22T20:12:13.8153010Z [WARNING]: Could not match supplied host pattern, ignoring: dns_nprd
-2026-12-22T20:12:13.8153202Z 
-2026-12-22T20:12:13.8153355Z PLAY [Configurando o DNS] ******************************************************
-2026-12-22T20:12:13.8153911Z skipping: no hosts matched
-2026-12-22T20:12:13.8155704Z 
-2026-12-22T20:12:13.8156342Z PLAY [local] *******************************************************************
-2026-12-22T20:12:13.8156732Z skipping: no hosts matched
-2026-12-22T20:12:13.8157244Z [WARNING]: Could not match supplied host pattern, ignoring: jboss
-2026-12-22T20:12:13.8162479Z 
-2026-12-22T20:12:13.8163137Z PLAY [Verificando serviços] ****************************************************
-2026-12-22T20:12:13.8163333Z skipping: no hosts matched
-2026-12-22T20:12:13.8165751Z 
-2026-12-22T20:12:13.8166061Z PLAY [Configuração LDAP] *******************************************************
-2026-12-22T20:12:13.8168606Z skipping: no hosts matched
-2026-12-22T20:12:13.8170887Z 
-2026-12-22T20:12:13.8171247Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8173270Z skipping: no hosts matched
-2026-12-22T20:12:13.8174958Z 
-2026-12-22T20:12:13.8175173Z PLAY [Stack Jboss] *************************************************************
-2026-12-22T20:12:13.8175355Z skipping: no hosts matched
-2026-12-22T20:12:13.8177022Z 
-2026-12-22T20:12:13.8177323Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8177506Z skipping: no hosts matched
-2026-12-22T20:12:13.8180559Z 
-2026-12-22T20:12:13.8180797Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8180964Z skipping: no hosts matched
-2026-12-22T20:12:13.8183293Z 
-2026-12-22T20:12:13.8183539Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8183855Z skipping: no hosts matched
-2026-12-22T20:12:13.8187140Z 
-2026-12-22T20:12:13.8187311Z PLAY [Copiando deployments adicionais] *****************************************
-2026-12-22T20:12:13.8187470Z skipping: no hosts matched
-2026-12-22T20:12:13.8191719Z 
-2026-12-22T20:12:13.8192340Z PLAY [Copiando modules adicionais] *********************************************
-2026-12-22T20:12:13.8192680Z skipping: no hosts matched
-2026-12-22T20:12:13.8194946Z 
-2026-12-22T20:12:13.8195233Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8195970Z skipping: no hosts matched
-2026-12-22T20:12:13.8197489Z 
-2026-12-22T20:12:13.8197738Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8198001Z skipping: no hosts matched
-2026-12-22T20:12:13.8200337Z 
-2026-12-22T20:12:13.8200591Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8200829Z skipping: no hosts matched
-2026-12-22T20:12:13.8203276Z 
-2026-12-22T20:12:13.8203534Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8204025Z skipping: no hosts matched
-2026-12-22T20:12:13.8205923Z 
-2026-12-22T20:12:13.8206158Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8206322Z skipping: no hosts matched
-2026-12-22T20:12:13.8208534Z 
-2026-12-22T20:12:13.8208742Z PLAY [local] *******************************************************************
-2026-12-22T20:12:13.8208972Z skipping: no hosts matched
-2026-12-22T20:12:13.8211870Z [WARNING]: Could not match supplied host pattern, ignoring: instance_restart
-2026-12-22T20:12:13.8216297Z 
-2026-12-22T20:12:13.8216657Z PLAY [instance_restart] ********************************************************
-2026-12-22T20:12:13.8216910Z skipping: no hosts matched
-2026-12-22T20:12:13.8219196Z [WARNING]: Could not match supplied host pattern, ignoring: machine_reboot
-2026-12-22T20:12:13.8221394Z 
-2026-12-22T20:12:13.8221755Z PLAY [machine_reboot] **********************************************************
-2026-12-22T20:12:13.8222012Z skipping: no hosts matched
-2026-12-22T20:12:13.8224216Z 
-2026-12-22T20:12:13.8224380Z PLAY [local] *******************************************************************
-2026-12-22T20:12:13.8224540Z skipping: no hosts matched
-2026-12-22T20:12:13.8227105Z [WARNING]: Could not match supplied host pattern, ignoring: instance_stop
-2026-12-22T20:12:13.8229543Z 
-2026-12-22T20:12:13.8229790Z PLAY [instance_stop] ***********************************************************
-2026-12-22T20:12:13.8230063Z skipping: no hosts matched
-2026-12-22T20:12:13.8232301Z 
-2026-12-22T20:12:13.8232544Z PLAY [machine_reboot] **********************************************************
-2026-12-22T20:12:13.8232785Z skipping: no hosts matched
-2026-12-22T20:12:13.8235161Z 
-2026-12-22T20:12:13.8235399Z PLAY [local] *******************************************************************
-2026-12-22T20:12:13.8235557Z skipping: no hosts matched
-2026-12-22T20:12:13.8237893Z [WARNING]: Could not match supplied host pattern, ignoring: escopo_execucao
-2026-12-22T20:12:13.8240225Z 
-2026-12-22T20:12:13.8240451Z PLAY [Executar o Start do Sirot Connector no escopo definido] ******************
-2026-12-22T20:12:13.8240608Z skipping: no hosts matched
-2026-12-22T20:12:13.8244998Z 
-2026-12-22T20:12:13.8245378Z PLAY [local] *******************************************************************
-2026-12-22T20:12:13.8245641Z skipping: no hosts matched
-2026-12-22T20:12:13.8248017Z 
-2026-12-22T20:12:13.8248275Z PLAY [Executar o Stop do Sirot Connector] **************************************
-2026-12-22T20:12:13.8248516Z skipping: no hosts matched
-2026-12-22T20:12:13.8251215Z 
-2026-12-22T20:12:13.8251441Z PLAY [Configura TSM] ***********************************************************
-2026-12-22T20:12:13.8251601Z skipping: no hosts matched
-2026-12-22T20:12:13.8254115Z 
-2026-12-22T20:12:13.8254386Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8254631Z skipping: no hosts matched
-2026-12-22T20:12:13.8257277Z 
-2026-12-22T20:12:13.8257840Z PLAY [Configura Control-M] *****************************************************
-2026-12-22T20:12:13.8258092Z skipping: no hosts matched
-2026-12-22T20:12:13.8260717Z 
-2026-12-22T20:12:13.8261022Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8261277Z skipping: no hosts matched
-2026-12-22T20:12:13.8263453Z 
-2026-12-22T20:12:13.8263706Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8264129Z skipping: no hosts matched
-2026-12-22T20:12:13.8266880Z 
-2026-12-22T20:12:13.8267178Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:13.8267421Z skipping: no hosts matched
-2026-12-22T20:12:13.8276794Z 
-2026-12-22T20:12:13.8277100Z PLAY [localhost] ***************************************************************
-2026-12-22T20:12:13.8527475Z Tuesday 22 December 2026  17:12:13 -0300 (0:00:00.149)       0:00:00.149 ****** 
-2026-12-22T20:12:13.8997592Z included: /opt/ads-agent/_work/r4561/a/esteira-jboss-vm-v2/roles/beyondtrust/tasks/main.yml for localhost
-2026-12-22T20:12:13.9020708Z Tuesday 22 December 2026  17:12:13 -0300 (0:00:00.049)       0:00:00.198 ****** 
-2026-12-22T20:12:15.0118904Z 
-2026-12-22T20:12:15.0119907Z TASK [Consultar credencial no BeyondTrust] *************************************
-2026-12-22T20:12:15.0120229Z ok: [localhost]
-2026-12-22T20:12:15.0150909Z Tuesday 22 December 2026  17:12:15 -0300 (0:00:01.112)       0:00:01.311 ****** 
-2026-12-22T20:12:15.0563716Z 
-2026-12-22T20:12:15.0564558Z TASK [Confirmar recuperação da credencial] *************************************
-2026-12-22T20:12:15.0565184Z ok: [localhost] => {
-2026-12-22T20:12:15.0565323Z     "changed": false, 
-2026-12-22T20:12:15.0565440Z     "msg": [
-2026-12-22T20:12:15.0566459Z         "Conta: ***", 
-2026-12-22T20:12:15.0566883Z         "Credencial recuperada: Sim"
-2026-12-22T20:12:15.0567223Z     ]
-2026-12-22T20:12:15.0567383Z }
-2026-12-22T20:12:15.0593901Z Tuesday 22 December 2026  17:12:15 -0300 (0:00:00.044)       0:00:01.356 ****** 
-2026-12-22T20:12:16.0821973Z 
-2026-12-22T20:12:16.0822757Z TASK [Salvar credencial em arquivo temporário] *********************************
-2026-12-22T20:12:16.0822932Z changed: [localhost]
-2026-12-22T20:12:16.0844383Z 
-2026-12-22T20:12:16.0844668Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0844911Z skipping: no hosts matched
-2026-12-22T20:12:16.0849442Z 
-2026-12-22T20:12:16.0849687Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0849846Z skipping: no hosts matched
-2026-12-22T20:12:16.0853379Z 
-2026-12-22T20:12:16.0853578Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0853726Z skipping: no hosts matched
-2026-12-22T20:12:16.0862670Z 
-2026-12-22T20:12:16.0863061Z PLAY [localhost] ***************************************************************
-2026-12-22T20:12:16.0894655Z 
-2026-12-22T20:12:16.0895038Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0895205Z skipping: no hosts matched
-2026-12-22T20:12:16.0898214Z 
-2026-12-22T20:12:16.0898558Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0898744Z skipping: no hosts matched
-2026-12-22T20:12:16.0901952Z 
-2026-12-22T20:12:16.0902141Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0902311Z skipping: no hosts matched
-2026-12-22T20:12:16.0906933Z 
-2026-12-22T20:12:16.0907141Z PLAY [jboss] *******************************************************************
-2026-12-22T20:12:16.0907303Z skipping: no hosts matched
-2026-12-22T20:12:16.0907355Z 
-2026-12-22T20:12:16.0908213Z PLAY RECAP *********************************************************************
-2026-12-22T20:12:16.0908424Z localhost                  : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-2026-12-22T20:12:16.0908512Z 
-2026-12-22T20:12:16.0909584Z Tuesday 22 December 2026  17:12:16 -0300 (0:00:01.031)       0:00:02.387 ****** 
-2026-12-22T20:12:16.0909892Z =============================================================================== 
-2026-12-22T20:12:16.0910152Z Consultar credencial no BeyondTrust ------------------------------------- 1.11s
-2026-12-22T20:12:16.0910552Z Salvar credencial em arquivo temporário --------------------------------- 1.03s
-2026-12-22T20:12:16.0911088Z include_tasks ----------------------------------------------------------- 0.05s
-2026-12-22T20:12:16.0911337Z Confirmar recuperação da credencial ------------------------------------- 0.04s
-2026-12-22T20:12:16.0911514Z Playbook run took 0 days, 0 hours, 0 minutes, 2 seconds
-2026-12-22T20:12:16.1590094Z ##[section]Finishing: Terraform-BT
+2026-12-22T20:21:22.0742454Z ##[section]Starting: Check Deployments [JBOSS]
+2026-12-22T20:21:22.0746211Z ==============================================================================
+2026-12-22T20:21:22.0746298Z Task         : Bash
+2026-12-22T20:21:22.0746355Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-12-22T20:21:22.0746426Z Version      : 3.227.0
+2026-12-22T20:21:22.0746495Z Author       : Microsoft Corporation
+2026-12-22T20:21:22.0746551Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-12-22T20:21:22.0746642Z ==============================================================================
+2026-12-22T20:21:22.2111040Z Generating script.
+2026-12-22T20:21:22.2118972Z Script contents:
+2026-12-22T20:21:22.2119566Z ansible-playbook /opt/ads-agent/_work/r19936/a/esteira-jboss-vm-v2/site.yml --tags check_deployments -e sistema_ambiente=des -e sistema_nome=sigec-portabilidade2-batch -e site=ctc_nprd
+2026-12-22T20:21:22.2124915Z ========================== Starting Command Output ===========================
+2026-12-22T20:21:22.2132843Z [command]/bin/bash /opt/ads-agent/_work/_temp/ab3ed8bd-448f-416b-864e-28f0c506d8a8.sh
+2026-12-22T20:21:24.7822456Z 
+2026-12-22T20:21:24.7823044Z PLAY [local] *******************************************************************
+2026-12-22T20:21:24.8414279Z 
+2026-12-22T20:21:24.8414857Z PLAY [Configurando o DNS] ******************************************************
+2026-12-22T20:21:25.0495497Z 
+2026-12-22T20:21:25.0496182Z PLAY [local] *******************************************************************
+2026-12-22T20:21:25.0540471Z 
+2026-12-22T20:21:25.0540994Z PLAY [Verificando serviços] ****************************************************
+2026-12-22T20:21:25.0646998Z 
+2026-12-22T20:21:25.0647688Z PLAY [Configuração LDAP] *******************************************************
+2026-12-22T20:21:25.0680190Z [WARNING]: Found variable using reserved name: when
+2026-12-22T20:21:25.0696464Z 
+2026-12-22T20:21:25.0697246Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.0788417Z 
+2026-12-22T20:21:25.0788977Z PLAY [Stack Jboss] *************************************************************
+2026-12-22T20:21:25.1052788Z Tuesday 22 December 2026  17:21:25 -0300 (0:00:00.386)       0:00:00.386 ****** 
+2026-12-22T20:21:25.7495766Z 
+2026-12-22T20:21:25.7496841Z TASK [Verifica ser o Jboss já foi instalado] ***********************************
+2026-12-22T20:21:25.7497627Z [DEPRECATION WARNING]: Distribution rhel 9.9 on host 
+2026-12-22T20:21:25.7497967Z caddeapllx2899.agil.nprd.caixa.gov.br should use /usr/libexec/platform-python, 
+2026-12-22T20:21:25.7498227Z but is using /usr/bin/python for backward compatibility with prior Ansible 
+2026-12-22T20:21:25.7498488Z releases. A future Ansible release will default to using the discovered 
+2026-12-22T20:21:25.7498748Z platform python for this host. See https://docs.ansible.com/ansible/2.9/referen
+2026-12-22T20:21:25.7498932Z ce_appendices/interpreter_discovery.html for more information. This feature 
+2026-12-22T20:21:25.7499120Z will be removed in version 2.12. Deprecation warnings can be disabled by 
+2026-12-22T20:21:25.7499330Z setting deprecation_warnings=False in ansible.cfg.
+2026-12-22T20:21:25.7501475Z ok: [caddeapllx2899.agil.nprd.caixa.gov.br]
+2026-12-22T20:21:25.7530680Z 
+2026-12-22T20:21:25.7531251Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.7587809Z 
+2026-12-22T20:21:25.7588277Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.7637896Z 
+2026-12-22T20:21:25.7638338Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.7666492Z 
+2026-12-22T20:21:25.7666996Z PLAY [Copiando deployments adicionais] *****************************************
+2026-12-22T20:21:25.7693086Z 
+2026-12-22T20:21:25.7693332Z PLAY [Copiando modules adicionais] *********************************************
+2026-12-22T20:21:25.7722218Z 
+2026-12-22T20:21:25.7723244Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.7758346Z 
+2026-12-22T20:21:25.7758646Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.7794958Z 
+2026-12-22T20:21:25.7795473Z PLAY [jboss] *******************************************************************
+2026-12-22T20:21:25.7847280Z Tuesday 22 December 2026  17:21:25 -0300 (0:00:00.679)       0:00:01.066 ****** 
+2026-12-22T20:21:26.2178315Z 
+2026-12-22T20:21:26.2179409Z TASK [Wait for Jboss Management port] ******************************************
+2026-12-22T20:21:26.2179654Z ok: [caddeapllx2899.agil.nprd.caixa.gov.br]
+2026-12-22T20:21:26.2214470Z Tuesday 22 December 2026  17:21:26 -0300 (0:00:00.436)       0:00:01.503 ****** 
+2026-12-22T20:21:27.0961707Z 
+2026-12-22T20:21:27.0962825Z TASK [Check if Jboss is Running] ***********************************************
+2026-12-22T20:21:27.0965514Z ok: [caddeapllx2899.agil.nprd.caixa.gov.br]
+2026-12-22T20:21:27.1000235Z Tuesday 22 December 2026  17:21:27 -0300 (0:00:00.878)       0:00:02.381 ****** 
+2026-12-22T20:21:27.7020873Z 
+2026-12-22T20:21:27.7021461Z TASK [Check Deployment details looking for status OK] **************************
+2026-12-22T20:21:27.7022285Z ok: [caddeapllx2899.agil.nprd.caixa.gov.br]
+2026-12-22T20:21:27.7058005Z Tuesday 22 December 2026  17:21:27 -0300 (0:00:00.605)       0:00:02.987 ****** 
+2026-12-22T20:21:28.2071588Z 
+2026-12-22T20:21:28.2072331Z TASK [Procura pacotes com falha ou undeployed] *********************************
+2026-12-22T20:21:28.2072516Z ok: [caddeapllx2899.agil.nprd.caixa.gov.br]
+2026-12-22T20:21:28.2113215Z Tuesday 22 December 2026  17:21:28 -0300 (0:00:00.505)       0:00:03.493 ****** 
+2026-12-22T20:21:28.2729951Z 
+2026-12-22T20:21:28.2730971Z TASK [Valida deployments] ******************************************************
+2026-12-22T20:21:28.2731207Z fatal: [caddeapllx2899.agil.nprd.caixa.gov.br]: FAILED! => {
+2026-12-22T20:21:28.2731373Z     "assertion": "files_failed.matched == 0", 
+2026-12-22T20:21:28.2731530Z     "changed": false, 
+2026-12-22T20:21:28.2731658Z     "evaluated_to": false, 
+2026-12-22T20:21:28.2732160Z     "msg": "Deployments com problema: [u'/opt/jboss-eap/standalone/deployments/gec-ear.ear.undeployed']"
+2026-12-22T20:21:28.2732343Z }
+2026-12-22T20:21:28.2737649Z 
+2026-12-22T20:21:28.2738255Z PLAY RECAP *********************************************************************
+2026-12-22T20:21:28.2738535Z caddeapllx2899.agil.nprd.caixa.gov.br : ok=5    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-12-22T20:21:28.2738701Z 
+2026-12-22T20:21:28.2739531Z Tuesday 22 December 2026  17:21:28 -0300 (0:00:00.062)       0:00:03.555 ****** 
+2026-12-22T20:21:28.2740076Z =============================================================================== 
+2026-12-22T20:21:28.2740534Z Check if Jboss is Running ----------------------------------------------- 0.88s
+2026-12-22T20:21:28.2740824Z Verifica ser o Jboss já foi instalado ----------------------------------- 0.68s
+2026-12-22T20:21:28.2741096Z Check Deployment details looking for status OK -------------------------- 0.61s
+2026-12-22T20:21:28.2741351Z Procura pacotes com falha ou undeployed --------------------------------- 0.51s
+2026-12-22T20:21:28.2741600Z Wait for Jboss Management port ------------------------------------------ 0.44s
+2026-12-22T20:21:28.2741994Z Valida deployments ------------------------------------------------------ 0.06s
+2026-12-22T20:21:28.2742398Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
+2026-12-22T20:21:28.3511624Z ##[error]Bash exited with code '2'.
+2026-12-22T20:21:28.3523667Z ##[section]Finishing: Check Deployments [JBOSS]
 
 
 
 
-agora passou esta rodando aqui ainda vamos aguardar completar
+
+deu pau
+
+2026-12-22T20:17:58.3037819Z ##[section]Starting: Recuperando URL Pacote Nexus
+2026-12-22T20:17:58.3041557Z ==============================================================================
+2026-12-22T20:17:58.3041653Z Task         : Bash
+2026-12-22T20:17:58.3041714Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-12-22T20:17:58.3041785Z Version      : 3.227.0
+2026-12-22T20:17:58.3041846Z Author       : Microsoft Corporation
+2026-12-22T20:17:58.3041996Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-12-22T20:17:58.3042093Z ==============================================================================
+2026-12-22T20:17:58.4364200Z Generating script.
+2026-12-22T20:17:58.4377372Z ========================== Starting Command Output ===========================
+2026-12-22T20:17:58.4386145Z [command]/bin/bash /opt/ads-agent/_work/_temp/ef2efb1c-5533-45b4-9b6a-e1605168acab.sh
+2026-12-22T20:17:58.4460976Z http://binario.caixa:8081/repository/releases/br/gov/caixa/sigec/gec-ear/4.54.2-batch-SNAPSHOT/gec-ear-4.54.2-batch-SNAPSHOT.ear
+2026-12-22T20:17:58.4461589Z http://binario.caixa:8081/repository/releases/br/gov/caixa/sigec/gec-ear/4.54.2-batch-SNAPSHOT/gec-ear-4.54.2-batch-SNAPSHOT.ear
+2026-12-22T20:17:58.4545232Z ##[section]Finishing: Recuperando URL Pacote Nexus
 
 
-2026-12-22T20:15:43.7526681Z ##[section]Starting: Recuperando URL Pacote Nexus
-2026-12-22T20:15:43.7529986Z ==============================================================================
-2026-12-22T20:15:43.7530075Z Task         : Bash
-2026-12-22T20:15:43.7530137Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-22T20:15:43.7530212Z Version      : 3.227.0
-2026-12-22T20:15:43.7530286Z Author       : Microsoft Corporation
-2026-12-22T20:15:43.7530343Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-22T20:15:43.7530423Z ==============================================================================
-2026-12-22T20:15:43.8694637Z Generating script.
-2026-12-22T20:15:43.8707588Z ========================== Starting Command Output ===========================
-2026-12-22T20:15:43.8716153Z [command]/bin/bash /opt/ads-agent/_work/_temp/dbc1d001-b7c3-4483-bc4b-f46f4e72f848.sh
-2026-12-22T20:15:43.8786060Z Favor informar valor na variável VERSION_APP
-2026-12-22T20:15:43.8827783Z ##[error]Bash exited with code '1'.
-2026-12-22T20:15:43.8838041Z ##[section]Finishing: Recuperando URL Pacote Nexus
 
-
-deu esse erro acho que isso e com time de desnerovlvimento ne
-
-
+fou o diego que rodu qual a versao ele preencheu la para poder dar cert?
 
