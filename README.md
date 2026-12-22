@@ -1,23 +1,19 @@
+1. Veja o estado agora
+bash
+NS=siacc-des
+APP=dc/siacc-api-pix-des
 
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ NS=siacc-des
--sh-4.2$ APP=dc/siacc-api-pix-des
--sh-4.2$
--sh-4.2$ oc create secret generic siacc-api-pix-mq-keystore \
->   --from-file=siacc-api-pix.p12 -n $NS
-error: error reading siacc-api-pix.p12: no such file or directory
--sh-4.2$
--sh-4.2$ oc set volume $APP -n $NS --add --name=siacc-api-pix-mq-keystore \
->   --type=secret --secret-name=siacc-api-pix-mq-keystore \
->   --mount-path=/deployments/siacc-api-pix.p12 \
->   --sub-path=siacc-api-pix.p12 --read-only
-deploymentconfig.apps.openshift.io/siacc-api-pix-des volume updated
--sh-4.2$
--sh-4.2$ oc rollout status $APP -n $NS
-replication controller "siacc-api-pix-des-250" successfully rolled out
--sh-4.2$ oc rsh -n $NS $APP ls -l /deployments/siacc-api-pix.p12
-ls: cannot access '/deployments/siacc-api-pix.p12': No such file or directory
-command terminated with exit code 2
--sh-4.2$
+oc get pods -n $NS | grep siacc-api-pix-des
+oc get rc -n $NS | grep siacc-api-pix-des
+oc get events -n $NS --sort-by=.lastTimestamp | grep -i siacc-api-pix | tail -15
+ls -l *.p12 *.pfx 2>/dev/null
+2A. Se você ainda não tem o .p12: desfaça
+
+Isso remove só o volume que acabamos de adicionar e pode reiniciar o pod:
+
+bash
+oc set volume $APP -n $NS --remove --name=siacc-api-pix-mq-keystore
+oc rollout status $APP -n $NS
+oc set volume $APP -n $NS
+
+O siacc-api-pix-mq-keystore não deve mais aparecer na lista. Depois, peça o arquivo na sala do CESET.
