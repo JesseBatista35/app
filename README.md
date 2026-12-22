@@ -1,27 +1,225 @@
-Prezados,
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIGOV-batch
+/
+SIGOV-batch-18
+Search
 
-O erro reportado na etapa de Terraform da release do sigec-portabilidade2-batch foi resolvido. A consulta da credencial no BeyondTrust foi concluída com sucesso e a release avançou até a etapa de deploy em DES.
 
-Na sequência, o deploy falhou por um motivo diferente: a versão informada, 4.54.2-batch-SNAPSHOT, está publicada no repositório "snapshots" do Nexus, enquanto a esteira busca os pacotes no repositório "releases". Com isso, o arquivo baixado veio inválido e a aplicação não foi implantada.
+Caixa
 
-Ação necessária pelo time de desenvolvimento:
+Overview
 
-Gerar a tag e publicar uma versão fechada (sem SNAPSHOT) do gec-ear no repositório "releases";
-Informar essa versão na variável VERSION_APP;
-Executar uma nova release.
+Boards
 
-Caso ocorra erro na esteira com a versão fechada publicada, favor abrir nova demanda com o log da execução.
+Repos
 
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
 
+Test Plans
 
-Dyego, o erro do Terraform na release do sigec-portabilidade2-batch foi resolvido, e ela avançou até o deploy em DES.
+Artifacts
+Project settings
+SIGOV-batch
+
+SIGOV-batch-18
+
 
-O deploy falhou por outro motivo: a versão 4.54.2-batch-SNAPSHOT está no repositório snapshots do Nexus, mas a esteira busca no releases. Por isso o pacote veio inválido e a aplicação não subiu.
+EC DES
+
+Succeeded
 
-Agora preciso que vocês:
+
+Pipeline
 
-Gerem a tag e publiquem uma versão fechada do gec-ear (sem SNAPSHOT) no releases;
-Preencham o VERSION_APP com essa versão, igual está no Nexus;
-Rodem uma nova release.
+Tasks
 
-Não adianta rodar de novo com o SNAPSHOT, porque vai dar o mesmo erro. Como o problema do Terraform foi resolvido, vou encerrar a demanda. Se der erro na esteira já com a versão fechada, abram uma nova com o log, por favor.
+Variables
+
+Logs
+
+Tests
+Agent job
+Started: 22/12/2026, 17:04:13
+Pool:
+Release-Linux
+·
+Agent: cadsvaprlx069.intra.caixa.gov.br
+
+22m 51s
+
+Initialize job
+·
+succeeded
+<1s
+
+Download Artifacts
+·
+succeeded
+1 warning
+2s
+
+Recupera VEC
+·
+succeeded
+1s
+
+VEC - Aferição
+·
+succeeded
+<1s
+
+Exportar variáveis NFS
+·
+succeeded
+<1s
+
+Exportar variáveis Infrafácil
+·
+succeeded
+
+1s
+
+Terraform-BT
+·
+succeeded
+5s
+
+Alocando o IP (AlocaIP e Infradevops)
+·
+succeeded
+1m 6s
+
+Exporta as variáveis para o Terraform
+·
+succeeded
+<1s
+
+Replace tokens in **/*.tfvars.json **/*.tf
+·
+succeeded
+1s
+
+Remove caracteres
+·
+succeeded
+<1s
+
+Install Terraform 1.3.5
+·
+succeeded
+1s
+
+Terraform init
+·
+succeeded
+9s
+
+Terraform validate
+·
+succeeded
+1s
+
+Terraform workspace
+·
+succeeded
+1s
+
+Terraform destroy
+·
+succeeded
+<1s
+
+Terraform apply
+·
+succeeded
+13m 34s
+
+Definir size como executado
+·
+succeeded
+5m 16s
+
+Cadastrar Servidor no Satellite
+·
+succeeded
+10s
+
+Valida Variáveis Obrigatórias
+·
+succeeded
+<1s
+
+Recuperando URL Pacote Nexus
+·
+succeeded
+<1s
+
+Recupera Pacote
+·
+succeeded
+1s
+
+Recuperando nome do repositório
+·
+succeeded
+1s
+
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório
+·
+succeeded
+1s
+
+Corrigindo Codificação Arquivos dos2unix
+·
+succeeded
+<1s
+
+Alterando Valores placeholders nos arquivos de config
+·
+succeeded
+<1s
+
+Configura Control-M
+·
+succeeded
+1m 2s
+
+Arquivos de Configuração
+·
+succeeded
+37s
+
+Deploy Pacote
+·
+succeeded
+13s
+
+Secure Files
+·
+succeeded
+9s
+
+Finalize Job
+·
+succeeded
+<1s
+Row 2
+
+Row 2
+
