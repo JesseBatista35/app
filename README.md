@@ -1,122 +1,302 @@
-Verificar e corrigir a impossibilidade de atualização da versão do driver JDBC do PostgreSQL na esteira do SIMIL-INTERNET após a instalação do módulo no JBoss, conforme detalhamento em REQ.
-
-Histórico de Informações de Trabalho da Ordem de Trabalho
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 22/12/2026 14:13:24
-Criado por	 P768728
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezado(a),
-
-Informamos que sua solicitação foi recebida.
-
-Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.
-
-Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
-
-Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
-
-Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
-
-Novas informações e atualizações serão registradas diretamente nesta WO.
-
-Atenciosamente,
-
-Esteira DevOps NPRD
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 22/12/2026 07:38:09
-Criado por	 P695115
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezados,
-
-Bom dia.
-
-Durante processo de analise validamos que o script verifica apenas se o módulo org.postgresql está instalado. Caso exista, ele ignora a atualização, mesmo que o JAR instalado seja de uma versão anterior.
-
-Por sua vez realizamos um ajuste para atender essa solicitação que foi uma correção com o intuito de realizar a substituição do módulo existente pelo driver postgresql-42.7.8.jar.
-
-Segue abaixo código com ajuste que foi implementado na branch master. Como não tenho permissão para criar uma nova release solicito que esta WO seja direcionada ao time de NPRD para criação e execução de nova release.
-
-embed-server
-
-# Verifica se o modulo PostgreSQL ja existe
-if (outcome == success) of /core-service=module-loading/:list-resource-loader-paths(module=org.postgresql)
-
-   echo PostgreSQL module already installed. Removing old version.
-
-   # Remove o modulo existente
-   module remove --name=org.postgresql --module-root-dir=/opt/jboss-eap/modules/system/layers/base
-
-else
-
-   echo PostgreSQL module not found. Installing new version.
-
-end-if
-
-# Instala o modulo PostgreSQL com o driver atualizado
-module add --name=org.postgresql --resources=/tmp/src/postgresql-42.7.8.jar --dependencies=javax.api,javax.transaction.api --module-root-dir=/opt/jboss-eap/modules/system/layers/base
-
-echo PostgreSQL JDBC 42.7.8 installation completed.
-
-stop-embedded-server
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIMIL-internet-web
+/
+SIMIL-internet-265
+Search
 
 
+Caixa
 
-Atenciosamente,
-Marcos Cavaco
-CTIS / CESTI / ESTEIRAS – Aplicação e Apresentação
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 14/12/2026 11:24:02
-Criado por	 P919724
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Retomando análise da demanda.
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 10/12/2026 17:59:43
-Criado por	 P768728
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 A CAIXA
+Overview
 
-Demanda fora do escopo de atendimento da equipe Esteira Devops NPRD.
+Boards
 
-Atte.
+Repos
 
-Esteira Devops NPRD
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 10/12/2026 10:23:43
-Criado por	 P669476
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 À
-Produção Online,
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
 
-Segue demanda para avaliação e tratamento, conforme orientação do analista Marcos Aurelio da Silva Cavaco.
+Test Plans
 
-Atenciosamente,
+Artifacts
+Project settings
+SIMIL-internet-web
+
+SIMIL-internet-265
+
 
-CTIS/CESTI/ESTEIRA - APLICAÇÃO/DEVOPS
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 09/12/2026 10:39:31
-Criado por	 P560785
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Campo "Notas" ajustado pelo Operação Datacenter conforme abaixo:
+EC DES
+
+Succeeded
 
-Verificar e corrigir a impossibilidade de atualização da versão do driver JDBC do PostgreSQL na esteira do SIMIL-INTERNET após a instalação do módulo no JBoss, conforme detalhamento em REQ.
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 09/12/2026 10:39:20
-Criado por	 P560785
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Demanda inicial com viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que esteja na iminência de tornar-se incidente. Previsto atendimento em até 8 horas.
+
+Pipeline
 
-[CENTRAL-SID]
-ID da Ordem de Trabalho	 WO0000082608338
-Criado em	 09/12/2026 10:01:19
-Criado por	 Remedy Application Service
-Origem de Comunicação	 E-mail
-Exibir Acesso	 Interno
-Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
-Impresso por P585600 em Terça-feira, 22/12/2026 18:51:16
+Tasks
+
+Variables
+
+Logs
+
+Tests
+Agent job
+Started: 22/12/2026, 09:16:37
+Pool:
+Release-Linux
+·
+Agent: cadsvaprlx072.intra.caixa.gov.br
+
+5m 52s
+
+Initialize job
+·
+succeeded
+<1s
+
+Pre-job: Download secure file
+·
+succeeded
+
+<1s
+
+Download Artifacts
+·
+succeeded
+1 warning
+1s
+
+Exportando as variáveis do arquivo Trust Store
+·
+succeeded
+<1s
+
+Recupera VEC
+·
+succeeded
+1s
+
+VEC - Aferição
+·
+succeeded
+1 warning
+<1s
+
+Exportar variáveis NFS
+·
+succeeded
+<1s
+
+Exportar variáveis Infrafácil
+·
+succeeded
+<1s
+
+Alocando o IP (AlocaIP e Infradevops)
+·
+succeeded
+14s
+
+Install Terraform 1.3.5
+·
+succeeded
+<1s
+
+Exporta as variáveis para o Terraform
+·
+succeeded
+<1s
+
+Replace tokens in **/*.tfvars.json **/*.tf
+·
+succeeded
+<1s
+
+Remove caracteres
+·
+succeeded
+<1s
+
+Terraform init
+·
+succeeded
+8s
+
+Terraform validate
+·
+succeeded
+1s
+
+Terraform workspace
+·
+succeeded
+1s
+
+Terraform destroy
+·
+succeeded
+<1s
+
+Terraform apply
+·
+succeeded
+17s
+
+Definir size como executado
+·
+succeeded
+21s
+
+Cadastrar Servidor no Satellite
+·
+succeeded
+8s
+
+Valida Variáveis Obrigatórias
+·
+succeeded
+<1s
+
+Recuperando URL Pacote Nexus
+·
+succeeded
+1s
+
+Recupera Pacote
+·
+succeeded
+<1s
+
+Recuperando nome do repositório
+·
+succeeded
+1s
+
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório
+·
+succeeded
+<1s
+
+Corrigindo Codificação Arquivos dos2unix
+·
+succeeded
+<1s
+
+Alterando Valores placeholders nos arquivos de config
+·
+succeeded
+<1s
+
+Valida XML JBOSS
+·
+succeeded
+<1s
+
+Git clone https://devops.caixa/projetos/Infraestrutura/_git/esteira-logs
+·
+succeeded
+<1s
+
+Cria Streams Graylog
+·
+succeeded
+3s
+
+Permissionamento LDAP
+·
+succeeded
+20s
+
+Configurando JBoss
+·
+succeeded
+5s
+
+Configurando Stack de Monitoração
+·
+succeeded
+42s
+
+Configurando Logrotate
+·
+succeeded
+10s
+
+Configurando o Apache
+·
+succeeded
+25s
+
+Deploy Secure Files [JBOSS]
+·
+succeeded
+6s
+
+Deploy Config no JBOSS
+·
+succeeded
+1m 12s
+
+Deploy Pacote no JBOSS
+·
+succeeded
+19s
+
+Check Deployments [JBOSS]
+·
+succeeded
+59s
+
+Atualizando versão no PortalIF
+·
+succeeded
+<1s
+
+Resumo da release
+·
+succeeded
+<1s
+
+Finalize Job
+·
+succeeded
+<1s
+View detailed logs
+Expanded
+
+Collapsed
+
+No pipelines match your search
+
+Select a release pipeline to view its releases
+
+No pipelines match your search
+
+Select a release pipeline to view its releases
+
+1 pipelines found
+
+Row 2
+
+Row 2
+
+
+
+<img width="1830" height="894" alt="image" src="https://github.com/user-attachments/assets/5442ba02-5254-4a3c-ae0a-5382ad5de845" />
+
+
+ja ta resolvdo nao?
