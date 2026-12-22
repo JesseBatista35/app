@@ -31,3 +31,10 @@ unzip:  cannot find zipfile directory in one of /opt/jboss-eap/standalone/deploy
 [root@caddeapllx2899 p585600]#
 [root@caddeapllx2899 p585600]#
 [root@caddeapllx2899 p585600]#
+
+
+
+<img width="1898" height="904" alt="image" src="https://github.com/user-attachments/assets/3b93744f-856c-4963-81f7-42f47e9fd798" />
+
+
+com oque eu ach oa versao certa
