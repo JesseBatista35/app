@@ -1,5 +1,110 @@
+Estamos com uma problema na geração do pacote, pela antiga esteira. 
 
-<img width="1679" height="877" alt="image" src="https://github.com/user-attachments/assets/d46b7e04-3cd6-48e5-b7fe-f6ebd1898fb7" />
+O Nexus não está atualizando como pode ser visto nas imagens em anexo. 
+
+No log sinaliza que foi no Nexus.
+
+Um ponto observado é que a esteira ainda está indo no servidor antigo do JBoss, ambiente que não usamos mais. 
+
+Foi feito um segundo envio, imagens em anexo nas notas.
+
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082713736
+Criado em	 21/12/2026 17:05:44
+Criado por	 P768728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados,
+ 
+Informamos que, em decorrência da crise de segurança iniciada algumas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
+ 
+Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
+ 
+Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
+ 
+Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
+ 
+Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
+ 
+Desde já, agradecemos a compreensão e o apoio de todos.
+ 
+Atenciosamente,
+ 
+Patricia Vourakis
+Preposta Sênior
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082713736
+Criado em	 18/12/2026 14:32:00
+Criado por	 P560785
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Campo "Notas" ajustado pelo Operação Datacenter conforme abaixo:
+
+Verificar o  problema na geração do pacote, pela antiga esteira. O Nexus não está atualizando como pode ser visto nas imagens em anexo. No log sinaliza que foi no Nexus, conforme detalhamento em REQ.
+ID da Ordem de Trabalho	 WO0000082713736
+Criado em	 18/12/2026 14:31:50
+Criado por	 P560785
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial com viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que esteja na iminência de tornar-se incidente. Previsto atendimento em até 8 horas.
+
+[CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082713736
+Criado em	 18/12/2026 09:40:16
+Criado por	 P558217
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a),
+
+ 
+
+Informamos que sua solicitação foi recebida.
+
+ 
+
+Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.  
+
+ 
+
+Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
+
+ 
+
+Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
+
+ 
+
+Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
+
+ 
+
+Novas informações e atualizações serão registradas diretamente nesta WO.
+
+ 
+
+Atenciosamente,
+
+ 
+
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082713736
+Criado em	 18/12/2026 09:35:56
+Criado por	 C148678
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Anexo do Registro de Solicitação.
+ID da Ordem de Trabalho	 WO0000082713736
+Criado em	 18/12/2026 09:35:54
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Terça-feira, 22/12/2026 19:13:30
+
+
+
+ISSO AQUI JA FOI AJSUTADO,, 
+
 
 
 Skip to main content
@@ -12,7 +117,9 @@ Pipelines
 /
 Releases
 /
-SIACC-pixautomatico-api-webhook
+SIGEC-portabilidade2-batch
+/
+SIGEC-portabilidade2-batch-80
 Search
 
 
@@ -37,410 +144,255 @@ Test Plans
 
 Artifacts
 Project settings
-All pipelines
+SIGEC-portabilidade2-batch
 
-SIACC
+SIGEC-portabilidade2-batch-80
 
-SIACC-pixautomatico-api-webhook
-Predefined variables
-SonarQube Variables (1)
-Variáveis com dados do SonarQube
-Scopes: Release
-Usuario-Azure-DevOps (12)
-Scopes: Release
-MONITORACAO_LOGS (4)
-REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
-Scopes: Release
-EGRESS_IP_OKD (88)
-WO0000072264656 - Config Portal Infrafácil NO_PROXY
-Scopes: Release
-OKD-REGISTRY-CENTRALIZADO (6)
-Credenciais para o Registry Centralizado - Produtos 4 (OKD)
-Scopes: Release
-OKD-4-NPRD (12)
-Credenciais para o Cluster OKD4 de NPRD (DES/TQS/HMP)
-Scopes: EC DES,EC TQS,EC HMP
-SIACC-PIXAUTOMATICO-API-WEBHOOK-DES (15)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-API-WEBHOOK-DES
-Scopes: EC DES
-_ENV.APPLICATIONINSIGHTS_CONFIGURATION_CONTENT
-'{"sampling":{"overrides":[{"telemetryType":"request","attributes":[{"key":"url.path","value":"/q/health/.*","matchType":"regexp"}],"percentage":0}]}}'
-_ENV.APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
-DEBUG
-_ENV.APPLICATIONINSIGHTS_ROLE_NAME
-SIACC-PIXAUTOMATICO-API-WEBHOOK
-_ENV.APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
-100
-_ENV.NO_PROXY
-".caixa,.caixa.gov.br"
-_ENV.RESTCLIENT_MTLS_DELAY
-5
-_ENV.RESTCLIENT_MTLS_MAX_TENTATIVAS
-3
-_ENV.SIACC_CALLBACK_CHALLENGE_VALUE
-e0f4f767ac88a9303e7317843ac20be980665a36f52397e5b26d4cc2bf54011d
-_ENV.SIACC_PROXY_HOST
-proxydes.caixa
-_ENV.SIACC_PROXY_PORTA
-80
-_ENV.SIACC_PROXY_SENHA
-'${s739019_proxy}'
-_ENV.SIACC_PROXY_USUARIO
-s739019
-_ENV.SIACC_WEBHOOK_KEYSTORE
-/deployments/hubservicos.des.caixa.gov.br_wo81920479.pfx
-_ENV.SIACC_WEBHOOK_KEYSTORE_PASSWORD
-'${webhook_keystore}'
-_ENV.SWAGGER_BACEN_URL
-"/bacen/swagger"
-SIACC-PIXAUTOMATICO-SUPORTE-DES (57)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-SUPORTE-DES
-Scopes: EC DES
-SECRET.SMALLRYE.CONFIG.SOURCE.FILE.LOCATIONS
-#{VAULT_LOCATION}#
-VAULT_LOCATION
-********
-_ENV.APIM_CONFIG_APIKEY
-'${SIACC_APIKEY}'
-_ENV.APPLICATIONINSIGHTS_CONFIGURATION_CONTENT
-'{"sampling":{"overrides":[{"telemetryType":"request","attributes":[{"key":"url.path","value":"^(\/q)?\/health\/.*","matchType":"regexp"}],"percentage":0}]}}'
-_ENV.APPLICATIONINSIGHTS_CONNECTION_STRING
-"InstrumentationKey=35972efa-bef2-4613-8a3d-a577f9465fb3;IngestionEndpoint=https://brazilsoutheast-0.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsoutheast.livediagnostics.monitor.azure.com/"
-_ENV.APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
-DEBUG
-_ENV.APPLICATIONINSIGHTS_PROXY
-http://proxydes.caixa:80
-_ENV.APPLICATIONINSIGHTS_ROLE_NAME
-SIACC-API
-_ENV.APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
-100
-_ENV.APPLICATIONINSIGHTS_SELF_DIAGNOSTICS_LEVEL
-OFF
-_ENV.APP_ENV
-DES
-_ENV.APP_SWAGGER
-true
-_ENV.APP_SWAGGER_ADMIN
-true
-_ENV.CLIENT_TIMEOUT
-5000
-_ENV.JAVA_OPTIONS_APPEND
-"-javaagent:/deployments/lib/main/com.microsoft.azure.applicationinsights-agent-3.7.3.jar -Djavax.net.ssl.trustStore=/deployments/caixa-truststore-acteste-nprd.jks"
-_ENV.NO_PROXY
-".caixa,.caixa.gov.br"
-_ENV.QUARKUS_OIDC_CLIENT_AUTH_SERVER_URL
-https://login.des.caixa/auth/realms/intranet
-_ENV.QUARKUS_OIDC_CLIENT_CLIENT_ID
-cli-ser-acc-pxa
-_ENV.QUARKUS_OIDC_CLIENT_CREDENTIALS_SECRET
-'${CLISERACCPXA_SSO}'
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_SERVICO__PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzcYY/UbvrEldbQRd4TgLeP9bS8YnaL67MZUsfozWRyocBF3S0L7UEbkPaPoCoBnhoRv8VJHp0grqe3mqEmkMuDlt20Vx6q04ADDyS0c8xaU+Ot+g1Pgwjze944ATUjZogEMko6jvqqUGTt/Nt64yCCIaMaTB119vOBExQim7vPHNe/o7hLxh6VBYINxFA/esxjz8j28/uJWIiK0Gvt07Yx7ycn2DJlQHjnH2GzCSUL87AAYmjyYxW2JZaPLLvRlpcHIWrlr9GNtLiq0++xfJ0jFYxQWs1jxhlfXdqr8NE5vfA/RRRjRFnWzFOhIsOnIHPO9eEwwYzCZSoW2zXkFDYwIDAQAB
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_SERVICO__TOKEN_REQUIRED_CLAIMS_AZP
-cli-ser-acc-pxa
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_WEB__PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzcYY/UbvrEldbQRd4TgLeP9bS8YnaL67MZUsfozWRyocBF3S0L7UEbkPaPoCoBnhoRv8VJHp0grqe3mqEmkMuDlt20Vx6q04ADDyS0c8xaU+Ot+g1Pgwjze944ATUjZogEMko6jvqqUGTt/Nt64yCCIaMaTB119vOBExQim7vPHNe/o7hLxh6VBYINxFA/esxjz8j28/uJWIiK0Gvt07Yx7ycn2DJlQHjnH2GzCSUL87AAYmjyYxW2JZaPLLvRlpcHIWrlr9GNtLiq0++xfJ0jFYxQWs1jxhlfXdqr8NE5vfA/RRRjRFnWzFOhIsOnIHPO9eEwwYzCZSoW2zXkFDYwIDAQAB
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_WEB__TOKEN_REQUIRED_CLAIMS_AZP
-cli-web-acc
-_ENV.QUARKUS_REST_CLIENT_AUDITORIA_URL
-https://siacc-pixautomatico-auditoria-des.apps.nprd.caixa
-_ENV.QUARKUS_REST_CLIENT_SIACC_CENTRALIZADOR_URL
-https://siacc-servicos-api-centralizador-des.apps.nprd.caixa
-_ENV.SIACC_API_AUDITORIA_URL
-https://siacc-pixautomatico-auditoria-des.apps.nprd.caixa
-_ENV.SIACC_API_BATIMENTO_URL
-https://siacc-pixautomatico-api-batimento-des.apps.nprd.caixa
-_ENV.SIACC_API_CAIXA_URL
-https://api.des.caixa:8443
-_ENV.SIACC_API_CENTRALIZADOR_URL
-https://siacc-servicos-api-centralizador-des.apps.nprd.caixa
-_ENV.SIACC_API_CONTROLE_REQUISICOES_URL
-https://siacc-pixautomatico-api-controle-requisicoes-des.apps.nprd.caixa
-_ENV.SIACC_API_CONVENIO_URL
-https://siacc-pixautomatico-api-convenio-des.apps.nprd.caixa
-_ENV.SIACC_API_GERENCIADOR_ARQUIVOS_URL
-https://siacc-servicos-api-gerenciador-arquivos-des.apps.nprd.caixa
-_ENV.SIACC_API_PAGAMENTO_URL
-https://siacc-pixautomatico-api-pagamento-des.apps.nprd.caixa
-_ENV.SIACC_API_PARAMETROS_URL
-https://siacc-pixautomatico-api-parametro-des.apps.nprd.caixa
-_ENV.SIACC_API_SIMULADOR_URL
-https://siacc-pixautomatico-api-simulador-des.apps.nprd.caixa
-_ENV.SIACC_API_WEBHOOK_URL
-https://siacc-pixautomatico-api-webhook-des.apps.nprd.caixa
-_ENV.SIACC_BATCH_AUDITORIA_URL
-https://siacc-pixautomatico-batch-auditoria-des.apps.nprd.caixa
-_ENV.SIACC_BATCH_MANUTENCAO_URL
-https://siacc-pixautomatico-batch-manutencao-des.apps.nprd.caixa
-_ENV.SIACC_BATCH_REMESSA_URL
-https://siacc-pixautomatico-batch-remessa-des.apps.nprd.caixa
-_ENV.SIACC_BATCH_REPASSE_URL
-https://siacc-pixautomatico-batch-repasse-des.apps.nprd.caixa
-_ENV.SIACC_CACHE_EXPIRE_AFTER_ACCESS
-2m
-_ENV.SIACC_CACHE_EXPIRE_AFTER_WRITE
-15m
-_ENV.SIACC_CACHE_INITIAL_SIZE
-50
-_ENV.SIACC_CACHE_MAXIMUM_SIZE
-500
-_ENV.SIACC_FRONTEND_CENTRALIZADOR_URL
-https://siacc-servicos-frontend-centralizador-des.apps.nprd.caixa
-_ENV.SIACC_FRONTEND_PIXAUTOMATICO_URL
-https://siacc-pixautomatico-frontend-des.apps.nprd.caixa
-_ENV.SIACC_FRONTEND_SERVICOS_URL
-https://siacc-servicos-frontend-des.apps.nprd.caixa
-_ENV.SIACC_GENERAL_LOG_LEVEL
-DEBUG
-_ENV.SIACC_LISTA_CODIGOS_VINCULOS_SOCIOS
-6,8,23,32,36,48,49,87
-_ENV.SIACC_LOGIN_CLIENT_URL
-https://login.des.caixa/auth/realms/intranet
-_ENV.SIACC_LOG_LEVEL
-DEBUG
-_ENV.SIACC_SISPI_WEBHOOK
-https://sispi-qrcode-api-webhook-des.apps.pixnprd4.caixa
-_ENV.SIACC_SSO_INTERNET_PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxz8PNmiUW5J1669pWY0APB4flqqDnghAv/QV5DIHyXE39fj9u1DPXbgfDUhUfK0i/B0CHJukbI44Rgo/vuhCMImTnLjS49XuTH6GI4lU/CtdzE/qACMO/GUky73m0Uszo2Bh1wNV+fvw/mMQVAGKj6/qXjSB9npRZKydoXnwGPIepcrqF6KkMJIFtZ+0w35J9SYwgLNezUbAJgs9dq3yMj4ussSfxMFcUC9UKziJJSg0UQfl0fOQGMsrsnUbS2GgXeDqdskbZq9/wfL0ikU2pWf0hKjX+PXtqZI0SVWurVyydc0efbTE7qIlrwF8lWZ8NZ8zcV2oVk7TjoIktZ4zBwIDAQAB
-_ENV.SIACC_SSO_INTERNET_URL
-https://logindes.caixa.gov.br/auth/realms/internet
-_ENV.SIACC_SSO_INTRANET_PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzcYY/UbvrEldbQRd4TgLeP9bS8YnaL67MZUsfozWRyocBF3S0L7UEbkPaPoCoBnhoRv8VJHp0grqe3mqEmkMuDlt20Vx6q04ADDyS0c8xaU+Ot+g1Pgwjze944ATUjZogEMko6jvqqUGTt/Nt64yCCIaMaTB119vOBExQim7vPHNe/o7hLxh6VBYINxFA/esxjz8j28/uJWIiK0Gvt07Yx7ycn2DJlQHjnH2GzCSUL87AAYmjyYxW2JZaPLLvRlpcHIWrlr9GNtLiq0++xfJ0jFYxQWs1jxhlfXdqr8NE5vfA/RRRjRFnWzFOhIsOnIHPO9eEwwYzCZSoW2zXkFDYwIDAQAB
-_ENV.SIACC_SSO_INTRANET_URL
-https://login.des.caixa/auth/realms/intranet
-_ENV.SICLI_CLIENT_TIMEOUT
-10000
-SIACC-PIXAUTOMATICO-DB-SUPORTE-DES (3)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-DB-SUPORTE-DES
-Scopes: EC DES
-_ENV.QUARKUS_DATASOURCE_JDBC_URL
-"jdbc:oracle:thin:@(DESCRIPTION=(LOAD_BALANCE=off)(ADDRESS=(PROTOCOL=TCP)(HOST=cnpexdadvm01-scan8.extra.caixa.gov.br)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=orad05bc)(SERVER=DEDICATED)))"
-_ENV.QUARKUS_DATASOURCE_PASSWORD
-'${saccds01_oracle}'
-_ENV.QUARKUS_DATASOURCE_USERNAME
-SACCDS01
-SIACC-PIXAUTOMATICO-BT-VAULT-DES (1)
-Scopes: EC DES
-SIACC-BT-VAULT-SECRET-DES (2)
-Scopes: EC DES
-BT_CLIENT_ID
-5fe7a99b-4ebe-4942-841f-5a9f8824224d
-BT_CLIENT_SECRET
-********
-SIACC-PIXAUTOMATICO-API-WEBHOOK-TQS (8)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-API-WEBHOOK-TQS
-Scopes: EC TQS
-_ENV.QUARKUS_DATASOURCE_JDBC_URL
-"jdbc:oracle:thin:@(DESCRIPTION=(LOAD_BALANCE=off)(ADDRESS=(PROTOCOL=TCP)(HOST=cnpexdadvm01-scan11.extra.caixa.gov.br)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=orat07bc)(SERVER=DEDICATED)))"
-_ENV.SIACC_PROXY_HOST
-proxydes.caixa
-_ENV.SIACC_PROXY_PORTA
-80
-_ENV.SIACC_PROXY_SENHA
-'${s739019_proxy}'
-_ENV.SIACC_PROXY_USUARIO
-s739019
-_ENV.SIACC_WEBHOOK_KEYSTORE
-/deployments/hubservicos.tqs.caixa.gov.br_wo81920479.pfx
-_ENV.SIACC_WEBHOOK_KEYSTORE_PASSWORD
-'${webhook_keystore}'
-_ENV.SWAGGER_BACEN_URL
-"/bacen/swagger"
-SIACC-PIXAUTOMATICO-SUPORTE-TQS (45)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-SUPORTE-TQS
-Scopes: EC TQS
-_ENV.APIM_CONFIG_APIKEY
-'${siacc_apikey}'
-_ENV.APP_ENV
-TQS
-_ENV.APP_SWAGGER
-true
-_ENV.APP_SWAGGER_ADMIN
-true
-_ENV.CLIENT_TIMEOUT
-5000
-_ENV.JAVA_OPTIONS_APPEND
-"-javaagent:/deployments/lib/main/com.microsoft.azure.applicationinsights-agent-3.7.3.jar -Djavax.net.ssl.trustStore=/deployments/caixa-truststore-acteste-nprd.jks"
-_ENV.QUARKUS_OIDC_CLIENT_AUTH_SERVER_URL
-https://login.des.caixa/auth/realms/intranet
-_ENV.QUARKUS_OIDC_CLIENT_CLIENT_ID
-cli-ser-acc-pxa
-_ENV.QUARKUS_OIDC_CLIENT_CREDENTIALS_SECRET
-'${cliseraccpxa_sso}'
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_SERVICO__PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzcYY/UbvrEldbQRd4TgLeP9bS8YnaL67MZUsfozWRyocBF3S0L7UEbkPaPoCoBnhoRv8VJHp0grqe3mqEmkMuDlt20Vx6q04ADDyS0c8xaU+Ot+g1Pgwjze944ATUjZogEMko6jvqqUGTt/Nt64yCCIaMaTB119vOBExQim7vPHNe/o7hLxh6VBYINxFA/esxjz8j28/uJWIiK0Gvt07Yx7ycn2DJlQHjnH2GzCSUL87AAYmjyYxW2JZaPLLvRlpcHIWrlr9GNtLiq0++xfJ0jFYxQWs1jxhlfXdqr8NE5vfA/RRRjRFnWzFOhIsOnIHPO9eEwwYzCZSoW2zXkFDYwIDAQAB
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_SERVICO__TOKEN_REQUIRED_CLAIMS_AZP
-cli-ser-acc-pxa
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_WEB__PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzcYY/UbvrEldbQRd4TgLeP9bS8YnaL67MZUsfozWRyocBF3S0L7UEbkPaPoCoBnhoRv8VJHp0grqe3mqEmkMuDlt20Vx6q04ADDyS0c8xaU+Ot+g1Pgwjze944ATUjZogEMko6jvqqUGTt/Nt64yCCIaMaTB119vOBExQim7vPHNe/o7hLxh6VBYINxFA/esxjz8j28/uJWIiK0Gvt07Yx7ycn2DJlQHjnH2GzCSUL87AAYmjyYxW2JZaPLLvRlpcHIWrlr9GNtLiq0++xfJ0jFYxQWs1jxhlfXdqr8NE5vfA/RRRjRFnWzFOhIsOnIHPO9eEwwYzCZSoW2zXkFDYwIDAQAB
-_ENV.QUARKUS_OIDC__SERVICO_INTRANET_WEB__TOKEN_REQUIRED_CLAIMS_AZP
-cli-web-acc
-_ENV.QUARKUS_REST_CLIENT_AUDITORIA_URL
-https://siacc-pixautomatico-auditoria-tqs.apps.nprd.caixa
-_ENV.SIACC_API_AUDITORIA_URL
-https://siacc-pixautomatico-auditoria-tqs.apps.nprd.caixa
-_ENV.SIACC_API_BATIMENTO_URL
-https://siacc-pixautomatico-api-batimento-tqs.apps.nprd.caixa
-_ENV.SIACC_API_CAIXA_URL
-https://api.des.caixa:8443
-_ENV.SIACC_API_CENTRALIZADOR_URL
-https://siacc-servicos-api-centralizador-tqs.apps.nprd.caixa
-_ENV.SIACC_API_CONTROLE_REQUISICOES_URL
-https://siacc-pixautomatico-api-controle-requisicoes-tqs.apps.nprd.caixa
-_ENV.SIACC_API_CONVENIO_URL
-https://siacc-pixautomatico-api-convenio-tqs.apps.nprd.caixa
-_ENV.SIACC_API_GERENCIADOR_ARQUIVOS_URL
-https://siacc-servicos-api-gerenciador-arquivos-tqs.apps.nprd.caixa
-_ENV.SIACC_API_PAGAMENTO_URL
-https://siacc-pixautomatico-api-pagamento-tqs.apps.nprd.caixa
-_ENV.SIACC_API_PARAMETROS_URL
-https://siacc-pixautomatico-api-parametro-tqs.apps.nprd.caixa
-_ENV.SIACC_API_SIMULADOR_URL
-https://siacc-pixautomatico-api-simulador-tqs.apps.nprd.caixa
-_ENV.SIACC_API_WEBHOOK_URL
-https://siacc-pixautomatico-api-webhook-tqs.apps.nprd.caixa
-_ENV.SIACC_BATCH_AUDITORIA_URL
-https://siacc-pixautomatico-batch-auditoria-tqs.apps.nprd.caixa
-_ENV.SIACC_BATCH_MANUTENCAO_URL
-https://siacc-pixautomatico-batch-manutencao-tqs.apps.nprd.caixa
-_ENV.SIACC_BATCH_REPASSE_URL
-https://siacc-pixautomatico-batch-repasse-tqs.apps.nprd.caixa
-_ENV.SIACC_CACHE_EXPIRE_AFTER_ACCESS
-2m
-_ENV.SIACC_CACHE_EXPIRE_AFTER_WRITE
-15m
-_ENV.SIACC_CACHE_INITIAL_SIZE
-50
-_ENV.SIACC_CACHE_MAXIMUM_SIZE
-500
-_ENV.SIACC_FRONTEND_CENTRALIZADOR_URL
-https://siacc-servicos-frontend-centralizador-tqs.apps.nprd.caixa
-_ENV.SIACC_FRONTEND_PIXAUTOMATICO_URL
-https://siacc-pixautomatico-frontend-tqs.apps.nprd.caixa
-_ENV.SIACC_FRONTEND_SERVICOS_URL
-https://siacc-servicos-frontend-tqs.apps.nprd.caixa
-_ENV.SIACC_GENERAL_LOG_LEVEL
-DEBUG
-_ENV.SIACC_LISTA_CODIGOS_VINCULOS_SOCIOS
-6,8,23,32,36,48,49,87
-_ENV.SIACC_LOGIN_CLIENT_URL
-https://login.des.caixa/auth/realms/intranet
-_ENV.SIACC_LOG_LEVEL
-DEBUG
-_ENV.SIACC_SSO_INTERNET_PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxz8PNmiUW5J1669pWY0APB4flqqDnghAv/QV5DIHyXE39fj9u1DPXbgfDUhUfK0i/B0CHJukbI44Rgo/vuhCMImTnLjS49XuTH6GI4lU/CtdzE/qACMO/GUky73m0Uszo2Bh1wNV+fvw/mMQVAGKj6/qXjSB9npRZKydoXnwGPIepcrqF6KkMJIFtZ+0w35J9SYwgLNezUbAJgs9dq3yMj4ussSfxMFcUC9UKziJJSg0UQfl0fOQGMsrsnUbS2GgXeDqdskbZq9/wfL0ikU2pWf0hKjX+PXtqZI0SVWurVyydc0efbTE7qIlrwF8lWZ8NZ8zcV2oVk7TjoIktZ4zBwIDAQAB
-_ENV.SIACC_SSO_INTERNET_URL
-https://logindes.caixa.gov.br/auth/realms/internet
-_ENV.SIACC_SSO_INTRANET_PUBLIC_KEY
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzcYY/UbvrEldbQRd4TgLeP9bS8YnaL67MZUsfozWRyocBF3S0L7UEbkPaPoCoBnhoRv8VJHp0grqe3mqEmkMuDlt20Vx6q04ADDyS0c8xaU+Ot+g1Pgwjze944ATUjZogEMko6jvqqUGTt/Nt64yCCIaMaTB119vOBExQim7vPHNe/o7hLxh6VBYINxFA/esxjz8j28/uJWIiK0Gvt07Yx7ycn2DJlQHjnH2GzCSUL87AAYmjyYxW2JZaPLLvRlpcHIWrlr9GNtLiq0++xfJ0jFYxQWs1jxhlfXdqr8NE5vfA/RRRjRFnWzFOhIsOnIHPO9eEwwYzCZSoW2zXkFDYwIDAQAB
-_ENV.SIACC_SSO_INTRANET_URL
-https://login.des.caixa/auth/realms/intranet
-_ENV.SICLI_CLIENT_TIMEOUT
-10000
-_ENV.SMALLRYE.CONFIG.SOURCE.FILE.LOCATIONS
-/usr/src/app/secrets_files/siacc_tqs/
-SIACC-PIXAUTOMATICO-DB-SUPORTE-TQS (3)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-DB-SUPORTE-TQS
-Scopes: EC TQS
-_ENV.QUARKUS_DATASOURCE_JDBC_URL
-"jdbc:oracle:thin:@(DESCRIPTION=(LOAD_BALANCE=off)(ADDRESS=(PROTOCOL=TCP)(HOST=cnpexdadvm01-scan11.extra.caixa.gov.br)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=orat07bc)(SERVER=DEDICATED)))"
-_ENV.QUARKUS_DATASOURCE_PASSWORD
-'${saccts01_oracle}'
-_ENV.QUARKUS_DATASOURCE_USERNAME
-SACCTS01
-SIACC-PIXAUTOMATICO-BT-VAULT-TQS (1)
-Scopes: EC TQS
-BT_SECRETS_LIST
-SIACC_TQS/CLISERACC_SSO,SIACC_TQS/CLISERACCPXA_SSO,SIACC_TQS/SACCDB02_MQ_BAIXA,SIACC_TQS/SACCTS01_ORACLE,SIACC_TQS/SACCSD06_MQ_ALTA,SIACC_TQS/SIACC_APIKEY,SIACC_TQS/S739019_PROXY,SIACC_TQS/WEBHOOK_KEYSTORE,SIACC_TQS/SACCDB04_HSM
-SIACC-BT-VAULT-SECRET-TQS (2)
-Scopes: EC TQS
-BT_CLIENT_ID
-dec2394b-0702-4d6f-983b-3d09a18ede73
-BT_CLIENT_SECRET
-********
-SIACC-PIXAUTOMATICO-API-WEBHOOK-HMP (1)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-API-WEBHOOK-HMP
-Scopes: EC HMP
-INIT
-Criado via api
-SIACC-PIXAUTOMATICO-SUPORTE-HMP (1)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-SUPORTE-HMP
-Scopes: EC HMP
-INIT
-Criado via api
-SIACC-PIXAUTOMATICO-DB-SUPORTE-HMP (1)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-DB-SUPORTE-HMP
-Scopes: EC HMP
-INIT
-Criado via api
-OKD-4-APL (12)
 
-Scopes: EC PRD
-CI_NAME
-7366CLU-OKD-APL
-CLIENT_ID
-cli-web-ceh-sdceh
-KIND_DEPLOY
-deploymentconfig
-OKD_4_API_APL
-https://api.apl4.caixa:6443
-OKD_4_TOKEN_APL
-********
-OKD_4_URL_SUFFIX_APL
-apps.apl4.caixa
-OKD_4_USER_SERVICE_APL
-svc-ads-apl4
-OKD_URL_SUFFIX_APL
-apps.apl4.caixa
-OKD_USER_SERVICE
-svc-ads-apl4
-TIMEOUT_DEPLOY
-900
-TOKEN_CRQ
-********
-URL_CRQ
-https://infradevops-novoportal-backend-prd.apps.produtos4.caixa/api.php?acao=devopsCaixacriarMudancaPadrao
-SIACC-PIXAUTOMATICO-API-WEBHOOK-PRD (11)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-API-WEBHOOK-PRD
-Scopes: EC PRD
-SIACC-PIXAUTOMATICO-SUPORTE-PRD (56)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-SUPORTE-PRD
-Scopes: EC PRD
-SIACC-PIXAUTOMATICO-DB-SUPORTE-PRD (3)
-Grupo de variáveis de SIACC-PIXAUTOMATICO-DB-SUPORTE-PRD
-Scopes: EC PRD
-SIACC-BT-VAULT-SECRET-PRD (2)
-Grupo de variáveis SIACC-BT-VAULT-SECRET-PRD
-Scopes: EC PRD
-SIACC-PIXAUTOMATICO-BT-VAULT-PRD (1)
-Grupo de Variáveis do SIACC-PIXAUTOMATICO-BT-VAULT-PRD
-Scopes: EC PRD
-|Manage variable groups
-Row 2
+EC DES
+
+Succeeded
 
-Row 2
+
+Pipeline
 
-Row 2
+Tasks
 
+Variables
+
+Logs
+
+Tests
+Agent job
+Started: 22/12/2026, 17:35:26
+Pool:
+Release-Linux
+·
+Agent: cadsvaprlx068.intra.caixa.gov.br
+
+5m 59s
+
+Initialize job
+·
+succeeded
+<1s
+
+Pre-job: Download secure file
+·
+succeeded
+<1s
+
+Download Artifacts
+·
+succeeded
+1 warning
+1s
+
+Exportando as variáveis do arquivo Trust Store
+·
+succeeded
+<1s
+
+Recupera VEC
+·
+succeeded
+<1s
+
+VEC - Aferição
+·
+succeeded
+<1s
+
+Exportar variáveis NFS
+·
+succeeded
+<1s
+
+Exportar variáveis Infrafácil
+·
+succeeded
+
+<1s
+
+Terraform-BT
+·
+succeeded
+4s
+
+Alocando o IP (AlocaIP e Infradevops)
+·
+succeeded
+15s
+
+Exporta as variáveis para o Terraform
+·
+succeeded
+<1s
+
+Replace tokens in **/*.tfvars.json **/*.tf
+·
+succeeded
+<1s
+
+Remove caracteres
+·
+succeeded
+<1s
+
+Install Terraform 1.3.5
+·
+succeeded
+<1s
+
+Terraform init
+·
+succeeded
+8s
+
+Terraform validate
+·
+succeeded
+1s
+
+Terraform workspace
+·
+succeeded
+1s
+
+Terraform destroy
+·
+succeeded
+<1s
+
+Terraform apply
+·
+succeeded
+1m 18s
+
+Definir size como executado
+·
+succeeded
+24s
+
+Cadastrar Servidor no Satellite
+·
+succeeded
+9s
+
+Valida Variáveis Obrigatórias
+·
+succeeded
+<1s
+
+Recuperando URL Pacote Nexus
+·
+succeeded
+<1s
+
+Recupera Pacote
+·
+succeeded
+<1s
+
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório
+·
+succeeded
+<1s
+
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório - OKD4
+·
+succeeded
+<1s
+
+Corrigindo Codificação Arquivos dos2unix
+·
+succeeded
+<1s
+
+Alterando Valores placeholders nos arquivos de config
+·
+succeeded
+<1s
+
+Valida XML JBOSS
+·
+succeeded
+<1s
+
+Git clone https://devops.caixa/projetos/Infraestrutura/_git/esteira-logs
+·
+succeeded
+<1s
+
+Cria Streams Graylog
+·
+succeeded
+2s
+
+Permissionamento LDAP
+·
+succeeded
+21s
+
+Configurando JBoss
+·
+succeeded
+6s
+
+Configurando Stack de Monitoração
+·
+succeeded
+51s
+
+Configurando Logrotate
+·
+succeeded
+10s
+
+Configurando o Apache
+·
+succeeded
+22s
+
+Deploy Secure Files [JBOSS]
+·
+succeeded
+8s
+
+Deploy Config no JBOSS
+·
+succeeded
+38s
+
+Deploy Pacote no JBOSS
+·
+succeeded
+20s
+
+Check Deployments [JBOSS]
+·
+succeeded
+24s
+
+Atualizando versão no PortalIF
+·
+succeeded
+<1s
+
+Resumo da release
+·
+succeeded
+<1s
+
+Finalize Job
+·
+succeeded
+<1s
 Row 3
 
 Task added
 
 Task removed
-
-Showing filters 1 through 2
-
-10 pipelines found
-
-Select a release pipeline to view its releases
-
-3 pipelines found
-
-691 pipelines found
-
-Select a release pipeline to view its releases
-
-Select a release pipeline to view its releases
 
 3 pipelines found
 
@@ -456,3 +408,27 @@ Row 2
 
 Showing filters 1 through 2
 
+405 pipelines found
+
+Select a release pipeline to view its releases
+
+23 pipelines found
+
+Select a release pipeline to view its releases
+
+9 pipelines found
+
+Select a release pipeline to view its releases
+
+5 pipelines found
+
+Row 2
+
+Row 3
+
+Row 2
+
+
+
+
+deploys em des execultado
