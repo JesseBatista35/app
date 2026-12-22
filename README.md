@@ -1,64 +1,107 @@
- 	Solicito a alteração da configuração do ambiente de aplicação e da esteira DevOps para as seguintes versões de Angular e node.js
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+Search
 
-Node.js: v22.22.3 
-Repositório Azure DevOps: https://devops.caixa/projetos/Caixa/_git/SIABE-frontend .
-Informamos que a versão do NODE solicitada é a mínima para compatibilidade com o Angular segundo o fornecedor. Histórico de Informações de Trabalho da Ordem de Trabalho
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 21/12/2026 21:08:06
-Criado por	 P558217
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezados,
 
-Informamos que, em decorrência da crise de segurança iniciada a duas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
+Caixa
 
-Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
+Overview
 
-Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
+Boards
 
-Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
+Repos
 
-Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
 
-Desde já, agradecemos a compreensão e o apoio de todos.
+Test Plans
 
-Atenciosamente,
+Artifacts
+Project settings
+
+SIABE
+
+SIABE-frontend
 
-Esteira DevOps NPRD
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 21/12/2026 16:33:32
-Criado por	 C083268
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Testes não foram satisfatório conforme solicitação
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 18/12/2026 19:11:16
-Criado por	 P590589
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 SIABE-frontend configurado com node 22.x conforme evidencia em anexo.
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 18/12/2026 18:41:03
-Criado por	 P629977
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas. [CENTRAL-SID]
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 18/12/2026 17:47:02
-Criado por	 C083268
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 arquivo
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 18/12/2026 17:46:28
-Criado por	 C083268
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 versao node
-ID da Ordem de Trabalho	 WO0000082725078
-Criado em	 18/12/2026 17:42:51
-Criado por	 Remedy Application Service
-Origem de Comunicação	 E-mail
-Exibir Acesso	 Interno
-Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
-Impresso por P585600 em Terça-feira, 22/12/2026 19:16:26
+Tasks
+
+Variables
+
+Triggers
+
+Options
+
+History
+Predefined variables
+ImageBuild_OKD
+nginx
+NODE_VERSION
+22.X
+nome_imagem
+nginx
+SITE
+okd4_nprd
+SONAR_PROPERTIES
+-Dproject.settings=NONE -Dsonar.scm.disabled=true -Dsonar.branch.name=$(Build.SourceBranchName) -Dsonar.sourceEncoding=UTF-8 -Dsonar.language=ts -Dsonar.sources=src -Dsonar.tests=src -Dsonar.typescript.exclusions=**/node_modules/**,**/typings.d.ts,**/main.ts,**/environments,**/environments*.ts,**/*routing.module.ts,**/assets/**,**/mocks/**,**/i18n/**,**/single-spa/**,**/*spa.ts, -Dsonar.test.inclusions=**/*.spec.ts -Dsonar.ts.tslintconfigpath=tslint.json -Dsonar.testExecutionReportPaths=reports/sonarqubeTestReport.xml -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -X
+system.collectionId
+7b4c9d5c-b041-4798-8dcb-fb11786a173b
+system.debug
+false
+system.definitionId
+2292
+system.teamProject
+Caixa
+tag_imagem
+1.18
+TemplateBuild_OKD
+openshift/angular-caixa-binary-ads
+TemplateVersaoProduto_OKD
+1.18
+version.app
+1.0.0-snapshot
+
+Select a release pipeline to view its releases
+
+15 pipelines found
+
+Select a release pipeline to view its releases
+
+12 pipelines found
+
+Select a release pipeline to view its releases
+
+1 pipelines found
+
+Row 2
+
+Row 2
+
+Row 3. Clickable
+
+Showing 25 filtered items.
+
+Get started and run this pipeline for the first time!
+
+Showing 50 filtered items.
+
+Showing 25 filtered items.
+
+
+
+<img width="1610" height="826" alt="image" src="https://github.com/user-attachments/assets/9c121a16-3398-4e01-b402-40dc19a3abc9" />
+
+<img width="1643" height="720" alt="image" src="https://github.com/user-attachments/assets/fed3565c-0f86-4abf-81c9-039a9b18c850" />
+
+
+JA FOI RESOLCIOD AMBEM ME AJDUA CO MA NTOA PRA FECHAR A DEANDA
