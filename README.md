@@ -83,3 +83,127 @@ Origem de Comunicação	 E-mail
 Exibir Acesso	 Interno
 Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
 Impresso por P585600 em Quarta-feira, 23/12/2026 16:07:15
+
+
+
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SICNL
+/
+SICNL-1.16.3.8(1)
+Search
+
+
+Caixa
+
+Overview
+
+Boards
+
+Repos
+
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
+
+Test Plans
+
+Artifacts
+Project settings
+SICNL
+
+SICNL-1.16.3.8(1)
+
+
+EC DES
+
+Succeeded
+
+
+Pipeline
+
+Tasks
+
+Variables
+
+Logs
+
+Tests
+Agent job
+Started: 22/12/2026, 11:44:23
+Pool:
+Release-Linux-legado
+·
+Agent: cbrsvaprlx172
+
+19s
+
+Initialize job
+·
+succeeded
+<1s
+
+Download Artifacts
+·
+succeeded
+1 warning
+1s
+
+Recuperando URL Pacote Nexus
+·
+succeeded
+3s
+
+Verificando se o pacote existe no Nexus
+·
+succeeded
+1s
+
+Recupera Pacote - sicnl-ear.ear
+·
+succeeded
+1s
+
+Reciclagem sicnl
+·
+succeeded
+1s
+
+deploy package domain - 10.116.95.1
+·
+succeeded
+7s
+
+Checagem de status do deploy
+·
+succeeded
+1s
+
+Finalize Job
+·
+succeeded
+<1s
+Expanded
+
+Collapsed
+
+1 pipelines found
+
+Row 2
+
+Row 2
+
+
