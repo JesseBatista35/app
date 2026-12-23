@@ -1,4 +1,1 @@
-Acredito que seja isso que vc precisa
- 
-Vou criar esse aqui SIACC_KEYSTORE_PIX com o valor desse secret que mandei acima
- 
+Perfeito, Pedro, pode criar com SIACC_KEYSTORE_PIX! Só confirma para mim que vai ficar na pasta SIACC_DES, por favor? É de lá que a esteira da siacc-api-pix lê. Quando estiver criado, me avisa. Muito obrigado pela ajuda!
