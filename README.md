@@ -1,4 +1,26 @@
-Time do MQ
-• Sobre o canal: como a ideia é não mexer no que já funciona, um nome novo parece mais simples, porque só precisaríamos cadastrar o IP de quem usa a 1457. Vocês e o time da aplicação concordam? Se sim, qual nome preferem?
-• IP de saída da aplicação em DES: 10.116.220.161. Ele é o mesmo para todas as aplicações do namespace siacc-des.
-• Já testei a partir do pod da siacc-api-pix: a porta 1457 do 10.192.225.76 está aberta.
+Brooooo
+ 
+opa mano
+ 
+dúvida, tu sabe como criar somente repositório no azure?
+ 
+não precisa de pipe e nem release, só repo mesmo
+ 
+sim
+ 
+manda o nome ai e a squad que eu crio lá
+ 
+Mano, é pra ser um repositório pra imagens, precisa criar de algum modo diferente ?
+ 
+é aquela treta que falamos mais cedo na call, talvez o NFS não será a melhor solução pra gente
+ 
+pois vamos precisar consultar várias imagens
+ 
+ai seria um repo tipo bob storage (informações vindas da IA)
+ 
+entendi , mano pera ai so um momento deixa eu dar uma olhada aqui
+ 
+Luiz Carlos Botelho Junior
+ai seria um repo tipo bob storage (informações vindas da IA)
+blob*
+ 
