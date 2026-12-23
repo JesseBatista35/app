@@ -1,252 +1,48 @@
+1. Timeout por rota e config do nginx
 
--sh-4.2$
--sh-4.2$
--sh-4.2$ ^C
--sh-4.2$ oc get route -n simcn-des -o custom-columns='NOME:.metadata.name,TIMEOUT:.metadata.annotations.haproxy.router.openshift.io/timeout'
-NOME                     TIMEOUT
-simcn-backend-des        <none>
-simcn-front-end-v3-des   <none>
-simcn-frontend-des       <none>
-simcn-v3-backend-des     <none>
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pod simcn-front-end-v3-des-9-69zbn -n simcn-des -o jsonpath='{.spec.containers[*].name}{"\n"}'
-simcn-front-end-v3-des simcn-front-end-v3-des-exporter
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ for c in $(oc get pod simcn-front-end-v3-des-9-69zbn -n simcn-des -o jsonpath='{.spec.containers[*].name}'); do
->   echo "=== $c"
->   oc exec simcn-front-end-v3-des-9-69zbn -n simcn-des -c $c -- sh -c 'grep -rnE "proxy_pass|proxy_read_timeout|location" /etc/nginx /opt/app-root/etc 2>/dev/null'
-> done
-=== simcn-front-end-v3-des
-/etc/nginx/nginx.conf:58:        location / {
-/etc/nginx/nginx.conf:62:        location = /stub_status {
-/etc/nginx/nginx.conf.default:43:        location / {
-/etc/nginx/nginx.conf.default:53:        location = /50x.html {
-/etc/nginx/nginx.conf.default:59:        #location ~ \.php$ {
-/etc/nginx/nginx.conf.default:60:        #    proxy_pass   http://127.0.0.1;
-/etc/nginx/nginx.conf.default:65:        #location ~ \.php$ {
-/etc/nginx/nginx.conf.default:76:        #location ~ /\.ht {
-/etc/nginx/nginx.conf.default:89:    #    location / {
-/etc/nginx/nginx.conf.default:111:    #    location / {
-/opt/app-root/etc/nginx.default.d/simcn-nginx.conf:1:location /api/ {
-/opt/app-root/etc/nginx.default.d/simcn-nginx.conf:6:    proxy_pass https://simcn-v3-backend-des.apps.nprd.caixa/;
-=== simcn-front-end-v3-des-exporter
-/opt/app-root/etc/nginx.default.d/simcn-nginx.conf:1:location /api/ {
-/opt/app-root/etc/nginx.default.d/simcn-nginx.conf:6:    proxy_pass https://simcn-v3-backend-des.apps.nprd.caixa/;
-command terminated with exit code 2
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc logs simcn-v3-backend-des-23-p66sn -n simcn-des --timestamps --tail=300 | grep -iE "error|exception|timeout|timed out|connection|pool|avisos|funcionalidades"
-2026-12-09T20:28:38.243783643Z exec java -Dquarkus.http.host=0.0.0.0 -Dquarkus.http.port=8080 -Djava.util.logging.manager=org.jboss.logmanager.LogManager -XX:+ExitOnOutOfMemoryError -cp . -jar /deployments/quarkus-run.jar
-2026-12-10T00:03:43.337331254Z 2026-12-09 21:03:43,337 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-10T00:03:43.337331254Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-10T00:03:43.339726145Z 2026-12-09 21:03:43,339 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-10T00:03:52.771000525Z 2026-12-09 21:03:52,770 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-10T00:03:52.771000525Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-10T00:03:52.771430512Z 2026-12-09 21:03:52,771 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-10T12:53:43.329328427Z 2026-12-10 09:53:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-10T12:53:43.329328427Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-10T12:53:43.330068490Z 2026-12-10 09:53:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-10T12:53:52.770148688Z 2026-12-10 09:53:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-10T12:53:52.770148688Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-10T12:53:52.770453888Z 2026-12-10 09:53:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-10T15:03:43.329851375Z 2026-12-10 12:03:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-10T15:03:43.329851375Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-10T15:03:43.330315000Z 2026-12-10 12:03:43,330 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-10T15:03:52.770047354Z 2026-12-10 12:03:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-10T15:03:52.770047354Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-10T15:03:52.770329494Z 2026-12-10 12:03:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T13:18:44.478455266Z 2026-12-11 10:18:44,477 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-11T13:18:44.478455266Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T13:18:44.482314723Z 2026-12-11 10:18:44,478 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T13:18:52.769338883Z 2026-12-11 10:18:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-11T13:18:52.769338883Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T13:18:52.769599443Z 2026-12-11 10:18:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T15:23:43.329597428Z 2026-12-11 12:23:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-11T15:23:43.329597428Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T15:23:43.329955350Z 2026-12-11 12:23:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T15:23:52.768804233Z 2026-12-11 12:23:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-11T15:23:52.768804233Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T15:23:52.768980792Z 2026-12-11 12:23:52,768 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T17:33:43.331781533Z 2026-12-11 14:33:43,331 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-11T17:33:43.331781533Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T17:33:43.332213422Z 2026-12-11 14:33:43,332 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T17:33:52.769666078Z 2026-12-11 14:33:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-11T17:33:52.769666078Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T17:33:52.769812761Z 2026-12-11 14:33:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T19:43:43.329669017Z 2026-12-11 16:43:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-11T19:43:43.329669017Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T19:43:43.330046438Z 2026-12-11 16:43:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T19:43:52.769804804Z 2026-12-11 16:43:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-11T19:43:52.769804804Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T19:43:52.770051442Z 2026-12-11 16:43:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T20:43:43.329155794Z 2026-12-11 17:43:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-11T20:43:43.329155794Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T20:43:43.329638689Z 2026-12-11 17:43:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T20:43:52.769789697Z 2026-12-11 17:43:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-11T20:43:52.769789697Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T20:43:52.770165374Z 2026-12-11 17:43:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T22:53:43.329799209Z 2026-12-11 19:53:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-11T22:53:43.329799209Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T22:53:43.330205272Z 2026-12-11 19:53:43,330 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-11T22:53:52.770215746Z 2026-12-11 19:53:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-11T22:53:52.770215746Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-11T22:53:52.770439352Z 2026-12-11 19:53:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T03:13:43.333456521Z 2026-12-12 00:13:43,333 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-12T03:13:43.333456521Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T03:13:43.333868158Z 2026-12-12 00:13:43,333 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T03:13:52.770206403Z 2026-12-12 00:13:52,770 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-12T03:13:52.770206403Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T03:13:52.770879432Z 2026-12-12 00:13:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T12:23:43.329349822Z 2026-12-12 09:23:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-12T12:23:43.329349822Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T12:23:43.329777171Z 2026-12-12 09:23:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T12:23:52.769274839Z 2026-12-12 09:23:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-12T12:23:52.769274839Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T12:23:52.769616303Z 2026-12-12 09:23:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T15:13:43.329212753Z 2026-12-12 12:13:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-12T15:13:43.329212753Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T15:13:43.329579064Z 2026-12-12 12:13:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T15:13:52.772456356Z 2026-12-12 12:13:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-12T15:13:52.772456356Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T15:13:52.772456356Z 2026-12-12 12:13:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T19:53:43.328691772Z 2026-12-12 16:53:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-12T19:53:43.328691772Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T19:53:43.329072335Z 2026-12-12 16:53:43,328 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-12T19:53:52.768734642Z 2026-12-12 16:53:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-12T19:53:52.768734642Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-12T19:53:52.769116652Z 2026-12-12 16:53:52,768 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T00:33:43.328266085Z 2026-12-12 21:33:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T00:33:43.328266085Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T00:33:43.328669200Z 2026-12-12 21:33:43,328 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T00:33:52.769137692Z 2026-12-12 21:33:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T00:33:52.769137692Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T00:33:52.769369956Z 2026-12-12 21:33:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T02:53:43.330295363Z 2026-12-12 23:53:43,330 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T02:53:43.330295363Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T02:53:43.330654615Z 2026-12-12 23:53:43,330 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T02:53:52.769433821Z 2026-12-12 23:53:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T02:53:52.769433821Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T02:53:52.769607010Z 2026-12-12 23:53:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T07:03:43.329158605Z 2026-12-13 04:03:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T07:03:43.329158605Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T07:03:43.329633084Z 2026-12-13 04:03:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T07:03:52.769550308Z 2026-12-13 04:03:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T07:03:52.769550308Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T07:03:52.769824128Z 2026-12-13 04:03:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T14:13:43.329708306Z 2026-12-13 11:13:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T14:13:43.329708306Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T14:13:43.330123579Z 2026-12-13 11:13:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T14:13:52.769885266Z 2026-12-13 11:13:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T14:13:52.769885266Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T14:13:52.770213109Z 2026-12-13 11:13:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T17:23:43.328673586Z 2026-12-13 14:23:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T17:23:43.328673586Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T17:23:43.329061963Z 2026-12-13 14:23:43,328 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T17:23:52.769207815Z 2026-12-13 14:23:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T17:23:52.769207815Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T17:23:52.769503019Z 2026-12-13 14:23:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T20:33:43.328607022Z 2026-12-13 17:33:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T20:33:43.328607022Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T20:33:43.329024243Z 2026-12-13 17:33:43,328 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T20:33:52.770093911Z 2026-12-13 17:33:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T20:33:52.770093911Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T20:33:52.770342397Z 2026-12-13 17:33:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T22:43:43.329428295Z 2026-12-13 19:43:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T22:43:43.329428295Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T22:43:43.329756768Z 2026-12-13 19:43:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T22:43:52.770644467Z 2026-12-13 19:43:52,770 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T22:43:52.770644467Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T22:43:52.770836715Z 2026-12-13 19:43:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T23:53:43.331040132Z 2026-12-13 20:53:43,330 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-13T23:53:43.331040132Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T23:53:43.331468873Z 2026-12-13 20:53:43,331 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-13T23:53:52.769300247Z 2026-12-13 20:53:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-13T23:53:52.769300247Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-13T23:53:52.769609353Z 2026-12-13 20:53:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T02:03:43.329742293Z 2026-12-13 23:03:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-14T02:03:43.329742293Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T02:03:43.330133216Z 2026-12-13 23:03:43,330 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T02:03:52.768968252Z 2026-12-13 23:03:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-14T02:03:52.768968252Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T02:03:52.769288517Z 2026-12-13 23:03:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T03:03:43.329693610Z 2026-12-14 00:03:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-14T03:03:43.329693610Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T03:03:43.330031739Z 2026-12-14 00:03:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T03:03:52.768945570Z 2026-12-14 00:03:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-14T03:03:52.768945570Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T03:03:52.769284554Z 2026-12-14 00:03:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T07:23:43.328790949Z 2026-12-14 04:23:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-14T07:23:43.328790949Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T07:23:43.329202450Z 2026-12-14 04:23:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T07:23:52.769588897Z 2026-12-14 04:23:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-14T07:23:52.769588897Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T07:23:52.769859379Z 2026-12-14 04:23:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T09:43:43.328332931Z 2026-12-14 06:43:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-14T09:43:43.328332931Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T09:43:43.328696582Z 2026-12-14 06:43:43,328 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T09:43:52.770055538Z 2026-12-14 06:43:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-14T09:43:52.770055538Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T09:43:52.770357190Z 2026-12-14 06:43:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T12:03:43.329977400Z 2026-12-14 09:03:43,329 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-14T12:03:43.329977400Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T12:03:43.334835506Z 2026-12-14 09:03:43,334 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T12:03:52.769718513Z 2026-12-14 09:03:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-14T12:03:52.769718513Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T12:03:52.769869021Z 2026-12-14 09:03:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T13:53:43.329135071Z 2026-12-14 10:53:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-14T13:53:43.329135071Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T13:53:43.329572742Z 2026-12-14 10:53:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-14T13:53:52.769455812Z 2026-12-14 10:53:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-14T13:53:52.769455812Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-14T13:53:52.769555865Z 2026-12-14 10:53:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-16T13:52:14.058827225Z 2026-12-16 10:52:14,009 WARN  [io.agr.pool] (executor-thread-10) Datasource '<default>': Closing open connection(s) prior to commit
-2026-12-16T16:23:43.333380866Z 2026-12-16 13:23:43,333 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-16T16:23:43.333380866Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-16T16:23:43.333849591Z 2026-12-16 13:23:43,333 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-16T16:23:52.769644145Z 2026-12-16 13:23:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-16T16:23:52.769644145Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-16T16:23:52.769920182Z 2026-12-16 13:23:52,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-16T18:33:43.329028650Z 2026-12-16 15:33:43,328 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-16T18:33:43.329028650Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-16T18:33:43.329323803Z 2026-12-16 15:33:43,329 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-16T18:33:52.770005749Z 2026-12-16 15:33:52,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-16T18:33:52.770005749Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-16T18:33:52.770231722Z 2026-12-16 15:33:52,770 INFO  [io.sma.health] (vert.x-eventloop-thread-1) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-16T21:18:42.909499499Z 2026-12-16 18:18:42,909 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-16T21:18:42.909499499Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-16T21:18:42.909858634Z 2026-12-16 18:18:42,909 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-16T21:18:52.768640647Z 2026-12-16 18:18:52,768 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-16T21:18:52.768640647Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-16T21:18:52.769034888Z 2026-12-16 18:18:52,768 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-20T15:23:53.634406173Z 2026-12-20 12:23:53,633 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-20T15:23:53.634406173Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-20T15:23:53.634837931Z 2026-12-20 12:23:53,634 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-20T15:24:02.769443950Z 2026-12-20 12:24:02,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-20T15:24:02.769443950Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-20T15:24:02.769712553Z 2026-12-20 12:24:02,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-22T17:33:53.816439596Z 2026-12-22 14:33:53,816 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known
-2026-12-22T17:33:53.816439596Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-22T17:33:53.816859831Z 2026-12-22 14:33:53,816 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa: Name or service not known\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
-2026-12-22T17:34:02.769722740Z 2026-12-22 14:34:02,769 WARN  [io.agr.pool] (agroal-11) Datasource '<default>': ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa
-2026-12-22T17:34:02.769722740Z https://docs.oracle.com/error-help/db/ora-17868/
-2026-12-22T17:34:02.770073362Z 2026-12-22 14:34:02,769 INFO  [io.sma.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Database connections health check","status":"DOWN","data":{"<default>":"Unable to execute the validation check for the default DataSource: ORA-17868: Unknown host specified.: oracle-nprd-1000.caixa\nhttps://docs.oracle.com/error-help/db/ora-17868/"}}]}
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc logs simcn-backend-des-313-deploy -n simcn-des
---> Scaling up simcn-backend-des-313 from 0 to 1, scaling down simcn-backend-des-306 from 1 to 0 (keep 1 pods available, don't exceed 2 pods)
-    Scaling simcn-backend-des-313 up to 1
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-l848p" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-mkxhh" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-rj5b9" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-knwcx" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-qxdqz" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-clvbm" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-vr4jb" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-kzfxh" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 Error creating: pods "simcn-backend-des-313-g6d6x" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
--->  FailedCreate: simcn-backend-des-313 (combined from similar events): Error creating: pods "simcn-backend-des-313-g8vrj" is forbidden: [minimum cpu usage per Pod is 200m, but request is 30m, minimum cpu usage per Container is 200m, but request is 30m]
-error: timed out waiting for "simcn-backend-des-313" to be synced
--sh-4.2$
+bash
+for r in simcn-front-end-v3-des simcn-v3-backend-des; do
+  echo "== $r"
+  oc get route $r -n simcn-des -o yaml | grep 'openshift.io/timeout:' | grep -v 'f:'
+done
+
+oc exec simcn-front-end-v3-des-9-69zbn -n simcn-des -c simcn-front-end-v3-des -- cat /opt/app-root/etc/nginx.default.d/simcn-nginx.conf
+oc get svc simcn-v3-backend-des -n simcn-des
+
+2. Teste decisivo: medir direto no service e pela URL
+
+Use o token de um usuário de teste. No backend, o caminho é sem /api, porque o nginx remove esse trecho. Se o service não usar a porta 8080, ajuste.
+
+bash
+TOKEN='<token>'
+
+# Direto no service
+oc exec simcn-front-end-v3-des-9-69zbn -n simcn-des -c simcn-front-end-v3-des -- \
+  curl -s -m 180 -o /dev/null -w "service: %{http_code} %{time_total}s\n" \
+  -H "Authorization: Bearer $TOKEN" \
+  "http://simcn-v3-backend-des:8080/avisos/filtro?page=0&pageSize=50"
+
+# Caminho completo
+curl -sk -m 180 -o /dev/null -w "front: %{http_code} %{time_total}s\n" \
+  -H "Authorization: Bearer $TOKEN" \
+  "https://simcn-front-end-v3-des.apps.nprd.caixa/api/avisos/filtro?page=0&pageSize=50"
+Service responde 200 em mais de 30s e o front dá 504 em ~30s: o limite é a rota. Ajustamos rotas e nginx, e o dev avalia a lentidão.
+Service também trava: o problema é backend ou banco, e aumentar o timeout não resolve.
+Service rápido e front com 504: o problema está entre o nginx e o router, e fica conosco.
+
+3. Confirmar o DNS
+
+bash
+oc exec simcn-v3-backend-des-23-p66sn -n simcn-des -- sh -c \
+  'for i in $(seq 1 100); do getent hosts oracle-nprd-1000.caixa >/dev/null || echo "falhou $i"; sleep 1; done'
+
+Se falhar, encaminhe à equipe de infra do OKD/DNS, citando o nó ceadecldlx085.
+
+Deploy 313 (fora desta WO): falhou porque pede 30m de CPU e o mínimo do namespace é 200m. A correção é subir o request para 200m na release.
+
+Não reinicie o backend v3 antes de conferir isso nele também. Se o request estiver abaixo de 200m, o pod novo não sobe:
+
+bash
+oc get pod simcn-v3-backend-des-23-p66sn -n simcn-des -o jsonpath='{.spec.containers[*].resources}{"\n"}'
+
+Me manda primeiro os passos 1 e 2, sem o token.
