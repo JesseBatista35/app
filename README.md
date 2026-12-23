@@ -1,3 +1,1 @@
-tem ideia de quem poderia atender essa WO?
- 
-Recuperação de dados do StrongKeyFidoServer e atualização de domínio
+Essa não é do nosso escopo, a esteira só atua em build e deploy. O StrongKey FIDO Server é servidor de autenticação (FIDO2), então acredito que seja com a Segurança, no time de Identidade/Autenticação. A recuperação dos dados deve envolver também o time de banco/backup, e a troca de domínio, Redes (DNS/certificado). Eu direcionaria primeiro para a Segurança. Se eles não forem os responsáveis, vale confirmar com o solicitante qual sistema usa esse servidor e quem administra a VM.
