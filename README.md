@@ -1,26 +1,12 @@
-Brooooo
- 
-opa mano
- 
-dúvida, tu sabe como criar somente repositório no azure?
- 
-não precisa de pipe e nem release, só repo mesmo
- 
-sim
- 
-manda o nome ai e a squad que eu crio lá
- 
-Mano, é pra ser um repositório pra imagens, precisa criar de algum modo diferente ?
- 
-é aquela treta que falamos mais cedo na call, talvez o NFS não será a melhor solução pra gente
- 
-pois vamos precisar consultar várias imagens
- 
-ai seria um repo tipo bob storage (informações vindas da IA)
- 
-entendi , mano pera ai so um momento deixa eu dar uma olhada aqui
- 
-Luiz Carlos Botelho Junior
-ai seria um repo tipo bob storage (informações vindas da IA)
-blob*
- 
+Mano, dei uma olhada aqui. Repositório no Azure DevOps é Git, só pra código, não serve pra aplicação ficar gravando e consultando imagem. O que a IA te falou é o Blob Storage, que é outra coisa: é um recurso da nuvem Azure, e quem cria é o time de Nuvem, não sou eu.
+
+Só que o Blob dá mais trabalho: geralmente precisa mudar o código, liberar rede do OKD até o Azure e configurar credencial. No NFS a aplicação continua lendo e gravando numa pasta normal, e consultar várias imagens não é problema pra ele.
+
+Me diz aí:
+
+Quantas imagens, mais ou menos, e qual o tamanho total?
+Quem consulta: só o backend ou o navegador acessa a imagem direto?
+Hoje o código lê de pasta (/siavl/imagens)?
+Por que vocês acham que o NFS não atende?
+
+Se for só o backend lendo de pasta, eu iria de NFS mesmo.
