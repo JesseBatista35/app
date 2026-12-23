@@ -1,38 +1,28 @@
-O que verificar no OKD
 
-bash
-# Rotas, timeout atual e pods
-oc get route -n simcn-des
-oc get route -n simcn-des -o yaml | grep -i timeout
-oc get pods -n simcn-des -o wide
-
-# Log do backend enquanto o dev reproduz o erro
-oc logs -f <pod-backend> -n simcn-des --timestamps
-
-Para medir o tempo, use um token válido de um usuário de teste:
-
-bash
-curl -sk -o /dev/null -w "%{http_code} %{time_total}s\n" \
-  -H "Authorization: Bearer $TOKEN" \
-  "https://simcn-front-end-v3-des.apps.nprd.caixa/api/avisos/filtro?page=0&pageSize=50"
-
-Repita direto no service do backend, de dentro do cluster, para tirar a rota do caminho.
-
-Como interpretar
-
-Resultado	Causa provável	Com quem fica
-Cai em ~30s na rota, mas responde direto no service em 40s, por exemplo	Timeout da rota curto	Esteira
-Não responde nem direto no service	Banco, integração ou thread presa	Dev, ou Redes se for firewall
-Requisição não chega no log do backend	Proxy do front, service ou rota	Esteira
-
-Se for o primeiro caso, o ajuste é este:
-
-bash
-oc annotate route <rota> -n simcn-des \
-  haproxy.router.openshift.io/timeout=120s --overwrite
-
-Se o front chama o backend por outra rota, ajuste as duas. Se houver nginx no front, veja também o proxy_read_timeout. Depois, leve a mudança para a release, senão o próximo deploy pode sobrescrever.
-
-Próximo passo: a nota de hoje às 14:48 diz que o acesso ao OKD está restrito e sem previsão. Se você já tem acesso, chame o Igor Thiago (C159949) para uma sala: ele e a CESOB183 já pediram isso, e dá para reproduzir o erro com o log aberto. Sem acesso, a WO continua nossa, mas travada até normalizar.
-
-Você está conseguindo acessar o OKD agora? Se sim, me manda a saída dos três primeiros comandos.
+-sh-4.2$ oc get route -n simcn-des
+NAME                     HOST/PORT                                PATH      SERVICES                              PORT      TERMINATION     WILDCARD
+simcn-backend-des        simcn-backend-des.apps.nprd.caixa                  shield-simcn-backend-des-1883832445   http      edge/Redirect   None
+simcn-front-end-v3-des   simcn-front-end-v3-des.apps.nprd.caixa             simcn-front-end-v3-des                web       edge/Redirect   None
+simcn-frontend-des       simcn-frontend-des.apps.nprd.caixa                 simcn-frontend-des                    web       edge/Redirect   None
+simcn-v3-backend-des     simcn-v3-backend-des.apps.nprd.caixa               simcn-v3-backend-des                  web       edge/Redirect   None
+-sh-4.2$ oc get route -n simcn-des -o yaml | grep -i timeout
+      haproxy.router.openshift.io/timeout: 10m
+            f:haproxy.router.openshift.io/timeout: {}
+-sh-4.2$ oc get pods -n simcn-des -o wide
+NAME                                                   READY     STATUS      RESTARTS   AGE       IP            NODE                       NOMINATED NODE   READINESS GATES
+shield-simcn-backend-des-1883832445-5489787f96-shwqb   1/1       Running     0          8d        25.1.32.32    ceadecldlx067.nprd.caixa   <none>           <none>
+shield-simcn-backend-des-1883832445-5489787f96-x2wpq   1/1       Running     0          8d        25.1.45.248   ceadecldlx062.nprd.caixa   <none>           <none>
+simcn-backend-des-306-q7l8w                            1/1       Running     0          2d4h      25.1.16.254   ceadecldlx037.nprd.caixa   <none>           <none>
+simcn-backend-des-313-deploy                           0/1       Error       0          2d        25.2.17.110   ceadecldlx038.nprd.caixa   <none>           <none>
+simcn-front-end-v3-des-8-deploy                        0/1       Completed   0          7d20h     25.3.37.7     ceadecldlx079.nprd.caixa   <none>           <none>
+simcn-front-end-v3-des-9-69zbn                         2/2       Running     0          5d2h      25.3.31.236   ceadecldlx064.nprd.caixa   <none>           <none>
+simcn-front-end-v3-des-9-deploy                        0/1       Completed   0          5d2h      25.1.20.186   ceadecldlx046.nprd.caixa   <none>           <none>
+simcn-frontend-des-96-5m55r                            2/2       Running     0          2d3h      25.2.32.59    ceadecldlx068.nprd.caixa   <none>           <none>
+simcn-frontend-des-96-deploy                           0/1       Completed   0          2d3h      25.0.14.39    ceadecldlx078.nprd.caixa   <none>           <none>
+simcn-v3-backend-des-23-p66sn                          1/1       Running     0          13d       25.0.41.27    ceadecldlx085.nprd.caixa   <none>           <none>
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
