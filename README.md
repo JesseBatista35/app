@@ -1,37 +1,39 @@
-1. Ver o que roda nesse host e onde está o log
 
-bash
-sudo -l
-ps -ef | grep '[j]boss' | grep -oE 'Process Controller|Host Controller|Server:[^] ]+|-Djboss\.(server|domain)\.(log|base)\.dir=[^ ]+|-Dorg\.jboss\.boot\.log\.file=[^ ]+' | sort -u
-sudo find / -xdev -name "server.log*" -path "*sicnl*" 2>/dev/null
-Aparece Server:...sicnl...: a aplicação roda aqui. Siga para o passo 2.
-Só aparecem Process Controller e Host Controller: este é provavelmente só o domain controller, e o log está em outro host. Para descobrir qual:
-bash
-sudo find / -xdev -name jboss-cli.sh 2>/dev/null
-sudo <caminho>/jboss-cli.sh --connect --controller=10.116.95.1:9990 \
-  --commands="ls /host,/host=*/server-config=*:read-attribute(name=group)"
-
-Procure o server-group do SICNL e veja em qual host ele está. A porta pode não ser a 9990.
-
-Se o find não retornar nada, repita sem o filtro -path, porque o diretório pode ter outro nome ou estar em outro filesystem (nesse caso, tire também o -xdev).
-
-2. Com o caminho em mãos
-
-bash
-LOG=/caminho/encontrado/server.log
-sudo ls -lh $(dirname $LOG)
-sudo sh -c "grep -c 'Token is not active' $LOG*"
-sudo sh -c "grep -h 'Token is not active' $LOG*" | sort | tail -5
-sudo sh -c "grep -nE 'PKIX|SSLHandshake|CertificateExpired|publicKey|Invalid token signature' $LOG*" | tail -20
-
-O * inclui os logs rotacionados, necessário porque o erro é do dia 21/12.
-
-3. O relógio, que já dá para checar agora
-
-bash
-date -u
-chronyc tracking || ntpq -p
-
-Se a aplicação estiver em outro host, repita lá, porque é o relógio dele que conta.
-
-Me mande a saída do passo 1 e do passo 3. Se o sudo for negado, mande a saída do sudo -l.
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$ ps -ef | grep '[j]boss' | grep -oE 'Process Controller|Host Controller|Server:[^] ]+|-Djboss\.(server|domain)\.(log|base)\.dir=[^ ]+|-Dorg\.jboss\.boot\.log\.file=[^ ]+' | sort -u
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_siaha_inter_8086/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_siaud_inter_8084/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sibec_inter_8081/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sicif_inter_8085/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sicnl_inter_8083/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sifep_inter_8087/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sirep_inter_8088/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sisem_inter_8080/log
+-Djboss.server.log.dir=/opt/open/jboss/7.0.0/domain/servers/srjdeapllx156_sisfg_inter_8082/log
+-Dorg.jboss.boot.log.file=/opt/open/jboss/7.0.0/domain/log/host-controller.log
+-Dorg.jboss.boot.log.file=/opt/open/jboss/7.0.0/domain/log/process-controller.log
+Host Controller
+Process Controller
+Server:[^
+Server:srjdeapllx156_siaha_inter_8086
+Server:srjdeapllx156_siaud_inter_8084
+Server:srjdeapllx156_sibec_inter_8081
+Server:srjdeapllx156_sicif_inter_8085
+Server:srjdeapllx156_sicnl_inter_8083
+Server:srjdeapllx156_sifep_inter_8087
+Server:srjdeapllx156_sirep_inter_8088
+Server:srjdeapllx156_sisem_inter_8080
+Server:srjdeapllx156_sisfg_inter_8082
+[p585600@srjdeapllx156 ~]$ sudo find / -xdev -name "server.log*" -path "*sicnl*" 2>/dev/null
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$ sudo find / -xdev -name jboss-cli.sh 2>/dev/null
+[p585600@srjdeapllx156 ~]$ sudo <caminho>/jboss-cli.sh --connect --controller=10.116.95.1:9990 \
+>   --commands="ls /host,/host=*/server-config=*:read-attribute(name=group)"
+-bash: caminho: No such file or directory
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$
+[p585600@srjdeapllx156 ~]$
