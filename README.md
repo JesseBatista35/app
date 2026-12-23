@@ -1,18 +1,85 @@
-Prezado(a),
+Erro DES relacionado a certificado. Abaixo o trecho do erro identificado:
+2026-12-21 10:12:55,134 ERROR [org.keycloak.adapters.BearerTokenRequestAuthenticator] (default task-49), Failed to verify token: org.keycloak.common.VerificationException: Token is not active
 
-Em atendimento à WO0000082734673, referente à indisponibilidade do SIFEC DES 3, informamos que o ambiente foi verificado em 23/12/2026 e encontra-se acessível.
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082735090
+Criado em	 22/12/2026 16:19:24
+Criado por	 P768728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados,
+ 
+Informamos que, em decorrência da crise de segurança iniciada algumas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
+ 
+Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
+ 
+Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
+ 
+Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
+ 
+Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
+ 
+Desde já, agradecemos a compreensão e o apoio de todos.
+ 
+Atenciosamente,
+ 
+Patricia Vourakis
+Preposta Sênior
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082735090
+Criado em	 22/12/2026 00:26:55
+Criado por	 P655761
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Em planejamento
+ID da Ordem de Trabalho	 WO0000082735090
+Criado em	 21/12/2026 17:30:41
+Criado por	 P558217
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a),
 
-URL validada: https://sifec3.des.caixa/fec-web/
+ 
 
-No teste realizado, a aplicação respondeu e redirecionou corretamente para a tela de autenticação do SSO (Login DES - INTRANET / SIFEC), sem reprodução da indisponibilidade relatada.
+Informamos que sua solicitação foi recebida.
 
-Segue em anexo a evidência do acesso.
+ 
 
-Caso o problema volte a ocorrer, solicitamos a abertura de nova demanda com a URL acessada, a data e o horário da ocorrência, o usuário utilizado e o print do erro apresentado.
+Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.  
 
-Diante do exposto, estamos encerrando esta Ordem de Trabalho.
+ 
+
+Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
+
+ 
+
+Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
+
+ 
+
+Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
+
+ 
+
+Novas informações e atualizações serão registradas diretamente nesta WO.
+
+ 
 
 Atenciosamente,
 
-Jessé Batista
+ 
+
 Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082735090
+Criado em	 21/12/2026 17:13:39
+Criado por	 P779123
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial com viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que esteja na iminência de tornar-se incidente. Previsto atendimento em até 8 horas. [CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082735090
+Criado em	 21/12/2026 10:34:51
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Quarta-feira, 23/12/2026 16:07:15
