@@ -1,5 +1,5 @@
-<img width="1735" height="917" alt="image" src="https://github.com/user-attachments/assets/a2fb796c-4b2b-432c-aa88-adc4b3989d3f" />
+ps -ef | grep '[j]boss' | grep -oE 'standalone[a-z-]*\.xml|-Djboss\.(home|server\.base)\.dir=[^ ]+' | sort -u
+find / -xdev \( -name 'VAULT.dat' -o -iname '*vault*.keystore' -o -iname '*vault*.jks' -o -iname '*vault*.jceks' \) -ls 2>/dev/null
 
 
-ERA PRA TA VIDNO DAQUI NÉ
-
+CADDEAPLLX1713:
