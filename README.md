@@ -1,89 +1,240 @@
-4.2$
--sh-4.2$
--sh-4.2$ NS=siavl-des
--sh-4.2$ DC=siavl-atddigital-backend-des
--sh-4.2$ POD=siavl-atddigital-backend-des-182-gh57b
--sh-4.2$
--sh-4.2$ echo "=== 1. arquivos do cofre"
-=== 1. arquivos do cofre
--sh-4.2$ oc debug dc/$DC -n $NS -c $DC -- ls -lR /usr/src/app/secrets_files/
-Debugging with pod/siavl-atddigital-backend-des-debug, original command: <image entrypoint>
-Waiting for pod to start ...
-/usr/src/app/secrets_files/:
-total 0
-drwxr-xr-x. 2 1337 root 160 Dec 24 17:18 SIAVL_DES
+Solicitação de Armazenamento
+----------------------------------------------------
+Solicitante: c069605
+Centro de Custo: 5088
+Caixa postal do solicitante: cesoa290@caixa.gov.br
+Opção NAS: Sistema
+Nome Sistema: sipdm
+Ambiente: DES
+VM da Esteira
+Plataforma Armazenamento: OPEN
+Tipo de Disco: NAS
+Compartilhamento NOVO
+Volumetria: 50GB
+Custo Mensal: R$ 9,23
+Custo Anual: R$ 110,67
+----------------------------------------------------
+Ponto de Montagem: /sipdm
+Tipo de Compartilhamento: NFS
+Vai se Comunicar com Mainframe: SIM
+Transformação de Caracteres? (EBC/DIC para ASCII): SIM
+Versão do NFS: 3
+---------------------------------
+PARTIÇÕES MAINFRAME
+---------------------------------
+Partição: DFD1 - Interface: OSA-A
+IP1: 10.188.5.242
+Partição: DFD1 - Interface: VIPA
+IP1: 10.188.5.241
+Partição: DFD1 - Interface: OSA-B
+IP1: 10.188.5.243
+Partição: DFH1 - Interface: OSA-A
+IP1: 10.188.5.248
+Partição: DFD2 - Interface: OSA-A
+IP1: 10.188.5.245
+Partição: DFD2 - Interface: OSA-B
+IP1: 10.188.5.246
+Partição: DFD2 - Interface: VIPA
+IP1: 10.188.5.244
+Partição: DFH1 - Interface: OSA-B
+IP1: 10.188.5.249
+Partição: DFH1 - Interface: VIPA
+IP1: 10.188.5.247
+Partição: DFH3 - Interface: OSA-A
+IP1: 10.188.5.251
+Partição: DFH3 - Interface: VIPA
+IP1: 10.188.5.250
+Partição: DFH3 - Interface: OSA-B
+IP1: 10.188.5.252
+Partição: RJD1 - Interface: OSA-A
+IP1: 10.188.5.221
+Partição: RJD1 - Interface: OSA-B
+IP1: 10.188.5.222
+Partição: RJD1 - Interface: VIPA
+IP1: 10.188.5.220
+Partição: RJD2 - Interface: OSA-A
+IP1: 10.188.5.218
+Partição: RJD2 - Interface: OSA-B
+IP1: 10.188.5.219
+Partição: RJD2 - Interface: VIPA
+IP1: 10.188.5.217
+Partição: RJH1 - Interface: OSA-A
+IP1: 10.188.5.224
+Partição: RJH1 - Interface: OSA-B
+IP1: 10.188.5.225
+Partição: RJH1 - Interface: VIPA
+IP1: 10.188.5.223
+Partição: RJH2 - Interface: OSA-A
+IP1: 10.188.5.227
+Partição: RJH2 - Interface: OSA-B
+IP1: 10.188.5.228
+Partição: RJH2 - Interface: VIPA
+IP1: 10.188.5.226
+Partição: SPD1 - Interface: OSA-A
+IP1: 10.188.5.230
+Partição: SPD1 - Interface: OSA-B
+IP1: 10.188.5.231
+Partição: SPD1 - Interface: VIPA
+IP1: 10.188.5.229
+Partição: SPD2 - Interface: OSA-A
+IP1: 10.188.5.233
+Partição: SPD2 - Interface: OSA-B
+IP1: 10.188.5.234
+Partição: SPD2 - Interface: VIPA
+IP1: 10.188.5.232
+Partição: SPH1 - Interface: OSA-A
+IP1: 10.188.5.236
+Partição: SPH1 - Interface: OSA-B
+IP1: 10.188.5.237
+Partição: SPH1 - Interface: VIPA
+IP1: 10.188.5.235
+Partição: SPH2 - Interface: OSA-A
+IP1: 10.188.5.239
+Partição: SPH2 - Interface: OSA-B
+IP1: 10.188.5.240
+Partição: SPH2 - Interface: VIPA
+IP1: 10.188.5.238
 
-/usr/src/app/secrets_files/SIAVL_DES:
-total 24
--rw-r--r--. 1 1337 root  36 Dec 24 17:18 CLISERAVL_SSO_INTRA
--rw-r--r--. 1 1337 root 657 Dec 24 17:18 CLISERAVL_SSO_INTRA_Metadata
--rw-r--r--. 1 1337 root  10 Dec 24 17:18 SAVLSD01_ORACLE
--rw-r--r--. 1 1337 root 652 Dec 24 17:18 SAVLSD01_ORACLE_Metadata
--rw-r--r--. 1 1337 root  36 Dec 24 17:18 SIAVL_BT_APIKEY
--rw-r--r--. 1 1337 root 658 Dec 24 17:18 SIAVL_BT_APIKEY_Metadata
+---------------------------------
+HOSTS ESTEIRA
+---------------------------------
+Módulo: sipdm-batch-vm
+Ip Real: 10.116.198.220
+Ip de Backup: 192.168.224.155, 10.188.254.127
+Hostname: caddeapllx1958.agil.nprd.caixa.gov.br
 
-Removing debug pod ...
--sh-4.2$
--sh-4.2$ echo "=== 2. variavel do Spring"
-=== 2. variavel do Spring
--sh-4.2$ oc set env dc/$DC -n $NS --list | grep SPRING_CONFIG_IMPORT
-SPRING_CONFIG_IMPORT=configtree:/usr/src/app/secrets_files/
--sh-4.2$
--sh-4.2$ echo "=== 3. onde cada container monta os volumes"
-=== 3. onde cada container monta os volumes
--sh-4.2$ oc get dc $DC -n $NS -o jsonpath='{range .spec.template.spec.initContainers[*]}{.name}{" -> "}{.volumeMounts[*].mountPath}{"\n"}{end}{range .spec.template.spec.containers[*]}{.name}{" -> "}{.volumeMounts[*].mountPath}{"\n"}{end}'
-secrets-agent-sidecar -> /usr/src/app/secrets_files
-siavl-atddigital-backend-des -> /usr/src/app/secrets_files /deployments/caixa-truststore-acteste-nprd.jks
--sh-4.2$
--sh-4.2$ echo "=== 4. log do init do cofre"
-=== 4. log do init do cofre
--sh-4.2$ oc logs $POD -n $NS -c secrets-agent-sidecar --tail=40
-            "Name": "SAVLDS02"
-        }
-    },
-    "output": {
-        "secrets": [
-            {
-                "path": "SIAVL_DES/CLISERAVL_SSO_INTRA_Metadata",
-                "content": "{\"Username\": null, \"Group\": null, \"FileName\": null, \"FileHash\": null, \"Text\": null, \"SecretType\": \"Text\", \"Id\": \"c16ea09a-29cb-4959-ff58-08dee692d6d1\", \"Title\": \"CLISERAVL_SSO_INTRA\", \"Description\": \"\", \"OwnerId\": null, \"GroupId\": null, \"FolderId\": \"6ca7876c-f811-4202-98b4-08dee77eb360\", \"CreatedOn\": \"2026-07-21T23:22:05.95Z\", \"CreatedBy\": \"Lucas Santos\", \"ModifiedOn\": \"2026-08-11T13:23:46.5509959Z\", \"ModifiedBy\": \"Joao Oliveira\", \"Owner\": null, \"Folder\": \"SIAVL_DES\", \"FolderPath\": \"SIAVL_DES\", \"Owners\": [{\"OwnerId\": null, \"GroupId\": null, \"UserId\": 1924, \"Owner\": null, \"Name\": \"SAVLDS02\", \"Email\": null}], \"OwnerType\": null, \"Notes\": \"\", \"Urls\": []}"
-            },
-            {
-                "path": "SIAVL_DES/CLISERAVL_SSO_INTRA",
-                "content": "***************"
-            },
-            {
-                "path": "SIAVL_DES/SAVLSD01_ORACLE_Metadata",
-                "content": "{\"Username\": null, \"Group\": null, \"FileName\": null, \"FileHash\": null, \"Text\": null, \"SecretType\": \"Text\", \"Id\": \"833b5364-8f06-4aa0-ff59-08dee692d6d1\", \"Title\": \"SAVLSD01_ORACLE\", \"Description\": \"\", \"OwnerId\": null, \"GroupId\": null, \"FolderId\": \"6ca7876c-f811-4202-98b4-08dee77eb360\", \"CreatedOn\": \"2026-07-21T23:22:49.12Z\", \"CreatedBy\": \"Lucas Santos\", \"ModifiedOn\": \"2026-08-11T13:23:59.431448Z\", \"ModifiedBy\": \"Joao Oliveira\", \"Owner\": null, \"Folder\": \"SIAVL_DES\", \"FolderPath\": \"SIAVL_DES\", \"Owners\": [{\"OwnerId\": null, \"GroupId\": null, \"UserId\": 1924, \"Owner\": null, \"Name\": \"SAVLDS02\", \"Email\": null}], \"OwnerType\": null, \"Notes\": \"\", \"Urls\": []}"
-            },
-            {
-                "path": "SIAVL_DES/SAVLSD01_ORACLE",
-                "content": "***************"
-            },
-            {
-                "path": "SIAVL_DES/SIAVL_BT_APIKEY_Metadata",
-                "content": "{\"Username\": null, \"Group\": null, \"FileName\": null, \"FileHash\": null, \"Text\": null, \"SecretType\": \"Text\", \"Id\": \"e7ab06e8-a5eb-47b2-ff5a-08dee692d6d1\", \"Title\": \"SIAVL_BT_APIKEY\", \"Description\": \"\", \"OwnerId\": null, \"GroupId\": null, \"FolderId\": \"6ca7876c-f811-4202-98b4-08dee77eb360\", \"CreatedOn\": \"2026-07-21T23:23:13.9233333Z\", \"CreatedBy\": \"Lucas Santos\", \"ModifiedOn\": \"2026-08-11T14:16:42.2785159Z\", \"ModifiedBy\": \"Joao Oliveira\", \"Owner\": null, \"Folder\": \"SIAVL_DES\", \"FolderPath\": \"SIAVL_DES\", \"Owners\": [{\"OwnerId\": null, \"GroupId\": null, \"UserId\": 1924, \"Owner\": null, \"Name\": \"SAVLDS02\", \"Email\": null}], \"OwnerType\": null, \"Notes\": \"\", \"Urls\": []}"
-            },
-            {
-                "path": "SIAVL_DES/SIAVL_BT_APIKEY",
-                "content": "***************"
-            }
-        ],
-        "messages": [
-            {
-                "message": "Creating files with the secrets as content, number of files 6",
-                "type": "INFO"
-            }
-        ],
-        "errors": []
-    }
-}
-2026-12-24 20:13:31,385 INFO (7cf4731a-ffd6-11f1-88f9-0a5819020666) Ending Execution...7cf4731a-ffd6-11f1-88f9-0a5819020666
--sh-4.2$
--sh-4.2$ echo "=== 5. erro atual da aplicacao"
-=== 5. erro atual da aplicacao
--sh-4.2$ oc logs $POD -n $NS -c $DC | grep -iE 'config data|does not exist|cannot be found|Could not resolve|ORA-' | sort -u
-2026-12-24 17:17:50.208  WARN 8 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'siecmGateway': Injection of autowired dependencies failed; nested exception is java.lang.IllegalArgumentException: Could not resolve placeholder 'SIAVL_BT_APIKEY' in value "${SIAVL_BT_APIKEY}"
-Caused by: java.lang.IllegalArgumentException: Could not resolve placeholder 'SIAVL_BT_APIKEY' in value "${SIAVL_BT_APIKEY}"
-java.sql.SQLException: ORA-01017: invalid username/password; logon denied
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'siecmGateway': Injection of autowired dependencies failed; nested exception is java.lang.IllegalArgumentException: Could not resolve placeholder 'SIAVL_BT_APIKEY' in value "${SIAVL_BT_APIKEY}"
--sh-4.2$
+Módulo: sipdm-batch-vm - vm - des
+Ip Real: 10.116.198.220
+Ip Backup: 10.188.254.127
+Hostname: caddeapllx1958.agil.nprd.caixa.gov.br
+
+----------------------------------------------------
+
+
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 22/12/2026 17:29:02
+Criado por	 P768728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados,
+ 
+Informamos que, em decorrência da crise de segurança iniciada algumas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
+ 
+Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
+ 
+Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
+ 
+Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
+ 
+Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
+ 
+Desde já, agradecemos a compreensão e o apoio de todos.
+ 
+Atenciosamente,
+ 
+Patricia Vourakis
+Preposta Sênior
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 21/12/2026 23:43:50
+Criado por	 P558217
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a),
+
+ 
+
+Informamos que sua solicitação foi recebida.
+
+ 
+
+Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.  
+
+ 
+
+Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
+
+ 
+
+Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
+
+ 
+
+Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
+
+ 
+
+Novas informações e atualizações serão registradas diretamente nesta WO.
+
+ 
+
+Atenciosamente,
+
+ 
+
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 21/12/2026 21:39:47
+Criado por	 P694128
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 À esteiras, segue para verificação conforme nota anterior
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 21/12/2026 18:32:03
+Criado por	 P765995
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados, foi criado o NFS /fs_sipdm_des, quota de 50 GBs, evidência em anexo,  os seguintes IPs foram adiconado:
+
+10.188.5.242,10.188.5.241,10.188.5.243,10.188.5.248,10.188.5.245,10.188.5.246,10.188.5.244,10.188.5.249,10.188.5.247,10.188.5.251,10.188.5.250,10.188.5.252,10.188.5.221,10.188.5.222,10.188.5.220,10.188.5.218,10.188.5.219,10.188.5.217,10.188.5.224,10.188.5.225,10.188.5.223,10.188.5.227,10.188.5.228,10.188.5.226,10.188.5.230,10.188.5.231,10.188.5.229,10.188.5.233,10.188.5.234,10.188.5.232,10.188.5.236,10.188.5.237,10.188.5.235,10.188.5.239,10.188.5.240,10.188.5.238,10.188.254.127
+
+
+
+nprdnfs01.ad.caixa - 10.184.0.0/14
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 21/12/2026 16:18:13
+Criado por	 P694128
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a)
+
+ 
+
+Acusamos o recebimento desta WO.
+
+- Informamos que sua solicitação entrou em fila de atendimento.
+
+- Informações futuras serão adicionadas a esta WO.
+
+ 
+
+ 
+
+Att,
+
+CESTI53
+
+Nivisson Oliveira
+
+ 
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 21/12/2026 16:07:34
+Criado por	 P674318
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas. [CENTRAL-SID]
+
+  Demanda ordinária com prazo de atendimento em até 72 horas.[CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082739743
+Criado em	 21/12/2026 15:44:21
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Quinta-feira, 24/12/2026 18:38:27
+
+
+
+
+![Uploading image.png…]()
