@@ -1,34 +1,366 @@
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIPDM-batch
+Search
 
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]# for u in root p585600; do
-  echo "== $u"
-  sudo -u "$u" sh -c 'f=/sipdm/.teste_$(id -un); touch "$f" && ls -ln "$f" && rm "$f" && echo OK'
-done
-== root
--rw-r--r-- 1 0 0 0 dez 24 18:45 /sipdm/.teste_root
-OK
-== p585600
--rw-r--r-- 1 10585600 20000000 0 dez 24 18:45 /sipdm/.teste_p585600
-OK
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]# getent passwd | grep -Ei 'sipdm|pdm|jboss|ctm'
-ls -ln /sistemas/sipdm
-jboss:x:30000115:30000115:jboss:/home/jboss:/bin/bash
-ctmagelx:x:20003596:20000299:conta do control m agent - linux:/opt/ctmage:/bin/csh
-sptfspb2:*:20003803:20001025:Conta de servico no TFS para deploy de aplicacao JBOSS PRD:/home/sptfspb2:/bin/bash
-spdmpb01:*:20009978:20006020:conta de servico SISPDM:/home/spdmpb01:/bin/bash
-ctmsia01:*:20001988:20000913:Conta para execucao de rotina do SIPCS para o SIA:/home/ctmsia01:/bin/ksh
-jbosslnx:*:20000292:30000115:conta do jboss servidores linux:/home/jbosslnx:/bin/bash
-stfsbt01:*:20003809:20001032:Conta de servico para o TFS REQ000039717225 - jboss:/home/stfsbt01:/bin/bash
-jboss:*:30000115:30000115:Conta.de.instalacao.do.JBoss:/home/jboss:/bin/bash
-sptfshb1:*:20003802:20001024:conta de servico no TFS para deploy de aplicacao JBOSS PRD:/home/sptfshb1:/bin/bash
-ctmagelx:*:20003596:20000299:conta do control m agent - linux:/opt/ctmage:/bin/csh
-ctmage:*:30000018:30000018:Conta.de.Servico.Control-M.Agent:/opt/ctmage:/bin/csh
-sctmbp01:*:20003903:20001204:Usuario.para.uso.do.controlm.TAS000039856572.REQ000068310173:/home/sctmbp01:/bin/bash
-total 198
-drwxrwxrwx+ 3 20000706 20000706  27 set  9  2025 GESTOR
-drwxrwxrwx+ 7 20000706 20000706 129 set  9  2025 SIDEO
-drwxrwxrwx+ 5 20000706 20000706  79 jan  8  2025 SIPBS
-[root@caddeapllx1958 p585600]#
+
+Caixa
+
+Overview
+
+Boards
+
+Repos
+
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
+
+Test Plans
+
+Artifacts
+Project settings
+All pipelines
+
+sipdm
+
+SIPDM-batch
+Predefined variables
+Usuario-Azure-DevOps (12)
+Scopes: Release
+SonarQube Variables (1)
+Variáveis com dados do SonarQube
+Scopes: Release
+MONITORACAO_LOGS (4)
+REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
+Scopes: Release
+TERRAFORM-ESTEIRA-COMMON (11)
+WO0000079295714 - add variável INFRAFACIL
+Scopes: Release
+ANSIBLE_JBOSS_VM_VERSION_3 (11)
+WO0000072264656 - Config Portal Infrafácil NO_PROXY cadsvgerap027-1.intra.caixa.gov.br, 10.122.144.168
+Scopes: Release
+Compartilhamentos (4)
+Scopes: Release
+TERRAFORM-ESTEIRA-NPRD (15)
+Variáveis do terraform para automação de ambientes
+
+Scopes: Release
+TERRAFORM_CLUSTER
+CTC_NPRDXF2488HV7_NPRD
+TERRAFORM_DATACENTER
+NPRD
+TERRAFORM_DATASTORE
+CTCHWNPRDC011_0259
+TERRAFORM_ESX_NETWORK
+tn-NPRD+NPRD_AUTO_DES_BSB-ap+VL3676-ep+10.116.192.0
+TERRAFORM_ESX_NETWORK_BCK
+tn-NPRD|NPRD_BKP-ap|VL3697-ep
+TERRAFORM_ESX_NETWORK_BCK_1
+tn-BACKUP|BACKUP-NPRD-ap|BACKUP-NPRD-ep
+TERRAFORM_ESX_VCENTER_SERVER
+10.122.144.195
+TERRAFORM_NET_ADAPTER_TYPE
+vmxnet3
+TERRAFORM_VM_DNS
+["10.116.193.77", "10.116.193.78"]
+TERRAFORM_VM_DOMAIN
+agil.nprd.caixa.gov.br
+TERRAFORM_VM_IPNETMASK
+19
+TERRAFORM_VM_IPNETMASK_BCK
+19
+TERRAFORM_VM_IPNETMASK_BCK_1
+16
+TERRAFORM_VSPHERE_FOLDER
+/vm
+TERRAFORM_VSPHERE_POOL
+/Resources/RP_TERRAFORM_NPRD
+sample-java-des (18)
+WO0000081293906 - SISME
+Scopes: EC DES,EC TQS
+APPLICATIONINSIGHTS_CONNECTION_STRING
+InstrumentationKey=f6b9b060-c8fc-4702-a924-a3632ca25bb1;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+INFO
+APPLICATIONINSIGHTS_ROLE_NAME
+SITES-DES
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS_LEVEL
+INFO
+JVM_HEAP_MAX
+4096m
+JVM_HEAP_MIN
+4096m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+512M
+PASSWORD_TRUSTSTORE
+changeit
+PATH_DESTINO
+/sample
+PATH_NFS
+/ifs/CADSVISISD4/SERVIDORES/CESTI/SAMPLE_DES
+SERVER_NFS
+nfsctcnprd.ctc.caixa
+SIZE_VOLUME
+50Gi
+SSO_URL_INTERNET
+https://login.des.caixa.gov.br
+SSO_URL_INTRANET
+https://login.des.caixa
+TESTE_TRUST
+caixa-truststore-acteste-nprd.jks
+VERSAO
+$(Build.BuildNumber)
+SIPDM-BATCH-DES (47)
+INCLUINDO AS VARIAVEIS NFS_DIRETORIO e NFS_DIRETORIO_B2B
+Scopes: EC DES
+AGCMNDATA
+7006
+API_KEY
+l77eb59735a0c1499fb249d918b8587d86
+APPLICATIONINSIGHTS_CONNECTION_STRING
+"InstrumentationKey=99ee6c02-0bc8-4c2e-8109-b744a54e07ae;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/"
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+DEBUG
+APPLICATIONINSIGHTS_PROXY
+http://proxydes.caixa:80
+APPLICATIONINSIGHTS_ROLE_NAME
+SIPDM-batch-des
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS
+DEBUG
+ATCMNDATA
+7005
+CAMINHO_LOG
+log
+CHUNK_QUANT_ITENS_POR_PROCESSO
+10000
+CLIENT_ID
+cli-ser-pdm
+CLIENT_SECRET
+40bf7bd7-c45e-4312-9838-fde68a9a412e
+CTMPERMHOSTS
+10.116.99.99
+CTMSHOST
+10.116.99.99
+DB_INSERT_SIZE
+1000
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS -Xms1024m -Xmx4096m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+LOG4J_APPENDER_CHAINSAW_APPEND
+false
+LOG4J_APPENDER_CHAINSAW_MAXBACKUPINDEX
+2
+LOG4J_APPENDER_CHAINSAW_MAXFILESIZE
+100MB
+LOG4J_APPENDER_CHAINSAW_THRESHOLD
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_BATCH_SAMPLE
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_JDBC
+info
+LOG_LEVEL
+DEBUG
+NFS_DIRETORIO
+/sistemas/sipdm
+NFS_DIRETORIO_B2B
+/NFS/PARCEIROS/SIPDM
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM
+NFS_ENDPOINT_ISILON_2
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM_TQS_FGW
+NFS_MOUNT_POINT_ISILON
+/sistemas/sipdm
+NFS_MOUNT_POINT_ISILON_2
+/NFS/PARCEIROS/SIPDM
+NSGD_ENDPOINT
+https://api.des.caixa:8443/conta-deposito/bloqueios
+SIPDM_MAIL_ENABLED
+true
+SIPDM_MAIL_FROM
+SIPDM_MAIL_HOST
+smtptest.correiolivre.caixa
+SIPDM_MAIL_PASSWORD
+SIPDM_MAIL_PORT
+25
+SIPDM_MAIL_TO
+SIPDM_MAIL_USERNAME
+SIZE_VOLUME
+2GB
+SPRING_BATCH_JDBC_TABLE_PREFIX
+pdm_bch_
+SPRING_DATASOURCE_PASSWORD
+${SQLSERVER_PASSWORD}
+SPRING_DATASOURCE_TIMEOUT
+600000
+SPRING_DATASOURCE_URL
+"jdbc:sqlserver://10.116.100.127:1433;databaseName=PDMDB001;encrypt=false;"
+SPRING_DATASOURCE_USERNAME
+spdmds01
+SPRING_METRICS_EXPORT_ENABLED
+true
+SQLSERVER_PASSWORD
+********
+URL_ACCESS_TOKEN
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+SIPDM-BATCH-TQS (41)
+INCLUINDO AS VARIAVEIS NFS_DIRETORIO e NFS_DIRETORIO_B2B
+Scopes: EC TQS
+AGCMNDATA
+7006
+API_KEY
+l77eb59735a0c1499fb249d918b8587d86
+APPLICATIONINSIGHTS_CONNECTION_STRING
+"InstrumentationKey=99ee6c02-0bc8-4c2e-8109-b744a54e07ae;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/"
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+DEBUG
+APPLICATIONINSIGHTS_PROXY
+http://proxydes.caixa:80
+APPLICATIONINSIGHTS_ROLE_NAME
+SIPDM-batch-tqs
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS
+DEBUG
+ATCMNDATA
+7005
+CAMINHO_LOG
+********
+CHUNK_QUANT_ITENS_POR_PROCESSO
+10000
+CLIENT_ID
+cli-ser-pdm
+CLIENT_SECRET
+40bf7bd7-c45e-4312-9838-fde68a9a412e
+CTMPERMHOSTS
+10.116.20.194
+CTMSHOST
+10.116.20.194
+DB_INSERT_SIZE
+1000
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS -Xms1024m -Xmx4096m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+LOG4J_APPENDER_CHAINSAW_APPEND
+false
+LOG4J_APPENDER_CHAINSAW_MAXBACKUPINDEX
+2
+LOG4J_APPENDER_CHAINSAW_MAXFILESIZE
+100MB
+LOG4J_APPENDER_CHAINSAW_THRESHOLD
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_BATCH_SAMPLE
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_JDBC
+info
+LOG_LEVEL
+DEBUG
+NFS_DIRETORIO
+/sistemas/sipdm
+NFS_DIRETORIO_B2B
+/NFS/PARCEIROS/SIPDM
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM_TQS_BACKEND
+NFS_ENDPOINT_ISILON_2
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM_TQS_FGW
+NFS_MOUNT_POINT_ISILON
+/sistemas/sipdm
+NFS_MOUNT_POINT_ISILON_2
+/NFS/PARCEIROS/SIPDM
+NSGD_ENDPOINT
+https://api.des.caixa:8443/conta-deposito/bloqueios
+SIPDM_APIKEY
+********
+SIZE_VOLUME
+2GB
+SPRING_BATCH_JDBC_TABLE_PREFIX
+pdm_bch_
+SPRING_DATASOURCE_PASSWORD
+${SQLSERVER_PASSWORD}
+SPRING_DATASOURCE_TIMEOUT
+600000
+SPRING_DATASOURCE_URL
+"jdbc:sqlserver://10.116.29.228:1433;databaseName=PDMDB001;encrypt=false;"
+SPRING_DATASOURCE_USERNAME
+SPDMTB001
+SPRING_METRICS_EXPORT_ENABLED
+true
+SQLSERVER_PASSWORD
+********
+URL_ACCESS_TOKEN
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+sample-java-hmp (13)
+WO0000081430821
+Scopes: EC HMP
+JVM_HEAP_MAX
+4096m
+JVM_HEAP_MIN
+4096m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+512M
+PASSWORD_TRUSTSTORE
+changeit
+PATH_DESTINO
+/sample
+PATH_NFS
+/ifs/CADSVISISD4/SERVIDORES/CESTI/SAMPLE_HMP
+SERVER_NFS
+nfsctcnprd.ctc.caixa
+SIZE_VOLUME
+50Gi
+SSO_URL_INTERNET
+https://login.des.caixa.gov.br
+SSO_URL_INTRANET
+https://login.des.caixa
+TESTE_TRUST
+caixa-truststore-acteste-nprd.jks
+VERSAO
+$(Build.BuildNumber)
+SIPDM-BATCH-HMP (38)
+Sistema Pé de Meia CRQ000001059368
+Scopes: EC HMP
+SIPDM-BATCH-PRD (40)
+Sistema Pé de Meia CRQ000001063125
+Scopes: EC PRD CTC,EC PRD DTC
+TERRAFORM-ESTEIRA-PRD-CTC-NPCN (15)
+Variáveis do terraform para automação de ambientes TERRAFORM_VSPHERE_POOL - RP_ESTEIRAS_AGEIS_NPCN_CTC_V7 13/03/2025
+Scopes: EC PRD CTC
+sample-java-prd (10)
+Scopes: EC PRD CTC,EC PRD DTC
+TERRAFORM-ESTEIRA-PRD-DTC-PCN (13)
+Variáveis do terraform para automação de ambientes
+Scopes: EC PRD DTC
+|Manage variable groups
+Expanded
+
+Collapsed
+
+Collapsed
+
+Expanded
+
+4 pipelines found
+
+Row 4
+
+Showing filters 1 through 2
+
