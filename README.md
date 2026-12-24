@@ -1,21 +1,19 @@
-1. Veja os certificados que o ambiente entrega
+Prezado(a),
 
-Confirme os hosts (supondo que o namespace de TQS seja siepr-tqs):
+Conforme o relato, a solicitação trata da configuração de certificados em um novo aparelho da Caixa, para acesso à plataforma SIEPR nos ambientes DES e TQS.
 
-bash
-oc get route -n siepr-des
-oc get route -n siepr-tqs
+A instalação e a configuração de certificados em equipamento de usuário não são realizadas pela Esteira DevOps NPRD. Esse atendimento é de responsabilidade da CEAUS.
 
-Rode para o front e o back de cada ambiente:
+Orientamos a abertura de um novo chamado direcionado à CEAUS, informando:
 
-bash
-HOST=siepr-frontend-intranet-tqs.apps.nprd.caixa
-openssl s_client -connect $HOST:443 -servername $HOST -showcerts </dev/null 2>/dev/null | grep -E "s:|i:|Verify"
-openssl s_client -connect $HOST:443 -servername $HOST </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+Identificação do novo aparelho (patrimônio/hostname);
+Ambientes a acessar: SIEPR DES e TQS;
+URL de acesso e print do erro ou da solicitação de certificado exibida;
+Necessidade: instalação dos certificados exigidos para acesso ao SIEPR, incluindo, se aplicável, a cadeia AC Icptestes (Raiz e Subordinada).
 
-2. Interprete o resultado
+Caso a CEAUS conclua a configuração e o erro persista, com indicação de falha no ambiente DES ou TQS, favor abrir nova demanda para a Esteira DevOps NPRD com as evidências.
 
-Resultado	Onde tratar
-Emissor Icptestes, dentro da validade, SAN correto e Sub enviada	Estação: instalar a cadeia
-Vencido, SAN errado ou sem a Sub	Rota/ingress no OKD: corrigir no ambiente
-Abre normal em outra máquina da Caixa	Reforça que é a estação
+Diante do exposto, encerramos esta ordem de trabalho.
+
+Atenciosamente,
+Esteira DevOps NPRD
