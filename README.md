@@ -1,31 +1,20 @@
-[p585600@cadsvitrlx100 ~]$ ssh-keygen -lf ~/.ssh/known_hosts | grep 26QsMQaxqUNirGgYE8xvLyDNJY4Vsku3VjW
-[p585600@cadsvitrlx100 ~]$
+cd /opt/jboss/jboss-eap/bin
+C="./jboss-cli.sh --connect --controller=10.116.88.20:9999"
+H="/host=azure_teste_dr_sbrdeapllx067/server-config="
+S2=sifec-intranet2_node1_lx0067
+st() { $C --command="${H}$1:read-attribute(name=status)" </dev/null | awk -F'"' '$2=="result"{print $4}'; }
 
+sobe() {
+  [ "$(st $S2)" = "STARTED" ] || { echo "PARE: SIFEC 2 nao esta no ar"; return 1; }
+  $C --command="${H}$1:start" </dev/null
+  for i in $(seq 1 20); do
+    sleep 30; a=$(st $1); b=$(st $S2)
+    echo "$(date +%T) $1=$a | sifec2=$b"
+    [ "$b" = "STARTED" ] || { echo "PARE: SIFEC 2 caiu"; return 1; }
+    [ "$a" = "STARTED" ] && return 0
+    [ "$a" = "FAILED" ] && { echo "$1 FALHOU"; return 0; }
+  done
+  echo "$1 passou de 10 min em $a"
+}
 
-
-     68                 <permgen size="512m" max-size="512m"/>
-[root@sbrdeapllx0001 bin]# for g in sifec-intranet2 sifec-intranet3 sifec-intranet4 sifec-intranet5 sifec-internet; do
->   echo "== $g"
->   $C --command="/server-group=$g/jvm=*:read-resource" </dev/null | grep -E '"(heap-size|max-heap-size|max-permgen-size)"|Xmx'
-> done
-== sifec-intranet2
-            "heap-size" => "4096m",
-            "max-heap-size" => "4096m",
-            "max-permgen-size" => "1024m",
-== sifec-intranet3
-            "heap-size" => "2048m",
-            "max-heap-size" => "2048m",
-            "max-permgen-size" => "512m",
-== sifec-intranet4
-            "heap-size" => "2048m",
-            "max-heap-size" => "2048m",
-            "max-permgen-size" => "1024m",
-== sifec-intranet5
-            "heap-size" => "4096m",
-            "max-heap-size" => "4096m",
-            "max-permgen-size" => "1024m",
-== sifec-internet
-            "heap-size" => "2048m",
-            "max-heap-size" => "2048m",
-            "max-permgen-size" => "512m",
-[root@sbrdeapllx0001 bin]#
+sobe sifec-intranet5_lx0067 && sobe sifec-intranet4_lx067
