@@ -1,26 +1,5 @@
-cd /opt/jboss/jboss-eap/bin
-C="./jboss-cli.sh --connect --controller=10.116.88.20:9999"
-H="/host=azure_teste_dr_sbrdeapllx067/server-config="
+Prezados,
 
-st() { $C --command="${H}$1:read-attribute(name=status)" </dev/null | awk -F'"' '$2=="result"{print $4}'; }
+Informamos que a falha na VM caddeapllx1893 também está causando a indisponibilidade do SIGEC-comercial-web em TQS (https://sigec-comercial-web.esteiras.tqs.caixa/), relatada na WO0000082738254, encerrada por duplicidade. O restabelecimento do ambiente passa a ser acompanhado por esta WO.
 
-espera() {
-  for i in $(seq 1 40); do
-    s=$(st $1); echo "$(date +%T) $1 $s"
-    [ "$s" = "STARTED" ] && return 0
-    [ "$s" = "FAILED" ] && return 1
-    [ -z "$s" ] && { echo "CLI sem resposta"; return 1; }
-    sleep 30
-  done
-  return 1
-}
-
-if espera sifec-intranet3_node1_lx067; then
-  for n in sifec-intranet2_node1_lx0067 sifec-intranet4_lx067 sifec-intranet5_lx0067; do
-    echo "=== Iniciando $n"
-    $C --command="${H}$n:start" </dev/null
-    espera $n || { echo "PAROU em $n"; break; }
-  done
-else
-  echo "PAROU: sifec-intranet3 nao chegou em STARTED"
-fi
+Após a correção da autenticação, favor devolver à fila de Esteiras DES/TQS para reexecução da release, montagem do NFS em /SIGEC e validação da URL.
