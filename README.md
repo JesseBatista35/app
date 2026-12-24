@@ -1,5 +1,6 @@
 
 [root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
 [root@sbrdeapllx0001 bin]# cd /opt/jboss/jboss-eap/bin
 [root@sbrdeapllx0001 bin]# C="./jboss-cli.sh --connect --controller=10.116.88.20:9999"
 [root@sbrdeapllx0001 bin]# H="/host=azure_teste_dr_sbrdeapllx067/server-config="
@@ -31,9 +32,10 @@
     "outcome" => "success",
     "result" => "STARTING"
 }
+14:45:32 sifec-intranet4_lx067=STARTING | sifec2=STARTED
+14:46:04 sifec-intranet4_lx067=STARTING | sifec2=STARTED
+14:46:35 sifec-intranet4_lx067=STARTED | sifec2=STARTED
+[root@sbrdeapllx0001 bin]#
 
-<img width="1910" height="990" alt="image" src="https://github.com/user-attachments/assets/041b1d0a-5148-4474-b73c-e02041fa34d0" />
 
-
-o 5 deu certo
-
+o 4 tambem subiu
