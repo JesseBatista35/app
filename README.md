@@ -1,48 +1,26 @@
+. Na que funciona: ssh 10.116.20.214, depois sudo su
 
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$ for x in intranet:212 intranet2:213 intranet3:214 intranet4:215 intranet5:216 internet:207 api:24; do
-  ip=10.116.20.${x#*:}; printf "%-10s %-14s" "${x%:*}" "$ip"
-  for p in 22 80 443 8080 9990 9999; do
-    timeout 3 bash -c "</dev/tcp/$ip/$p" 2>/dev/null && printf " %s=ok" $p || printf " %s=-" $p
-  done; echo
-done
-intranet   10.116.20.212  22=ok 80=- 443=- 8080=- 9990=-
- 9999=-
-intranet2  10.116.20.213  22=ok 80=- 443=- 8080=- 9990=-
- 9999=-
-intranet3  10.116.20.214  22=ok 80=ok 443=- 8080=- 9990=-
- 9999=-
-intranet4  10.116.20.215  22=ok 80=- 443=- 8080=- 9990=-
- 9999=-
-intranet5  10.116.20.216  22=ok 80=- 443=- 8080=- 9990=-
- 9999=-
-internet   10.116.20.207  22=ok 80=- 443=- 8080=- 9990=-
- 9999=-
-api        10.116.20.24   22=ok 80=- 443=- 8080=- 9990=-
- 9999=-
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$ ssh 10.116.20.213
-The authenticity of host '10.116.20.213 (10.116.20.213)' can't be established.
-ED25519 key fingerprint is SHA256:8FTVUOvGQX6rxuXUlqoFBjSn5apEvam43QNmOTjSxeE.
-This key is not known by any other names
-Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-Warning: Permanently added '10.116.20.213' (ED25519) to the list of known hosts.
-p585600@10.116.20.213's password:
-Creating home directory for p585600.
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ hostname; hostname -I; uptime; df -hP | grep -E "9[0-9]%|100%"
-cadtqaprlx015.extra.caixa.gov.br
-10.116.20.213
- 15:19:38 up 1348 days,  2:53,  1 user,  load average: 0,07, 0,09, 0,07
--sh-4.2$ ps -ef | grep -E "Host Controller|Process Controller|Server:|standalone|httpd" | grep -v grep | cut -c1-160 | head -20
--sh-4.2$ ps -ef | grep -oE "(master\.address=|--master-address[= ])[^ ]+" | sort -u
--sh-4.2$ grep -rniE "sifec|fec-web|balancer|ProxyPass|ServerName" /etc/httpd/conf /etc/httpd/conf.d 2>/dev/null | grep -v ":[[:space:]]*#" | head -40
--sh-4.2$
+bash
+hostname; date
+ss -lntp | grep -E ":(80|443|8080|8009|6666) "
+ps -ef | grep -iE "httpd|apache|nginx|java" | grep -v grep | cut -c1-200 | head
+B=$(readlink -f /proc/$(ss -lntp | grep ":80 " | grep -oE "pid=[0-9]+" | head -1 | cut -d= -f2)/exe); echo "BIN=$B"
+$B -S 2>&1 | head -30
+systemctl list-units --type=service --state=running | grep -iE "http|apache|jboss|nginx"
+
+2. Na parada: 10.116.20.213, também com sudo su
+
+bash
+date
+systemctl list-unit-files | grep -iE "http|apache|jboss|nginx"
+systemctl status httpd --no-pager 2>&1 | head -20
+ls -d /etc/httpd /opt/* /usr/local/apache* 2>/dev/null; ls /etc/init.d
+grep -rlIiE "sifec|fec-web" /etc/httpd /opt --include="*.conf" 2>/dev/null | head
+find /var/log/httpd /logs -name "*error*" -type f 2>/dev/null | xargs -r ls -lat | head -5
+last -x | head -10; grep -iE "httpd|apache" /var/log/messages /var/log/secure 2>/dev/null | tail -15
+
+Não inicie o serviço ainda. Como seis pararam, ele pode ter sido desligado de propósito na crise de segurança. O fim da segunda saída deve mostrar quando parou e quem parou. Se foi a segurança, só religue com o ok deles; se foi falha ou restart, eu te passo o start.
+
+Repare também no date: a 213 marcava 15:19 quando aqui eram 15:05. Um relógio 14 minutos adiantado pode causar erro no login SSO depois que o serviço voltar.
+
+3. SIFEC 3: ainda falta a saída do bloco que começa com IP=10.116.94.187, na janela do DC. Rode antes de tudo, porque ele deve cair em poucos minutos.
