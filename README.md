@@ -1,4 +1,6 @@
-
+t@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
 [root@sbrdeapllx0001 bin]#
 [root@sbrdeapllx0001 bin]#
 [root@sbrdeapllx0001 bin]# $C --command="/host=azure_teste_dr_sbrdeapllx067/core-service=platform-mbean/type=runtime:read-attribute(name=spec-version)" </dev/null | grep result
@@ -39,11 +41,19 @@ JVM: SIFEC-JVM
 14:52:57 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
 14:53:28 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
 14:53:59 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
-
-
-<img width="1864" height="1000" alt="image" src="https://github.com/user-attachments/assets/d9a511e8-d2f4-46be-80d4-6115ea513128" />
-
-
-funcionou 
-
-e aoga  otqs eu nem sei a url
+14:54:31 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:55:02 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:55:33 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:56:05 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:56:36 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:57:07 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:57:39 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+14:58:10 sifec-intranet3_node1_lx067=STARTING | sifec2=STARTED
+sifec-intranet3_node1_lx067 passou de 10 min em STARTING
+[root@sbrdeapllx0001 bin]# grep -c . /dev/null; for n in sifec-intranet2_node1_lx0067 sifec-intranet3_node1_lx067 sifec-intranet4_lx067 sifec-intranet5_lx0067; do echo "$n: $(st $n)"; done
+0
+sifec-intranet2_node1_lx0067: STARTED
+sifec-intranet3_node1_lx067: STARTING
+sifec-intranet4_lx067: STARTED
+sifec-intranet5_lx0067: STARTED
+[root@sbrdeapllx0001 bin]#
