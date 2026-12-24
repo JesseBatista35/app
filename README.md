@@ -1,19 +1,4 @@
-Prezado(a),
+Verificar e corrigir a concorrência da aplicação legada SIGEC Portabilidade, ambiente DES, no servidor SBRDEAPLLX104 (IPs 10.116.98.52 e 10.116.98.53), JBoss EAP 7, host SBRDEAPLLX104_CREDITO, instância SIGEC-PORTABILIDADE-BATCH_NODE1_LX104, que permanece consumindo lançamentos e impedindo os testes da nova versão.
 
-Conforme o relato, a solicitação trata da configuração de certificados em um novo aparelho da Caixa, para acesso à plataforma SIEPR nos ambientes DES e TQS.
 
-A instalação e a configuração de certificados em equipamento de usuário não são realizadas pela Esteira DevOps NPRD. Esse atendimento é de responsabilidade da CEAUS.
-
-Orientamos a abertura de um novo chamado direcionado à CEAUS, informando:
-
-Identificação do novo aparelho (patrimônio/hostname);
-Ambientes a acessar: SIEPR DES e TQS;
-URL de acesso e print do erro ou da solicitação de certificado exibida;
-Necessidade: instalação dos certificados exigidos para acesso ao SIEPR, incluindo, se aplicável, a cadeia AC Icptestes (Raiz e Subordinada).
-
-Caso a CEAUS conclua a configuração e o erro persista, com indicação de falha no ambiente DES ou TQS, favor abrir nova demanda para a Esteira DevOps NPRD com as evidências.
-
-Diante do exposto, encerramos esta ordem de trabalho.
-
-Atenciosamente,
-Esteira DevOps NPRD
+<img width="801" height="628" alt="imagem+(4) (1)" src="https://github.com/user-attachments/assets/4fe83aa8-8890-4f0a-937e-6bbef78c3fcc" />
