@@ -1,23 +1,5 @@
-Jesse Mouta Pereira Batista
-Boa tarde, pessoal! Podemos seguir assim, sim. Mantenho os parâmetros atuais e crio os novos com o sufixo "2" na SIACC-api-pix-okd4, só em DES. Depois de validado, desligamos os antigos.   Time do MQ…
-Bom dia, Jesse! Aqui da parte do time de aplicação: As variáveis serão aquelas mesmas com o sufixo 2 no final.  Ajustaremos o código e criaremos a tag posteriormente. 
- 
-Tem algum motivo especifico para precisar da tag agora ?
+oa tarde! Sem urgência na TAG, só vou precisar dela na hora do teste. Podem ajustar o código com calma e me avisar quando gerar.
 
+Só confirmem, por favor, se os nomes ficam exatamente assim: KEYSTORE_MQ2, SIPCS_KEYSTORE_MQ_PASSWORD2, MQ_CHANNEL2, MQ_HOST2, MQ_PORT2, MQ_QMGR2, MQ_USER2, MQ_POOL_MAX_CONEXAO2 e MQ_POOL_MAX_SESSAO_CONEXAO2. Pergunto principalmente pela senha, que está com a sigla SIPCS, e o sistema aqui é SIACC.
 
-sala teams SIACC - mTLS & MQ - WO0000082711530
-
-
-
-ara me ajdua a fechar essa demanda 
-
-manda o que ja temos ai>>
-ate agora nao cosnegui o p12
-
-me ajdua a fechar a req e informa que o atendiemnto continuarm em sala teams?  
-sala teams SIACC - mTLS & MQ - WO0000082711530
-
-
-ema jdua a repsodner o ara lai tbm
-
-
+A senha do certificado já está no cofre. Ainda falta o arquivo .p12, que não consegui obter com a Segurança
