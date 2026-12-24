@@ -1,17 +1,23 @@
-Problema:
-A release falha na etapa "Terraform apply" com o erro "Invalid index" (main.tf, linhas 226 e 227).
+Selecione o atendimento:*:	Levantar Informações do Ambiente
+Telefone, matrícula, caixa postal da unidade e horário para contato*:	31 994922779, c159867, CESTI31.
+Descrever com detalhes o atendimento, indicando dados como FORNECEDOR, EQUIPAMENTO, Número de Série, Hostname, IP, SITE (CTC/DTC) e prazo, sempre que couber estas informações.*:	Favor realizar um teste de ping entre os servidores de aplicação a seguir para o AGSQLDES100: 10.116.100.186 - PORTA: 22100
 
-Análise realizada:
-- O template da VM foi alterado de controlm9p-openjdk17-rhel93-v006 para controlm-21.200-AG-DATA-openjdk17-rhel93-v004, e por isso o Terraform tenta recriar a máquina.
-- A recriação falha porque as credenciais do Satellite usadas nessa etapa não constam no state do Terraform para esta VM (extra_config vazio).
-- Foi feito um teste com o template anterior e com a opção vm_destroy_before_create habilitada, e o mesmo erro ocorreu na etapa "Terraform destroy".
+10.116.220.146
+10.116.220.111
+10.116.220.255
+10.116.221.183
+10.116.221.63
+10.116.220.178
+10.116.220.153
+10.116.220.110
+10.116.221.5
+10.116.220.201
+10.116.209.102
+10.116.220.229
+10.116.220.231
+10.116.220.233
+10.116.221.161
+10.116.221.134
+10.116.220.119
 
-Solicitação:
-Avaliar o cenário da VM no vCenter e aplicar a solução adequada para que a release do ambiente TQS seja concluída.
-
-Caso a solução envolva recriar a VM ou alterar seus discos, favor alinhar previamente com o solicitante, Jardiano Silva (F945155).
-
-Permaneço à disposição para executar novamente a release e validar o ambiente após a atuação.
-
-Atenciosamente,
-Jessé Batista
+Em requisição anterior, esses estavam inacessíveis. Solicito novo teste e em caso de inacessibilidade, investigar o motivo.
