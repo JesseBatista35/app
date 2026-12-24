@@ -1,30 +1,105 @@
-oa tarde! Sem urgência na TAG, só vou precisar dela na hora do teste. Podem ajustar o código com calma e me avisar quando gerar.
+Necessito de configuração dos certificados para acessar e autorizar o acesso a plataforma SIEPR nos ambientes TQS e DES. 
 
-Só confirmem, por favor, se os nomes ficam exatamente assim: KEYSTORE_MQ2, SIPCS_KEYSTORE_MQ_PASSWORD2, MQ_CHANNEL2, MQ_HOST2, MQ_PORT2, MQ_QMGR2, MQ_USER2, MQ_POOL_MAX_CONEXAO2 e MQ_POOL_MAX_SESSAO_CONEXAO2. Pergunto principalmente pela senha, que está com a sigla SIPCS, e o sistema aqui é SIACC.
+A solicitação é devido a um novo aparelho da Caixa que tenho.Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 24/12/2026 14:46:38
+Criado por	 P558217
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados,
 
-A senha do certificado já está no cofre. Ainda falta o arquivo .p12, que não consegui obter com a Segurança
+Informamos que, em decorrência da crise de segurança iniciada a duas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
 
+Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
 
+Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
 
-Prezados,
+Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
 
-Informamos que a instalação do certificado siacc.apipix.des.caixa.gov.br em DES ainda não foi concluída, pois o arquivo PKCS#12 (.p12) não foi disponibilizado até o momento, apesar das tentativas de contato com a equipe responsável.
+Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
 
-Realizado até aqui:
-
-Aplicação identificada: SIACC-api-pix-okd4 (OKD4, namespace siacc-des);
-Senha do certificado cadastrada no BeyondTrust (SIACC_DES/SIACC_KEYSTORE_PIX);
-IP de saída para cadastro no MQ: 10.116.220.161;
-Conectividade com 10.192.225.76:1457 testada, com porta aberta.
-
-Pendências:
-
-Segurança: disponibilização do arquivo .p12;
-Aplicação: ajuste do código para as novas variáveis (sufixo "2") e geração da TAG;
-MQ/RACF: definição do canal e cadastro do IP e do certificado;
-Esteira: configuração do certificado e das variáveis, após os itens acima.
-
-O atendimento continuará na sala do Teams "SIACC - mTLS & MQ - WO0000082711530", com os times envolvidos. Diante das dependências externas, encerramos esta WO. Caso seja necessário para a instalação, solicitamos a abertura de nova demanda com o arquivo .p12 disponível.
+Desde já, agradecemos a compreensão e o apoio de todos.
 
 Atenciosamente,
+
 Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 24/12/2026 12:31:32
+Criado por	 P678627
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 À
+
+CESTI/NPRD
+
+Favor verificar, entramos em contato com solicitante  o mesmo relatou que projetos esta no ambiente de desenvolvimento.  Nome:    siepr-frontend-intranet-tqs.apps.nprd.caixa
+Address:  10.116.180.64
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 24/12/2026 11:14:09
+Criado por	 P678627
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 A
+HITTS/HOMOLOGACAO
+
+Favor verificar , informamos que o ambiente SIEPR não faz parte do portifolio departamental.
+Identificamos que o sisema SIEPR esta vinculado a CEPIP
+
+Sonda/Departamentais  
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 24/12/2026 09:49:08
+Criado por	 P798820
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 A CAIXA
+
+Demanda fora do escopo de atendimento da equipe Multi - Ferramentas e produtos.
+
+
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 23/12/2026 14:43:16
+Criado por	 P768728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 A CAIXA
+
+Demanda fora do escopo de atendimento da equipe Esteira Devops NPRD.
+
+Atte.
+
+Esteira Devops NPRD
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 23/12/2026 13:07:35
+Criado por	 P779479
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Campo ''Notas'' ajustado pela Operação Datacenter conforme abaixo:
+
+Realizar a configuração dos certificados para acessar e autorizar o acesso a plataforma SIEPR nos ambientes TQS e DES, conforme detalhamento em REQ.
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 23/12/2026 13:06:16
+Criado por	 P779479
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas.
+
+[CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 23/12/2026 12:24:23
+Criado por	 P768728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 A CAIXA
+
+Demanda fora do escopo de atendimento da equipe Esteira Devops NPRD.
+
+Atte.
+
+Esteira Devops NPRD
+ID da Ordem de Trabalho	 WO0000082763771
+Criado em	 23/12/2026 12:04:36
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Quinta-feira, 24/12/2026 15:48:26
