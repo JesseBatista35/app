@@ -1,14 +1,4 @@
-
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$ CTX="fec-web OUTRO1 OUTRO2"
-for c in $CTX; do
-  printf "%-35s" "$c"
-  for i in 3 2 4 5; do printf " sifec$i=%s" "$(curl -sk -m 10 -o /dev/null -w '%{http_code}' https://sifec$i.des.caixa/$c/)"; done; echo
-done
-fec-web
-
+<img width="1556" height="595" alt="image" src="https://github.com/user-attachments/assets/7f5139b7-ad11-4466-a3b9-6bd6b159a051" />
 
 
 
@@ -34,3 +24,17 @@ SICCR-PJ3: workflow-credito-pj-web
 SIFEC3: fec-api fec-web
 SICDT-FEC3: sifec-cdt-web sicdt-orig-api-rest
 [root@sbrdeapllx0001 bin]#
+
+
+
+
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$ CTX="fec-web OUTRO1 OUTRO2"
+for c in $CTX; do
+  printf "%-35s" "$c"
+  for i in 3 2 4 5; do printf " sifec$i=%s" "$(curl -sk -m 10 -o /dev/null -w '%{http_code}' https://sifec$i.des.caixa/$c/)"; done; echo
+done
+fec-web
+ sifec3=000 sifec2=000
