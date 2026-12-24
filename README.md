@@ -1,6 +1,4 @@
 
--sh-4.1$
--sh-4.1$
 -sh-4.1$ sudo su
 [sudo] password for p585600:
 [root@sbrdeapllx0001 p585600]#
@@ -20,4 +18,23 @@ Thu Dec 24 14:09:40 -03 2026
     "result" => "STARTING"
 Thu Dec 24 14:10:11 -03 2026
     "result" => "STARTING"
+Thu Dec 24 14:10:41 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:11:12 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:11:43 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:12:13 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:12:44 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:13:15 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:13:46 -03 2026
+    "result" => "STARTING"
+Thu Dec 24 14:14:16 -03 2026
+    "result" => "STARTING"
+[root@sbrdeapllx0001 bin]#
 
+
+testei na url so o sifec3 que voltou
