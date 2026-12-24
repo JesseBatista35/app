@@ -1,4 +1,7 @@
-IPS="10.116.220.146 10.116.220.111 10.116.220.255 10.116.221.183 10.116.221.63
+
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$ IPS="10.116.220.146 10.116.220.111 10.116.220.255 10.116.221.183 10.116.221.63
 10.116.220.178 10.116.220.153 10.116.220.110 10.116.221.5 10.116.220.201
 10.116.209.102 10.116.220.229 10.116.220.231 10.116.220.233 10.116.221.161
 10.116.221.134 10.116.220.119"
@@ -20,3 +23,38 @@ case $rc in
 esac
 EOF
 done 2>&1 | tee teste_agsqldes100.txt
+== 10.116.220.146
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.111
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.255
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.221.183
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.221.63
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.178
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.153
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.110
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.221.5
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.201
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.209.102
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.229
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.231
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.233
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.221.161
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.221.134
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+== 10.116.220.119
+PORTA 22 INACESSIVEL a partir do cadsvitrlx100
+[p585600@cadsvitrlx100 ~]$
