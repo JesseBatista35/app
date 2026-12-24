@@ -1,4 +1,8 @@
-IPS="10.116.220.146 10.116.220.111 10.116.220.255 10.116.221.183 10.116.221.63
+
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$ IPS="10.116.220.146 10.116.220.111 10.116.220.255 10.116.221.183 10.116.221.63
 10.116.220.178 10.116.220.153 10.116.220.110 10.116.221.5 10.116.220.201
 10.116.209.102 10.116.220.229 10.116.220.231 10.116.220.233 10.116.221.161
 10.116.221.134 10.116.220.119"
@@ -23,3 +27,22 @@ for ip in $IPS; do
   echo "$linha"
 done
 } | tee identifica_ips.txt
+BANCO 10.116.100.186:22100 a partir do cadsvitrlx100: timeout
+10.116.220.146 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.111 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.255 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.221.183 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.221.63 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.178 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.153 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.110 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.221.5 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.201 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.209.102 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.229 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.231 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.233 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.221.161 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.221.134 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+10.116.220.119 nome=sem_DNS ping=falhou 22=recusada 3389=recusada 445=timeout 5985=timeout 443=timeout
+[p585600@cadsvitrlx100 ~]$
