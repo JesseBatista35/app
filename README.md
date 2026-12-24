@@ -65,3 +65,8 @@ tem menu de contexto
 
 ele disse que o sipar nao ta funcionadno
 
+<img width="2440" height="1238" alt="image" src="https://github.com/user-attachments/assets/0e4b04ae-1d4b-45c1-b432-b841910829cf" />
+
+
+
+
