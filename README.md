@@ -1,13 +1,21 @@
+Prezados,
 
-uptime
-sudo -u p585600 sh -c 'touch /sipdm/.teste && rm /sipdm/.teste && echo OK'
-nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM /sistemas/sipdm nfs rw,sync,hard,timeo=50,retrans=2 0 0
-nprdnfs01.ad.caixa:/fs_sipdm_des /sipdm nfs vers=3,hard,_netdev 0 0
-Sist. Arq.                       Tipo  Tam. Usado Disp. Uso% Montado em
-nprdnfs01.ad.caixa:/fs_sipdm_des nfs    50G     0   50G   0% /sipdm
- 19:03:18 up 6 days,  1:47,  1 user,  load average: 0,00, 0,06, 0,08
-OK
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]#
-[root@caddeapllx1958 p585600]#
+Informamos que o compartilhamento NFS solicitado foi montado no servidor do módulo sipdm-batch-vm, em DES.
+
+- Servidor: caddeapllx1958.agil.nprd.caixa.gov.br
+- Compartilhamento: nprdnfs01.ad.caixa:/fs_sipdm_des
+- Ponto de montagem: /sipdm
+- Protocolo: NFS versão 3
+- Capacidade: 50 GB
+
+Validações realizadas:
+- Comunicação com o servidor NFS pelo IP de backup liberado (10.188.254.127);
+- Montagem incluída no /etc/fstab e validada com desmontagem e remontagem;
+- Teste de gravação e exclusão de arquivo realizado com sucesso;
+- Release SIPDM-batch-01.07.00.55 executada em DES com sucesso, com o ponto /sipdm mantido após a execução.
+
+Os 36 IPs das partições mainframe informados na solicitação constam na liberação do compartilhamento. A montagem no mainframe e a conversão EBCDIC/ASCII não foram realizadas nesta atividade e devem ser tratadas com a equipe responsável pelo mainframe.
+
+Os pontos de montagem já existentes no servidor foram mantidos.
+
+Observação: a
