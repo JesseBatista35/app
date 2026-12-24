@@ -1,13 +1,21 @@
-Igor! Tudo bem? Aqui é o Jessé, da Esteira DevOps NPRD. Estou com a WO0000082659073, do erro 504 no SIMCN em DES.
+Prezados,
 
-Vi que as rotas do front v3 e do backend v3 estavam sem timeout configurado no OKD, então aumentei as duas para 120s. Como o erro só aparece com usuário logado, não consigo confirmar daqui se resolveu.
+Informamos que, durante a análise do erro 504 no SIMCN (DES), foi verificado que as rotas simcn-front-end-v3-des e simcn-v3-backend-des, no OKD, estavam sem timeout configurado.
 
-Quando puder, você testa a tela de Ajuda (/administrativo/ajuda) logado e me fala se os avisos carregam?
+Em 23/12/2026, o timeout das duas rotas foi ajustado para 120 segundos, conforme solicitado nesta demanda.
 
-Se o 504 continuar, me manda, por favor:
+A validação depende de teste com usuário logado no sistema. Tentamos contato com o Igor Thiago (C159949), porém não tivemos retorno até o momento.
 
-o horário do teste
-quantos segundos levou até dar o erro (F12 > Rede)
-o print da resposta da chamada
+Dessa forma, estamos encerrando esta demanda, com o ajuste de timeout aplicado e sem a confirmação do solicitante.
 
-Com isso já consigo ver onde está travando. Se preferir, podemos entrar em uma sala e testar juntos. Obrigado!
+Caso o erro persista, solicitamos a abertura de uma nova REQ, referenciando a WO0000082659073 e contendo:
+
+Data e horário do teste;
+URL da chamada com erro;
+Tempo decorrido até o erro (F12 > Rede);
+Print da resposta da chamada;
+Nome e contato de um responsável disponível para acompanhar o teste.
+
+Atenciosamente,
+Jessé Batista - P585600
+CTIS / CESTI Esteira DevOps DES/TQS - NPRD
