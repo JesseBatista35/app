@@ -1,25 +1,13 @@
+1. Tente subir uma instância pelo DC, sem SSH na 067
 
-networks
-hosts
-      networks VLANs lines AS CM import/export manage help
-search result
+A VM está conectada ao domain, então o DC consegue mandar o start. Ela já tem auto-start=true, ou seja, deveria estar no ar. Se a falha foi só do restart em massa de 23/12, isso pode resolver.
 
-GestióIP
-#interno.todos
+No DC (ssh 10.116.89.177, depois sudo su):
 
 
+cd /opt/jboss/jboss-eap/bin
+C="./jboss-cli.sh --connect --controller=10.116.88.20:9999"
+S="/host=azure_teste_dr_sbrdeapllx067/server-config=sifec-intranet3_node1_lx067"
 
-IP	hostname	description-SD	site	type	AI	comment	reservado	vendor	hostname_Manual	OS	CM	model	Localização	network			
-
-    	10.116.94.187	 SBRDEAPLLX067	CRQ000000270931	CTC											
-
-    	10.184.18.201	 SBRDEAPLLX067	WO0000080221544	Estendido_DTC-CTC			CTC_NPRDXF2488HV7_NPRD								
-
-    	192.168.229.81	 SBRDEAPLLX067					10.116.94.187								
-
- 
-
-
-  editdelete   descriptionsitetypecommentAIUTreservadovendorhostname_ManualOSCMmodelLocalização
-
-          GestióIP v3.1
+$C --command="$S:start" </dev/null
+for i in $(seq 1 10); do sleep 30; date; $C --command="$S:read-attribute(name=status)" </dev/null | grep result; done
