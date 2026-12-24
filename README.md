@@ -1,160 +1,44 @@
-Skip to main content
-Azure DevOps
-projetos
-/
-Caixa
-/
-Pipelines
-/
-Releases
-/
-SIMIL-batch
-Search
+
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]# O="/host=azure_teste_dr_sbrdeapllx067/core-service=platform-mbean/type=operating-system"
+[root@sbrdeapllx0001 bin]# $C --command="$O:read-attribute(name=available-processors)" </dev/null | grep result
+    "result" => 4
+[root@sbrdeapllx0001 bin]# $C --command="$O:read-attribute(name=system-load-average)" </dev/null | grep result
+    "result" => 0.11
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]#
+[root@sbrdeapllx0001 bin]# $C --command="${H}sifec-intranet2_node1_lx0067:start" </dev/null
+{
+    "outcome" => "success",
+    "result" => "STARTING"
+}
+[root@sbrdeapllx0001 bin]# for i in $(seq 1 16); do
+>   sleep 30
+>   echo "$(date +%T) sifec2=$(st sifec-intranet2_node1_lx0067) sifec3=$(st sifec-intranet3_node1_lx067) load=$($C --command="$O:read-attribute(name=system-load-average)" </dev/null | awk '/result/{print $3}')"
+> done
+14:32:14 sifec2=STARTING sifec3=FAILED load=3.81
+14:32:46 sifec2=STARTING sifec3=FAILED load=2.62
+14:33:18 sifec2=STARTING sifec3=FAILED load=1.59
+14:33:50 sifec2=STARTING sifec3=FAILED load=0.89
+14:34:22 sifec2=STARTING sifec3=FAILED load=1.34
+14:34:54 sifec2=STARTED sifec3=FAILED load=1.24
+14:35:26 sifec2=STARTED sifec3=FAILED load=0.75
+14:35:58 sifec2=STARTED sifec3=FAILED load=0.46
+14:36:30 sifec2=STARTED sifec3=FAILED load=0.26
+14:37:02 sifec2=STARTED sifec3=FAILED load=0.15
+14:37:34 sifec2=STARTED sifec3=FAILED load=0.09
+14:38:06 sifec2=STARTED sifec3=FAILED load=0.05
+14:38:38 sifec2=STARTED sifec3=FAILED load=0.03
+14:39:10 sifec2=STARTED sifec3=FAILED load=0.02
+14:39:42 sifec2=STARTED sifec3=FAILED load=0.01
 
 
-Caixa
 
-Overview
 
-Boards
-
-Repos
-
-Pipelines
-Pipelines
-Environments
-Releases
-Library
-Task groups
-Deployment groups
-Portal Infra
-
-Test Plans
-
-Artifacts
-Project settings
-All pipelines
-
-SIMIL
-
-SIMIL-batch
-Predefined variables
-Filter by keywords
-Scope
-
-
-AG_JAVA_HOME
-/opt/ctmage/JRE
-AGCMNDATA
-7016
-ATCMNDATA
-7015
-CGC_UNIDADE_DES
-7390
-CGC_UNIDADE_OPS
-7259
-CM_64_LIST
-OS | AI | DATABASE
-CM_LIST_SENT2CTMS
-OS | AI | DATABASE
-CMLIST
-OS | AI | DATABASE
-CODE_VERSION
-9.0.21.200
-CTMPERMHOSTS
-ctm.caixa
-CTMPERMHOSTS
-crjdeaprlx038,crjdeaprlx039
-CTMPERMHOSTS
-crjtqaprlx006,crjtqaprlx007
-CTMSHOST
-crjdeaprlx038
-CTMSHOST
-crjtqaprlx006
-CTMSHOST
-ctm.caixa
-DEFAULT_PROTOCOL_VERSION
-13
-FD_NUMBER
-DRKAI.9.0.21.200
-http_context_additional
-http_context_default
-/controlm
-http_sso
-no
-HTTPS_AGENT_TO_SERVER
-10443
-HTTPS_PROXY
-http://proxynuvem.caixa:80
-HTTPS_SERVER_TO_AGENT
-10443
-NO_PROXY
-devops.caixa,infradevops-api.apl.caixa,10.122.144.195,10.122.144.130,10.221.144.17,cadsvgerap004-1.intra.caixa.gov.br,infradevops-novoportal-backend-esteiras.apl.caixa,infradevops-novoportal-backend-prd.apps.produtos4.caixa,10.122.144.195,10.122.144.130,10.221.144.17,*.caixa,*.intra.caixa.gov.br,cadsvgerap030-1.intra.caixa.gov.br,cadsvgerap027-1.intra.caixa.gov.br,cadsvgerap028-1.intra.caixa.gov.br,
-produto_nome_vm
-Control-M
-produto_versao_vm
-7.1
-PROTOCOL_VERSION
-13
-sistema_ambiente
-des
-sistema_ambiente
-tqs
-sistema_ambiente
-hmp
-sistema_ambiente
-prd
-sistema_ambiente
-prd
-sistema_nome
-simil-batch
-SISTEMAAMBIENTE
-des
-SISTEMAAMBIENTE
-tqs
-SISTEMAAMBIENTE
-hmp
-SISTEMAAMBIENTE
-prd
-SISTEMANOME
-SIMIL-batch
-site
-ctc_nprd
-site
-ctc_nprd
-site
-ctc_nprd
-site
-ctc_npcn
-site
-dtc_pcn
-tf_var_template_name
-controlm-21.200-AG-DATA-openjdk17-rhel93-v004
-vm_destroy_before_create
-
-Row 2
-
-Showing 18 deployments
-
-Row 2
-
-EC TQSDeploy release
-
-Row 2
-
-Showing 19 deployments
-
-Row 2
-
-EC TQSDeploy release
-
-Row 4
-
-Row 4
-
-Row 5
-
-Row 2
-
-Showing filters 1 through 2
-
+que merda vamos resolver log isso de vez
