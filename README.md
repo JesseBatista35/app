@@ -1,3 +1,5 @@
+Boa noite, pessoal! Fiz um levantamento sobre a tqs.inter.corerj.caixa e compartilho o que encontrei.
+
 Servidor: a URL é atendida pelo srjtqaprlx014 (10.116.20.75). Cada sistema tem sua própria instância de Apache, em uma porta 86xx.
 
 O que foi apontado por vocês: APIs usando cifras TLS obsoletas, com necessidade de TLS 1.2. O levantamento confirma isso para parte dos sistemas.
