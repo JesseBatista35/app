@@ -1,47 +1,55 @@
-1. Confirmar host e processo
 
-No LX104 (10.116.94.211):
 
-bash
-hostname; ip -4 addr | grep inet
-ps -ef | grep -i 'sigec-portabilidade' | grep -v grep
+Pressione <Control+D> IMEDIATAMENTE se voce nao concorda com as
+condicoes deste aviso
+***********************************************************************
+p585600@10.116.98.52's password:
+Last login: Tue Nov  3 12:05:49 2026 from 10.116.89.0
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ hostname; ip -4 addr | grep inet
+sbrdeaprlx052.extra.caixa.gov.br
+    inet 127.0.0.1/8 scope host lo
+    inet 10.116.98.50/23 brd 10.116.99.255 scope global noprefixroute eth0
+    inet 10.116.98.52/23 brd 10.116.99.255 scope global secondary noprefixroute eth0
+    inet 10.116.98.67/23 brd 10.116.99.255 scope global secondary noprefixroute eth0
+    inet 10.116.98.98/23 brd 10.116.99.255 scope global secondary noprefixroute eth0
+    inet 10.116.98.188/23 brd 10.116.99.255 scope global secondary noprefixroute eth0
+    inet 10.116.99.79/23 brd 10.116.99.255 scope global secondary noprefixroute eth0
+    inet 10.116.20.72/23 brd 10.116.21.255 scope global eth1
+    inet 10.116.20.122/23 brd 10.116.21.255 scope global secondary eth1
+    inet 10.116.20.18/23 brd 10.116.21.255 scope global secondary eth1
+    inet 10.116.20.135/23 brd 10.116.21.255 scope global secondary eth1
+    inet 192.168.229.143/19 brd 192.168.255.255 scope global noprefixroute eth2
+-sh-4.2$ ps -ef | grep -i 'sigec-portabilidade' | grep -v grep
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ sudo su
 
-Se o .52 e o .53 não aparecerem, entre neles e rode os mesmos comandos. Pode haver outra instância consumindo os lançamentos.
+Presumimos que você recebeu as instruções de sempre do administrador
+de sistema local. Basicamente, resume-se a estas três coisas:
 
-2. Ver o estado pelo Domain Controller
-bash
-ssh p585600@10.116.89.0
-sudo su
-/opt/jboss/jboss-eap/bin/jboss-cli.sh --connect --controller=10.116.89.0:9999
-/host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:read-resource(include-runtime=true)
+    #1) Respeite a privacidade dos outros.
+    #2) Pense antes de digitar.
+    #3) Com grandes poderes vêm grandes responsabilidades.
 
-Anote status, auto-start e group. Para ver se outro host tem server no mesmo grupo:
-
-/host=*/server-config=*:read-attribute(name=group)
-3. Desligar o auto-start e parar
-/host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:write-attribute(name=auto-start,value=false)
-/host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:stop
-
-Não pare o server-group nem o Host Controller, porque o host também atende SIPON, SIRIM, CSC e Comercial.
-
-4. Confirmar que o processo morreu
-
-Em setembro, esse JVM travou e não saiu com o stop. No LX104:
-
-bash
-ps -ef | grep -i 'sigec-portabilidade-batch_node1' | grep -v grep
-
-Se ainda aparecer, use sudo kill <pid> e, só se não resolver, sudo kill -9 <pid>. Confira se o PID é mesmo o do batch.
-
-5. Validar
-No CLI, status deve ser STOPPED ou DISABLED, e auto-start deve ser false.
-O server.log do batch não pode ter linhas novas.
-Peça ao dev para gerar um lançamento e confirmar que só a versão nova o consumiu. Pelo seu histórico, o batch novo fica no caddeapllx2884.
-
-Se ainda houver concorrência, peça ao DBA as sessões abertas no banco do SIGEC por máquina de origem. Isso mostra quem mais está consumindo.
-
-Rollback: auto-start=true e :start no mesmo server-config.
-
-Antes do passo 3, confirme com o solicitante que ninguém mais usa o batch legado em DES e avise quem costuma reiniciar esse ambiente, para não subirem de novo.
-
-Me mande a saída dos passos 1 e 2 e eu confirmo se é essa a instância a parar.
+[sudo] senha para p585600:
+[root@sbrdeaprlx052 p585600]#
+[root@sbrdeaprlx052 p585600]#
+[root@sbrdeaprlx052 p585600]#
+[root@sbrdeaprlx052 p585600]# /opt/jboss/jboss-eap/bin/jboss-cli.sh --connect --controller=10.116.89.0:9999
+bash: /opt/jboss/jboss-eap/bin/jboss-cli.sh: Arquivo ou diretório não encontrado
+[root@sbrdeaprlx052 p585600]# /host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:read-resource(include-runtime=true)
+bash: erro de sintaxe próximo do `token' não esperado `include-runtime=true'
+[root@sbrdeaprlx052 p585600]#
+[root@sbrdeaprlx052 p585600]#
+[root@sbrdeaprlx052 p585600]#
+[root@sbrdeaprlx052 p585600]# /host=*/server-config=*:read-attribute(name=group)
+bash: erro de sintaxe próximo do `token' não esperado `name=group'
+[root@sbrdeaprlx052 p585600]# /host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:write-attribute(name=auto-start,value=false)
+bash: erro de sintaxe próximo do `token' não esperado `name=auto-start,value=false'
+[root@sbrdeaprlx052 p585600]# /host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:stop
+bash: /host=sbrdeapllx104_credito/server-config=sigec-portabilidade-batch_node1_lx104:stop: Arquivo ou diretório não encontrado
+[root@sbrdeaprlx052 p585600]#
